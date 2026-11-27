@@ -1,0 +1,294 @@
+/* 主题变量：浅色为默认值，深色通过 <html data-theme="dark"> 覆盖 */
+:root {
+  color-scheme: light;
+
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-subtle: #f6f8fa;
+  --border: #d0d7de;
+  --border-muted: #eaeef2;
+
+  --text: #1f2328;
+  --text-secondary: #57606a;
+  --text-tertiary: #8c959f;
+
+  --accent: #0969da;
+  --accent-bg: #ddf4ff;
+
+  --success: #1a7f37;
+  --success-strong: #1f883d;
+  --success-border: #2da44e;
+  --success-bg: #dafbe1;
+  --success-disabled: #94d3a2;
+
+  --danger: #cf222e;
+  --danger-bg: #ffebe9;
+
+  --warning: #bf8700;
+  --warning-text: #9a6700;
+  --warning-bg: #fff8c5;
+
+  --flame-outer: #e8590c;
+  --flame-inner: #ffd43b;
+  --flame-off-inner: #c9d1d9;
+  --flame-text: #bf5700;
+
+  --overlay: rgba(31, 35, 40, 0.5);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-subtle: #21262d;
+  --border: #30363d;
+  --border-muted: #21262d;
+
+  --text: #e6edf3;
+  --text-secondary: #9198a1;
+  --text-tertiary: #6e7681;
+
+  --accent: #4493f8;
+  --accent-bg: #121d2f;
+
+  --success: #3fb950;
+  --success-strong: #238636;
+  --success-border: #2ea043;
+  --success-bg: #12261e;
+  --success-disabled: #2ea043;
+
+  --danger: #f85149;
+  --danger-bg: #3d1418;
+
+  --warning: #d29922;
+  --warning-text: #d29922;
+  --warning-bg: #341a00;
+
+  --flame-outer: #ff7b2c;
+  --flame-inner: #ffd43b;
+  --flame-off-inner: #484f58;
+  --flame-text: #ffa657;
+
+  --overlay: rgba(1, 4, 9, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 220ms linear,
+    color 220ms linear;
+}
+
+.app-shell {
+  font-family: system-ui, sans-serif;
+  padding: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.subtitle {
+  margin-top: 0;
+  color: var(--text-secondary);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  padding: 6px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.tab-button-active {
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 主按钮：足够大的点击区域，兼顾触屏 */
+.btn-primary {
+  min-height: 40px;
+  padding: 8px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  background-color: var(--success-strong);
+}
+
+.btn-primary:disabled {
+  cursor: default;
+  background-color: var(--success-disabled);
+  opacity: 0.6;
+}
+
+/* 动词一览在窄屏上横向滚动，不挤压布局 */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 振假名：汉字上方的小字注音 */
+ruby {
+  ruby-position: over;
+}
+
+rt {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+/* 移动端 */
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 16px 12px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+}
+
+/* ---------- 操作动画 ---------- */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* 所有可点击元素统一过渡：颜色渐变 + 轻触缩放 */
+button {
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    opacity 160ms var(--ease-out),
+    transform 120ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+input {
+  transition:
+    border-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+/* 页面 / 题卡切换：淡入并轻微上浮 */
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-slide-in {
+  animation: fade-slide-in 240ms var(--ease-out) both;
+}
+
+/* 弹窗遮罩淡入、内容弹性放大 */
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay-fade {
+  animation: overlay-fade 180ms linear both;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-pop {
+  animation: modal-pop 200ms var(--ease-out) both;
+}
+
+/* 判分瞬间：选项轻微放大，强化正误反馈 */
+@keyframes judge-flash {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.judged-correct,
+.judged-wrong {
+  animation: judge-flash 280ms var(--ease-out);
+}
+
+/* 答案反馈条淡入 */
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-in {
+  animation: feedback-in 200ms var(--ease-out) both;
+}
+
+/* 尊重系统的「减少动态效果」设置 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
