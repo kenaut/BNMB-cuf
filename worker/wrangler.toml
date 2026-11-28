@@ -1,0 +1,13 @@
+name = "bnmb-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-27"
+
+# 生产 CORS 允许来源：部署前在 Cloudflare Dashboard（Workers → bnmb-api → Settings → Variables）
+# 或执行 `wrangler secret put APP_ORIGIN` 设置，例如 https://<前端正式域名>。
+# 未设置时仅允许本机来源，生产跨域请求会被拒绝（fail-closed）。
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bnmb-db"
+database_id = "3244120d-0019-4b09-9aed-3c381f513ec8"
+migrations_dir = "migrations"

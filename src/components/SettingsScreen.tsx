@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { playSound } from "../audio/sound";
-import { loadProgress, saveProgress } from "../storage/persistence";
+import AccountSettings from "./AccountSettings";
+import { loadProgress, saveProgress, SETTINGS_APPLIED_EVENT } from "../storage/persistence";
 import type { PracticeMode, Preferences, ThemeMode } from "../storage/progress";
 import { THEME_LABELS, THEME_MODES } from "../theme/theme";
 import {
@@ -314,6 +315,18 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
   const [tts, setTts] = useState<TtsConfig>(() => loadTtsConfig() ?? DEFAULT_TTS_CONFIG);
   const [ttsTesting, setTtsTesting] = useState(false);
   const [ttsMessage, setTtsMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  // 云同步写入远端设置后刷新本页展示（不触发上传）
+  useEffect(() => {
+    const onApplied = () => {
+      const p = loadProgress();
+      setMode(p.practiceMode);
+      setPrefs(p.preferences);
+      setSoundVolume(p.soundVolume);
+    };
+    window.addEventListener(SETTINGS_APPLIED_EVENT, onApplied);
+    return () => window.removeEventListener(SETTINGS_APPLIED_EVENT, onApplied);
+  }, []);
 
   const pick = (m: PracticeMode) => {
     persistMode(m);
@@ -688,6 +701,8 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
 
   return (
     <div style={{ display: "grid", gap: 16 }}>
+      <AccountSettings />
+
       <section
         style={{
           backgroundColor: "var(--surface)",
