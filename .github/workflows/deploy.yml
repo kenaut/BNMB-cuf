@@ -1,4 +1,8 @@
-name: Deploy to Cloudflare Pages
+name: CI
+
+# 部署由 Cloudflare Pages 的 Git 集成负责：推送到 main 后自动构建并部署
+# （项目 bnmb，域名 bnmb-apf.pages.dev）。此工作流只做测试与构建校验，
+# 避免用 Direct Upload 覆盖 Git 集成部署（后者会一并打包 functions/ 代理）。
 
 on:
   push:
@@ -9,11 +13,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-pages
-  cancel-in-progress: false
+  group: bnmb-ci
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,13 +30,3 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-        env:
-          # 生产 API 地址：在 GitHub 仓库 Settings → Variables 配置 VITE_API_BASE_URL
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=bnmb-cuf
