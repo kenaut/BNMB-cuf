@@ -35,7 +35,7 @@ export default function App() {
           学习
         </TabButton>
         <TabButton active={tab === "table"} onClick={() => setTab("table")}>
-          动词一览
+          查词
         </TabButton>
         <TabButton active={tab === "settings"} onClick={() => setTab("settings")}>
           设置
