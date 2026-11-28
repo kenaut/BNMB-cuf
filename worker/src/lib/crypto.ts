@@ -7,6 +7,12 @@ export const PBKDF2_MIN_ITERATIONS = 100_000;
 const SALT_BYTES = 16;
 const KEY_BITS = 256;
 const PASSWORD_PREFIX = "pbkdf2";
+/**
+ * Cloudflare Workers 的 Web Crypto 对单次 PBKDF2 迭代次数上限为 100000，
+ * 超过会抛 NotSupportedError。因此总迭代次数超过该值时按块串联计算
+ * （每块最多 100000 次，上一块输出作为下一块口令），保持等效工作量与存储格式不变。
+ */
+const MAX_ITERATIONS_PER_CALL = 100_000;
 
 export interface VerifyResult {
   ok: boolean;
@@ -31,20 +37,46 @@ function bytesToBase64Url(bytes: Uint8Array): string {
   return bytesToBase64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-async function derive(password: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
-  );
+async function deriveChunk(
+  passwordBytes: Uint8Array,
+  salt: Uint8Array,
+  iterations: number,
+): Promise<Uint8Array> {
+  const key = await crypto.subtle.importKey("raw", passwordBytes as BufferSource, "PBKDF2", false, [
+    "deriveBits",
+  ]);
   const bits = await crypto.subtle.deriveBits(
     { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations },
     key,
     KEY_BITS,
   );
   return new Uint8Array(bits);
+}
+
+/** 轮次 0 使用原始盐（与旧版单次哈希保持兼容）；后续轮次在盐尾追加轮次号。 */
+function saltForRound(salt: Uint8Array, round: number): Uint8Array {
+  if (round === 0) return salt;
+  const out = new Uint8Array(salt.length + 4);
+  out.set(salt, 0);
+  new DataView(out.buffer).setUint32(salt.length, round, false);
+  return out;
+}
+
+/**
+ * 分块串联派生：总迭代次数可超过 Workers 单次上限 100000，
+ * 每块使用上一块的输出作为口令，总工作量近似等于 iterations 次 PBKDF2。
+ */
+async function derive(password: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
+  let state = new TextEncoder().encode(password);
+  let remaining = iterations;
+  let round = 0;
+  while (remaining > 0) {
+    const chunk = Math.min(remaining, MAX_ITERATIONS_PER_CALL);
+    state = await deriveChunk(state, saltForRound(salt, round), chunk);
+    remaining -= chunk;
+    round += 1;
+  }
+  return state;
 }
 
 /** 生成密码哈希：pbkdf2$迭代次数$盐$摘要。迭代次数可显式指定（用于测试旧参数）。 */
