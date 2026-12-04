@@ -15,6 +15,8 @@ const userB = { username: `e2e_b_${suffix}`, password: "Passw0rd!B" };
 const NEW_PASSWORD_A = "NewPassw0rd!A";
 const deviceA = `e2e-device-a-${suffix}`;
 const deviceA2 = `e2e-device-a2-${suffix}`;
+// 敏感词由本地环境提供，测试源码不写入真实词库
+const sensitiveWord = process.env.BNMB_TEST_SENSITIVE_WORD ?? "";
 
 let passed = 0;
 function ok(name, condition, detail) {
@@ -60,12 +62,19 @@ async function call(path, { method = "GET", body, cookie, headers = {} } = {}) {
   return { status: response.status, data, setCookie };
 }
 
-function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, settingsUpdatedAt = 0, theme = "system" } = {}) {
+function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, xp = 0, settingsUpdatedAt = 0, theme = "system" } = {}) {
   return {
     version: 1,
     settings: {
       data: {
-        profile: { nickname: `玩家_${suffix}` },
+        profile: {
+          nickname: `玩家_${suffix}`,
+          gender: "female",
+          country: "CN",
+          region: "海南",
+          jlpt: "N2",
+          contact: { platform: "Discord", id: `player_${suffix}` },
+        },
         preferences: {
           showFurigana: true,
           showFormLabel: false,
@@ -83,6 +92,7 @@ function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, settingsUpdatedA
       correctAnswers,
       totalSessions: Math.ceil(totalQuestions / 10),
       totalElapsedMs: totalQuestions * 3000,
+      xp,
       streak: { current: 3, longest: 7, lastStudyDate: "2026-11-20" },
       updatedAt: 1000,
     },
@@ -164,21 +174,46 @@ async function main() {
   });
   ok("用户名唯一（大小写不敏感）", duplicate.status === 409 && duplicate.data.error === "username_taken");
 
+  // 3b. 注册用户名敏感词过滤（服务端权威防线；词库通过环境变量配置）
+  if (sensitiveWord) {
+    const blockedName = await call("/api/auth/register", {
+      method: "POST",
+      body: { username: `${sensitiveWord}_${suffix}`, password: "Passw0rd!C" },
+    });
+    ok(
+      "注册用户名含敏感词被拒绝",
+      blockedName.status === 400 && blockedName.data.error === "username_blocked",
+      blockedName.data,
+    );
+  }
+
   // 4. 首次同步：云端为空
   const emptySync = await call("/api/sync", { cookie: cookieA });
   ok("新用户云端快照为空", emptySync.status === 200 && emptySync.data.snapshot.stats.totalQuestions === 0);
 
   // 5. 全量上传（含 TTS 敏感字段，应被排除）
-  const full = makeSnapshot({ totalQuestions: 30, correctAnswers: 25 });
+  const full = makeSnapshot({ totalQuestions: 30, correctAnswers: 25, xp: 400 });
   const uploaded = await putSnapshot(cookieA, deviceA, full);
   ok("上传快照成功", uploaded.status === 200, uploaded.data);
   ok("缺少 deviceId 返回 400", (await call("/api/sync", { method: "PUT", body: { snapshot: full }, cookie: cookieA })).data.error === "invalid_device");
   const uploadedJson = JSON.stringify(uploaded.data);
   ok("TTS API Key 未被保存或回传", !uploadedJson.includes("sk-should-never-sync") && !uploadedJson.includes("ttsApiKey"));
   ok("统计数据写入正确", uploaded.data.snapshot.stats.totalQuestions === 30);
+  ok("XP 写入正确", uploaded.data.snapshot.stats.xp === 400, uploaded.data.snapshot.stats);
   ok("签到去重并排序", JSON.stringify(uploaded.data.snapshot.checkins) === JSON.stringify(["2026-11-19", "2026-11-20"]));
   ok("分形态统计写入", uploaded.data.snapshot.forms["te-form"].attempts === 30);
   ok("设置 JSON 写入", uploaded.data.snapshot.settings.data.practiceMode === "free");
+  const uploadedProfile = uploaded.data.snapshot.settings.data.profile;
+  ok(
+    "个人资料字段完整往返",
+    uploadedProfile.gender === "female" &&
+      uploadedProfile.country === "CN" &&
+      uploadedProfile.region === "海南" &&
+      uploadedProfile.jlpt === "N2" &&
+      uploadedProfile.contact?.platform === "Discord" &&
+      uploadedProfile.contact?.id === `player_${suffix}`,
+    uploadedProfile,
+  );
   ok("错题本写入", uploaded.data.snapshot.wrongBook.length === 1 && uploaded.data.snapshot.wrongBook[0].verbId === "taberu");
   ok("错题删除墓碑写入", uploaded.data.snapshot.wrongBookDeleted["taberu|nai|forward"] === 500);
 
@@ -202,6 +237,35 @@ async function main() {
   const reuploadDeleted = await putSnapshot(cookieA, deviceA, makeSnapshot());
   ok("已删除错题不会被旧快照复活", reuploadDeleted.data.snapshot.wrongBook.length === 0);
 
+  // 6c. 个人资料白名单校验：昵称敏感词回退、非法字段丢弃、超长行政区截断
+  if (sensitiveWord) {
+    const badProfile = makeSnapshot();
+    badProfile.settings.data.profile = {
+      nickname: `${sensitiveWord}_玩家`,
+      gender: "alien",
+      country: "cn",
+      region: "x".repeat(60),
+      jlpt: "N9",
+      contact: { platform: "Discord" },
+    };
+    const filteredProfile = await putSnapshot(cookieA, deviceA, badProfile);
+    const safeProfile = filteredProfile.data.snapshot.settings.data.profile;
+    ok("昵称敏感词回退默认值", safeProfile.nickname === "学习者", safeProfile);
+    ok(
+      "非法资料字段被服务端丢弃",
+      safeProfile.gender === undefined &&
+        safeProfile.country === undefined &&
+        safeProfile.jlpt === undefined &&
+        safeProfile.contact === undefined,
+      safeProfile,
+    );
+    ok(
+      "超长行政区被截断",
+      typeof safeProfile.region === "string" && safeProfile.region.length === 40,
+      safeProfile.region,
+    );
+  }
+
   // 7. 冲突合并：设备上报较小累计值时，MAX 基线不会被回滚，统计不倒退；较新设置覆盖
   const conflict = makeSnapshot({ totalQuestions: 10, correctAnswers: 5, settingsUpdatedAt: 999_999, theme: "dark" });
   const mergedConflict = await putSnapshot(cookieA, deviceA, conflict);
@@ -218,14 +282,17 @@ async function main() {
   ok("重试幂等（不会重复计数）", retryPut.data.snapshot.stats.totalQuestions === 30);
 
   // 9. 多设备并发增量：设备 2 独立上报，设备 1 继续练习，两者都保留
-  const device2Snapshot = makeSnapshot({ totalQuestions: 12, correctAnswers: 10 });
+  const device2Snapshot = makeSnapshot({ totalQuestions: 12, correctAnswers: 10, xp: 150 });
   const fromDevice2 = await putSnapshot(cookieA, deviceA2, device2Snapshot);
   ok("设备 2 首次上报累加到云端", fromDevice2.data.snapshot.stats.totalQuestions === 42, fromDevice2.data.snapshot.stats);
-  const device1Grew = makeSnapshot({ totalQuestions: 35, correctAnswers: 29 });
+  ok("设备 2 的 XP 增量累加", fromDevice2.data.snapshot.stats.xp === 550, fromDevice2.data.snapshot.stats);
+  const device1Grew = makeSnapshot({ totalQuestions: 35, correctAnswers: 29, xp: 420 });
   const device1GrewPut = await putSnapshot(cookieA, deviceA, device1Grew);
   ok("设备 1 新增 5 题后累加（不被设备 2 覆盖）", device1GrewPut.data.snapshot.stats.totalQuestions === 47, device1GrewPut.data.snapshot.stats);
+  ok("设备 1 的 XP 增量累加", device1GrewPut.data.snapshot.stats.xp === 570, device1GrewPut.data.snapshot.stats);
   const repeatDevice2 = await putSnapshot(cookieA, deviceA2, device2Snapshot);
   ok("设备 2 重复上报不重复计数", repeatDevice2.data.snapshot.stats.totalQuestions === 47);
+  ok("重复上报不重复累加 XP", repeatDevice2.data.snapshot.stats.xp === 570, repeatDevice2.data.snapshot.stats);
   ok("正确数按增量累加", repeatDevice2.data.snapshot.stats.correctAnswers === 39, repeatDevice2.data.snapshot.stats);
   ok("分形态计数按设备增量累加", repeatDevice2.data.snapshot.forms["te-form"].attempts === 47);
   ok("分动词计数按设备增量累加", repeatDevice2.data.snapshot.verbs["v-1"].attempts === 47);
@@ -237,6 +304,7 @@ async function main() {
     baselineA.status === 200 && baselineA.data.deviceBaseline?.totalQuestions === 35,
     baselineA.data.deviceBaseline,
   );
+  ok("GET 设备基线包含 XP", baselineA.data.deviceBaseline?.xp === 420, baselineA.data.deviceBaseline);
   const baselineA2 = await call(`/api/sync?deviceId=${deviceA2}`, { cookie: cookieA });
   ok("设备 2 基线独立记录", baselineA2.data.deviceBaseline?.totalQuestions === 12);
   const badBaseline = await call("/api/sync?deviceId=short", { cookie: cookieA });
@@ -268,10 +336,13 @@ async function main() {
   });
   ok("第二个用户注册成功", registeredB.status === 201);
   let cookieB = extractSession(registeredB.setCookie);
+  const meB = await call("/api/auth/me", { cookie: cookieB });
+  ok("获取用户 B 信息成功", meB.status === 200 && meB.data.user.username === userB.username);
+  const userIdB = meB.data.user.id;
   const emptyB = await call("/api/sync", { cookie: cookieB });
   ok("用户 B 看不到用户 A 的数据", emptyB.data.snapshot.stats.totalQuestions === 0);
 
-  const snapshotB = makeSnapshot({ totalQuestions: 7, correctAnswers: 7 });
+  const snapshotB = makeSnapshot({ totalQuestions: 7, correctAnswers: 7, xp: 120 });
   const putB = await call("/api/sync", {
     method: "PUT",
     body: { snapshot: snapshotB, deviceId: deviceA, user_id: userIdA, userId: userIdA },
@@ -284,6 +355,131 @@ async function main() {
   const rereadA = await call("/api/sync", { cookie: cookieA });
   ok("用户 A 的数据未被 B 修改", rereadA.data.snapshot.stats.totalQuestions === 47);
   ok("用户 A 看不到 B 的签到", !rereadA.data.snapshot.checkins.includes("2026-11-21"));
+
+  // 12b. 社交：搜索用户 / 关注 / 粉丝 / 互关好友 / 取关
+  const unauthSearch = await call("/api/users/search?q=test");
+  ok("未登录搜索用户返回 401", unauthSearch.status === 401);
+  const unauthFollows = await call("/api/follows?type=friends");
+  ok("未登录查看关注列表返回 401", unauthFollows.status === 401);
+
+  const searchByUsername = await call(`/api/users/search?q=${encodeURIComponent(userB.username)}`, { cookie: cookieA });
+  const foundByName = searchByUsername.data.users?.find((u) => u.id === userIdB);
+  ok("按用户名搜索到用户 B", searchByUsername.status === 200 && Boolean(foundByName), searchByUsername.data);
+  ok("搜索结果不含联系方式", foundByName && !("contact" in foundByName));
+  ok("公开资料包含 XP", foundByName?.xp === 120, foundByName);
+  ok("搜索结果标记未关注", foundByName && foundByName.isFollowing === false);
+
+  const searchByNickname = await call(`/api/users/search?q=${encodeURIComponent(`玩家_${suffix}`)}`, { cookie: cookieB });
+  ok(
+    "按昵称搜索到用户 A",
+    searchByNickname.status === 200 && searchByNickname.data.users.some((u) => u.id === userIdA),
+    searchByNickname.data,
+  );
+  const searchSelf = await call(`/api/users/search?q=${encodeURIComponent(userA.username)}`, { cookie: cookieA });
+  ok("搜索结果不包含自己", !searchSelf.data.users?.some((u) => u.id === userIdA));
+
+  const selfFollow = await call(`/api/follows/${userIdA}`, { method: "POST", cookie: cookieA });
+  ok("不能关注自己", selfFollow.status === 400 && selfFollow.data.error === "cannot_follow_self");
+
+  const followAB = await call(`/api/follows/${userIdB}`, { method: "POST", cookie: cookieA });
+  ok("A 关注 B 成功", followAB.status === 200 && followAB.data.isFollowing === true && followAB.data.isFriend === false, followAB.data);
+
+  const followingA = await call("/api/follows?type=following", { cookie: cookieA });
+  ok("A 的关注列表包含 B", followingA.data.users?.some((u) => u.id === userIdB) && followingA.data.followingCount === 1);
+  ok("关注列表不含联系方式", !followingA.data.users?.[0]?.contact);
+
+  const followBA = await call(`/api/follows/${userIdA}`, { method: "POST", cookie: cookieB });
+  ok("B 回关 A 后成为好友", followBA.status === 200 && followBA.data.isFriend === true, followBA.data);
+
+  const friendsA = await call("/api/follows?type=friends", { cookie: cookieA });
+  const friendB = friendsA.data.users?.find((u) => u.id === userIdB);
+  ok("互关后出现在 A 的好友列表", friendsA.data.friendCount === 1 && Boolean(friendB), friendsA.data);
+  ok(
+    "好友列表可见联系方式",
+    friendB?.contact?.platform === "Discord" && friendB?.contact?.id === `player_${suffix}`,
+    friendB?.contact,
+  );
+
+  const followersA = await call("/api/follows?type=followers", { cookie: cookieA });
+  ok("A 的粉丝列表包含 B", followersA.data.users?.some((u) => u.id === userIdB) && followersA.data.followerCount === 1);
+  const followingB = await call("/api/follows?type=following", { cookie: cookieB });
+  ok("B 的关注列表包含 A", followingB.data.users?.some((u) => u.id === userIdA));
+  const invalidType = await call("/api/follows?type=unknown", { cookie: cookieA });
+  ok("非法列表类型返回 400", invalidType.status === 400 && invalidType.data.error === "invalid_type");
+
+  // 12c. 排行榜与他人个人主页
+  const unauthLeaderboard = await call("/api/leaderboard?type=xp");
+  ok("未登录访问排行榜返回 401", unauthLeaderboard.status === 401);
+  const xpBoard = await call("/api/leaderboard?type=xp", { cookie: cookieA });
+  const xpIds = (xpBoard.data.users ?? []).map((u) => u.id);
+  const rankA = xpIds.indexOf(userIdA);
+  const rankB = xpIds.indexOf(userIdB);
+  ok("XP 排行榜包含 A 与 B", xpBoard.status === 200 && xpBoard.data.type === "xp" && rankA >= 0 && rankB >= 0, xpBoard.data);
+  ok(
+    "XP 排行榜按 XP 降序（A 高于 B）",
+    rankA < rankB && xpBoard.data.users[rankA].xp === 570 && xpBoard.data.users[rankB].xp === 120,
+    { rankA, rankB },
+  );
+  ok("排行榜名次连续", xpBoard.data.users.every((u, i) => u.rank === i + 1));
+  const streakBoard = await call("/api/leaderboard?type=streak", { cookie: cookieA });
+  const streakIds = (streakBoard.data.users ?? []).map((u) => u.id);
+  const streakA = streakIds.indexOf(userIdA);
+  const streakB = streakIds.indexOf(userIdB);
+  ok(
+    "连胜排行榜返回当前与最长连胜",
+    streakBoard.data.type === "streak" &&
+      streakBoard.data.users[streakA]?.streak?.current === 3 &&
+      streakBoard.data.users[streakA]?.streak?.longest === 7,
+    { streakA },
+  );
+  ok("同连胜时按最长连胜与 XP 排序（A 在 B 前）", streakA < streakB, { streakA, streakB });
+  const invalidBoard = await call("/api/leaderboard?type=unknown", { cookie: cookieA });
+  ok("非法排行榜类型返回 400", invalidBoard.status === 400 && invalidBoard.data.error === "invalid_type");
+
+  const detailB = await call(`/api/users/${userIdB}`, { cookie: cookieA });
+  ok(
+    "访问他人个人主页成功",
+    detailB.status === 200 && detailB.data.user.id === userIdB && detailB.data.user.isSelf === false,
+    detailB.data,
+  );
+  ok(
+    "他人主页展示 XP、连胜与局数",
+    detailB.data.user.xp === 120 &&
+      detailB.data.user.streak?.current === 3 &&
+      detailB.data.user.streak?.longest === 7 &&
+      detailB.data.user.totalSessions > 0,
+    detailB.data.user,
+  );
+  ok("好友主页可见联系方式", detailB.data.user.contact?.platform === "Discord");
+  ok(
+    "他人主页展示关注/粉丝/好友数量",
+    detailB.data.user.followingCount === 1 &&
+      detailB.data.user.followerCount === 1 &&
+      detailB.data.user.friendCount === 1,
+    detailB.data.user,
+  );
+  const selfDetail = await call(`/api/users/${userIdA}`, { cookie: cookieA });
+  ok(
+    "访问自己的主页标记 isSelf 并可见联系方式",
+    selfDetail.data.user.isSelf === true && selfDetail.data.user.contact?.platform === "Discord",
+  );
+  const missingUser = await call("/api/users/not-a-real-user", { cookie: cookieA });
+  ok("不存在的用户返回 404", missingUser.status === 404 && missingUser.data.error === "user_not_found");
+  const invalidUser = await call(`/api/users/${"x".repeat(80)}`, { cookie: cookieA });
+  ok("非法用户 ID 返回 400", invalidUser.status === 400 && invalidUser.data.error === "invalid_user");
+
+  const unfollowAB = await call(`/api/follows/${userIdB}`, { method: "DELETE", cookie: cookieA });
+  ok("A 取关 B 后不再是好友", unfollowAB.status === 200 && unfollowAB.data.isFollowing === false && unfollowAB.data.isFriend === false);
+  const friendsAfterUnfollow = await call("/api/follows?type=friends", { cookie: cookieA });
+  ok("取关后好友列表移除 B", friendsAfterUnfollow.data.friendCount === 0 && friendsAfterUnfollow.data.users.length === 0);
+  const followersAfterUnfollow = await call("/api/follows?type=followers", { cookie: cookieA });
+  ok("取关不影响对方对我的关注", followersAfterUnfollow.data.followerCount === 1);
+  const detailBAfter = await call(`/api/users/${userIdB}`, { cookie: cookieA });
+  ok(
+    "非好友主页隐藏联系方式",
+    detailBAfter.status === 200 && detailBAfter.data.user.isFriend === false && !detailBAfter.data.user.contact,
+    detailBAfter.data.user,
+  );
 
   // 13. 登录频率限制
   const missing = `e2e_missing_${suffix}`;
@@ -325,19 +521,22 @@ async function main() {
     cookie: cookieB,
   });
   ok("删除账号成功", deletedB.status === 200, deletedB.data);
-  const meB = await call("/api/auth/me", { cookie: cookieB });
-  ok("删除后会话失效", meB.status === 401);
+  const meBDeleted = await call("/api/auth/me", { cookie: cookieB });
+  ok("删除后会话失效", meBDeleted.status === 401);
   const loginB = await call("/api/auth/login", {
     method: "POST",
     body: { username: userB.username, password: userB.password },
   });
   ok("删除后无法登录", loginB.status === 401);
+  const followersAfterDelete = await call("/api/follows?type=followers", { cookie: cookieA });
+  ok("删除账号后关注关系级联清理", followersAfterDelete.data.followerCount === 0, followersAfterDelete.data);
 
   // 16. 「保留本地」覆盖模式：用本机完整聚合值替换云端对应数据
-  const replaceSnapshot = makeSnapshot({ totalQuestions: 5, correctAnswers: 4, settingsUpdatedAt: 5_000_000, theme: "light" });
+  const replaceSnapshot = makeSnapshot({ totalQuestions: 5, correctAnswers: 4, xp: 60, settingsUpdatedAt: 5_000_000, theme: "light" });
   const replaced = await putSnapshot(cookieA, deviceA, replaceSnapshot, "replace");
   ok("覆盖模式上传成功", replaced.status === 200, replaced.data);
   ok("覆盖后统计以本机为准（不累加）", replaced.data.snapshot.stats.totalQuestions === 5, replaced.data.snapshot.stats);
+  ok("覆盖后 XP 以本机为准", replaced.data.snapshot.stats.xp === 60, replaced.data.snapshot.stats);
   ok("覆盖后分形态计数被替换", replaced.data.snapshot.forms["te-form"].attempts === 5);
   ok("覆盖后分动词计数被替换", replaced.data.snapshot.verbs["v-1"].attempts === 5);
   ok("覆盖后设置被替换（theme=light）", replaced.data.snapshot.settings.data.theme === "light");

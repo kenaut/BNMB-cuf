@@ -1,4 +1,5 @@
 import type { Env } from "../types";
+import { parseSensitiveWords } from "../lib/sensitive";
 import { mergeRecent, mergeStreak, mergeWrongBook } from "./merge";
 import {
   defaultSettings,
@@ -20,6 +21,7 @@ interface StatsRow {
   correct_answers: number;
   total_sessions: number;
   total_elapsed_ms: number;
+  xp: number;
   streak_current: number;
   streak_longest: number;
   last_study_date: string | null;
@@ -70,7 +72,7 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
   ] = await env.DB.batch([
       env.DB.prepare("SELECT data, updated_at FROM user_settings WHERE user_id = ?").bind(userId),
       env.DB.prepare(
-        `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms,
+        `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms, xp,
                 streak_current, streak_longest, last_study_date, updated_at
          FROM user_stats WHERE user_id = ?`,
       ).bind(userId),
@@ -104,7 +106,10 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
   if (settingsRow) {
     let parsed: SyncSnapshot["settings"]["data"] | null = null;
     try {
-      parsed = parseSettings(JSON.parse(settingsRow.data));
+      parsed = parseSettings(
+        JSON.parse(settingsRow.data),
+        parseSensitiveWords(env.SENSITIVE_WORDS),
+      );
     } catch {
       parsed = null;
     }
@@ -121,6 +126,7 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
       correctAnswers: statsRow.correct_answers,
       totalSessions: statsRow.total_sessions,
       totalElapsedMs: statsRow.total_elapsed_ms,
+      xp: statsRow.xp,
       streak: {
         current: statsRow.streak_current,
         longest: statsRow.streak_longest,
@@ -176,7 +182,13 @@ async function runBatched(env: Env, statements: D1PreparedStatement[]): Promise<
 }
 
 interface DeviceBaseline {
-  stats: { totalQuestions: number; correctAnswers: number; totalSessions: number; totalElapsedMs: number };
+  stats: {
+    totalQuestions: number;
+    correctAnswers: number;
+    totalSessions: number;
+    totalElapsedMs: number;
+    xp: number;
+  };
   forms: Record<string, Counter>;
   verbs: Record<string, Counter>;
 }
@@ -189,7 +201,7 @@ export async function loadDeviceBaseline(
 ): Promise<DeviceBaseline> {
   const [statsResult, formsResult, verbsResult] = await env.DB.batch([
     env.DB.prepare(
-      `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms
+      `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms, xp
        FROM sync_devices WHERE user_id = ? AND device_id = ?`,
     ).bind(userId, deviceId),
     env.DB.prepare(
@@ -212,6 +224,7 @@ export async function loadDeviceBaseline(
     correct_answers: number;
     total_sessions: number;
     total_elapsed_ms: number;
+    xp: number;
   } | null;
   return {
     stats: {
@@ -219,6 +232,7 @@ export async function loadDeviceBaseline(
       correctAnswers: statsRow?.correct_answers ?? 0,
       totalSessions: statsRow?.total_sessions ?? 0,
       totalElapsedMs: statsRow?.total_elapsed_ms ?? 0,
+      xp: statsRow?.xp ?? 0,
     },
     forms: toMap(formsResult.results),
     verbs: toMap(verbsResult.results),
@@ -295,6 +309,7 @@ export async function mergeAndSave(
     correctAnswers: Math.max(0, incoming.stats.correctAnswers - baseline.stats.correctAnswers),
     totalSessions: Math.max(0, incoming.stats.totalSessions - baseline.stats.totalSessions),
     totalElapsedMs: Math.max(0, incoming.stats.totalElapsedMs - baseline.stats.totalElapsedMs),
+    xp: Math.max(0, incoming.stats.xp - baseline.stats.xp),
   };
   const countedDelta = {
     ...delta,
@@ -305,6 +320,7 @@ export async function mergeAndSave(
     correctAnswers: current.stats.correctAnswers + countedDelta.correctAnswers,
     totalSessions: current.stats.totalSessions + countedDelta.totalSessions,
     totalElapsedMs: current.stats.totalElapsedMs + countedDelta.totalElapsedMs,
+    xp: current.stats.xp + countedDelta.xp,
     streak: mergeStreak(current.stats.streak, incoming.stats.streak),
     updatedAt: current.stats.updatedAt,
   };
@@ -313,6 +329,7 @@ export async function mergeAndSave(
     countedDelta.correctAnswers > 0 ||
     countedDelta.totalSessions > 0 ||
     countedDelta.totalElapsedMs > 0 ||
+    countedDelta.xp > 0 ||
     stats.streak.current !== current.stats.streak.current ||
     stats.streak.longest !== current.stats.streak.longest ||
     stats.streak.lastStudyDate !== current.stats.streak.lastStudyDate;
@@ -321,14 +338,15 @@ export async function mergeAndSave(
     statements.push(
       env.DB.prepare(
         `INSERT INTO user_stats
-           (user_id, total_questions, correct_answers, total_sessions, total_elapsed_ms,
+           (user_id, total_questions, correct_answers, total_sessions, total_elapsed_ms, xp,
             streak_current, streak_longest, last_study_date, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(user_id) DO UPDATE SET
            total_questions = excluded.total_questions,
            correct_answers = excluded.correct_answers,
            total_sessions = excluded.total_sessions,
            total_elapsed_ms = excluded.total_elapsed_ms,
+           xp = excluded.xp,
            streak_current = excluded.streak_current,
            streak_longest = excluded.streak_longest,
            last_study_date = excluded.last_study_date,
@@ -339,6 +357,7 @@ export async function mergeAndSave(
         stats.correctAnswers,
         stats.totalSessions,
         stats.totalElapsedMs,
+        stats.xp,
         stats.streak.current,
         stats.streak.longest,
         stats.streak.lastStudyDate,
@@ -376,13 +395,14 @@ export async function mergeAndSave(
   statements.push(
     env.DB.prepare(
       `INSERT INTO sync_devices
-         (user_id, device_id, total_questions, correct_answers, total_sessions, total_elapsed_ms, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
+         (user_id, device_id, total_questions, correct_answers, total_sessions, total_elapsed_ms, xp, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(user_id, device_id) DO UPDATE SET
          total_questions = MAX(sync_devices.total_questions, excluded.total_questions),
          correct_answers = MAX(sync_devices.correct_answers, excluded.correct_answers),
          total_sessions = MAX(sync_devices.total_sessions, excluded.total_sessions),
          total_elapsed_ms = MAX(sync_devices.total_elapsed_ms, excluded.total_elapsed_ms),
+         xp = MAX(sync_devices.xp, excluded.xp),
          updated_at = MAX(sync_devices.updated_at, excluded.updated_at)`,
     ).bind(
       userId,
@@ -391,6 +411,7 @@ export async function mergeAndSave(
       incoming.stats.correctAnswers,
       incoming.stats.totalSessions,
       incoming.stats.totalElapsedMs,
+      incoming.stats.xp,
       now,
     ),
   );
@@ -567,14 +588,15 @@ export async function replaceAndSave(
   statements.push(
     env.DB.prepare(
       `INSERT INTO user_stats
-         (user_id, total_questions, correct_answers, total_sessions, total_elapsed_ms,
+         (user_id, total_questions, correct_answers, total_sessions, total_elapsed_ms, xp,
           streak_current, streak_longest, last_study_date, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(user_id) DO UPDATE SET
          total_questions = excluded.total_questions,
          correct_answers = excluded.correct_answers,
          total_sessions = excluded.total_sessions,
          total_elapsed_ms = excluded.total_elapsed_ms,
+         xp = excluded.xp,
          streak_current = excluded.streak_current,
          streak_longest = excluded.streak_longest,
          last_study_date = excluded.last_study_date,
@@ -585,6 +607,7 @@ export async function replaceAndSave(
       incoming.stats.correctAnswers,
       incoming.stats.totalSessions,
       incoming.stats.totalElapsedMs,
+      incoming.stats.xp,
       incoming.stats.streak.current,
       incoming.stats.streak.longest,
       incoming.stats.streak.lastStudyDate,
@@ -677,13 +700,14 @@ export async function replaceAndSave(
   statements.push(
     env.DB.prepare(
       `INSERT INTO sync_devices
-         (user_id, device_id, total_questions, correct_answers, total_sessions, total_elapsed_ms, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
+         (user_id, device_id, total_questions, correct_answers, total_sessions, total_elapsed_ms, xp, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(user_id, device_id) DO UPDATE SET
          total_questions = excluded.total_questions,
          correct_answers = excluded.correct_answers,
          total_sessions = excluded.total_sessions,
          total_elapsed_ms = excluded.total_elapsed_ms,
+         xp = excluded.xp,
          updated_at = excluded.updated_at`,
     ).bind(
       userId,
@@ -692,6 +716,7 @@ export async function replaceAndSave(
       incoming.stats.correctAnswers,
       incoming.stats.totalSessions,
       incoming.stats.totalElapsedMs,
+      incoming.stats.xp,
       now,
     ),
   );

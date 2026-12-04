@@ -5,6 +5,7 @@ import {
   verifyPassword,
 } from "../lib/crypto";
 import { errorJson, json, readJsonBody } from "../lib/http";
+import { containsSensitiveWord, parseSensitiveWords } from "../lib/sensitive";
 import {
   clearSessionCookie,
   createSession,
@@ -44,9 +45,12 @@ function parseCredentials(raw: unknown): Credentials | null {
   return { username: raw.username.trim(), password: raw.password };
 }
 
-function validationError(credentials: Credentials): string | null {
+function validationError(credentials: Credentials, words: readonly string[]): string | null {
   if (!USERNAME_RE.test(credentials.username)) {
     return "username_invalid";
+  }
+  if (containsSensitiveWord(credentials.username, words)) {
+    return "username_blocked";
   }
   if (
     credentials.password.length < PASSWORD_MIN ||
@@ -107,7 +111,10 @@ async function cleanupAttempts(env: Env): Promise<void> {
 export async function handleRegister(request: Request, env: Env): Promise<Response> {
   const credentials = parseCredentials(await readJsonBody(request));
   if (!credentials) return errorJson("invalid_payload", 400);
-  const invalid = validationError(credentials);
+  const invalid = validationError(
+    credentials,
+    parseSensitiveWords(env.SENSITIVE_WORDS),
+  );
   if (invalid) return errorJson(invalid, 400);
 
   const ip = clientIp(request);

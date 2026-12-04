@@ -1,4 +1,5 @@
 import { errorJson, json, readJsonBody } from "../lib/http";
+import { parseSensitiveWords } from "../lib/sensitive";
 import { getSessionUser } from "../lib/session";
 import type { Env } from "../types";
 import { loadDeviceBaseline, loadSnapshot, mergeAndSave, replaceAndSave } from "../sync/store";
@@ -30,6 +31,7 @@ export async function handleSyncGet(request: Request, env: Env): Promise<Respons
       correctAnswers: baseline.stats.correctAnswers,
       totalSessions: baseline.stats.totalSessions,
       totalElapsedMs: baseline.stats.totalElapsedMs,
+      xp: baseline.stats.xp,
       forms: baseline.forms,
       verbs: baseline.verbs,
     },
@@ -49,7 +51,11 @@ export async function handleSyncPut(request: Request, env: Env): Promise<Respons
   if (!isRecord(body)) return errorJson("invalid_payload", 400);
   const deviceId = typeof body.deviceId === "string" ? body.deviceId : "";
   if (!DEVICE_ID_RE.test(deviceId)) return errorJson("invalid_device", 400);
-  const snapshot = parseSnapshot(body.snapshot, Date.now());
+  const snapshot = parseSnapshot(
+    body.snapshot,
+    Date.now(),
+    parseSensitiveWords(env.SENSITIVE_WORDS),
+  );
   if (!snapshot) return errorJson("invalid_payload", 400);
 
   const merged =

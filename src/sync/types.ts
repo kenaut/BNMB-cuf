@@ -1,4 +1,5 @@
 /** 云同步数据结构（与 worker/src/sync/types.ts 保持一致） */
+import type { Profile } from "../storage/progress";
 
 export interface Counter {
   attempts: number;
@@ -6,7 +7,7 @@ export interface Counter {
 }
 
 export interface SettingsData {
-  profile: { nickname: string; avatar?: string };
+  profile: Profile;
   preferences: {
     showFurigana: boolean;
     showFormLabel: boolean;
@@ -29,6 +30,8 @@ export interface StatsData {
   correctAnswers: number;
   totalSessions: number;
   totalElapsedMs: number;
+  /** 累计 XP */
+  xp: number;
   streak: StreakData;
   updatedAt: number;
 }

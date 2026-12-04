@@ -7,6 +7,14 @@ import {
   handleMe,
   handleRegister,
 } from "./routes/auth";
+import {
+  handleFollow,
+  handleFollowList,
+  handleLeaderboard,
+  handleUnfollow,
+  handleUserProfile,
+  handleUserSearch,
+} from "./routes/follows";
 import { handleSyncGet, handleSyncPut } from "./routes/sync";
 import type { Env } from "./types";
 
@@ -89,6 +97,29 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/sync") {
     if (method === "GET") return handleSyncGet(request, env);
     if (method === "PUT") return handleSyncPut(request, env);
+    return errorJson("method_not_allowed", 405);
+  }
+
+  if (path === "/api/users/search") {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleUserSearch(request, env);
+  }
+  if (path.startsWith("/api/users/")) {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleUserProfile(request, env, decodeURIComponent(path.slice("/api/users/".length)));
+  }
+  if (path === "/api/leaderboard") {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleLeaderboard(request, env);
+  }
+  if (path === "/api/follows") {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleFollowList(request, env);
+  }
+  if (path.startsWith("/api/follows/")) {
+    const targetId = decodeURIComponent(path.slice("/api/follows/".length));
+    if (method === "POST") return handleFollow(request, env, targetId);
+    if (method === "DELETE") return handleUnfollow(request, env, targetId);
     return errorJson("method_not_allowed", 405);
   }
 

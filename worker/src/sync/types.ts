@@ -1,12 +1,31 @@
 /** 云同步数据结构（与前端 src/sync/types.ts 保持一致） */
+import { containsSensitiveWord } from "../lib/sensitive";
 
 export interface Counter {
   attempts: number;
   correct: number;
 }
 
+export type Gender = "male" | "female" | "other" | "private";
+export type JlptLevel = "N1" | "N2" | "N3" | "N4" | "N5" | "none";
+
+export interface ProfileContact {
+  platform: string;
+  id: string;
+}
+
+export interface Profile {
+  nickname: string;
+  avatar?: string;
+  gender?: Gender;
+  country?: string;
+  region?: string;
+  jlpt?: JlptLevel;
+  contact?: ProfileContact;
+}
+
 export interface SettingsData {
-  profile: { nickname: string; avatar?: string };
+  profile: Profile;
   preferences: {
     showFurigana: boolean;
     showFormLabel: boolean;
@@ -29,6 +48,8 @@ export interface StatsData {
   correctAnswers: number;
   totalSessions: number;
   totalElapsedMs: number;
+  /** 累计 XP */
+  xp: number;
   streak: StreakData;
   updatedAt: number;
 }
@@ -73,6 +94,9 @@ export const MAX_RECENT_RESULTS = 50;
 export const MAX_WRONG_BOOK = 500;
 export const MAX_WRONG_BOOK_DELETED = 1000;
 export const MAX_AVATAR_LENGTH = 200_000;
+export const MAX_REGION_LENGTH = 40;
+export const MAX_CONTACT_PLATFORM_LENGTH = 30;
+export const MAX_CONTACT_ID_LENGTH = 64;
 
 export function defaultSettings(): SettingsData {
   return {
@@ -97,6 +121,7 @@ export function emptySnapshot(): SyncSnapshot {
       correctAnswers: 0,
       totalSessions: 0,
       totalElapsedMs: 0,
+      xp: 0,
       streak: { current: 0, longest: 0, lastStudyDate: null },
       updatedAt: 0,
     },
@@ -129,22 +154,60 @@ function isDateString(value: unknown): value is string {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
+function trimmedText(value: unknown, max: number): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const text = value.trim();
+  return text ? text.slice(0, max) : undefined;
+}
+
+const GENDERS: readonly string[] = ["male", "female", "other", "private"];
+const JLPT_LEVELS: readonly string[] = ["N1", "N2", "N3", "N4", "N5", "none"];
+
+/** 校验个人资料字段；昵称含敏感词时回退默认值，避免整个快照同步失败 */
+function parseProfile(raw: unknown, words: readonly string[]): Profile {
+  const profileRaw = isRecord(raw) ? raw : {};
+  const rawNickname =
+    typeof profileRaw.nickname === "string" ? profileRaw.nickname.trim().slice(0, 24) : "";
+  const profile: Profile = {
+    nickname:
+      rawNickname && !containsSensitiveWord(rawNickname, words) ? rawNickname : "学习者",
+  };
+  if (
+    typeof profileRaw.avatar === "string" &&
+    profileRaw.avatar.length > 0 &&
+    profileRaw.avatar.length <= MAX_AVATAR_LENGTH
+  ) {
+    profile.avatar = profileRaw.avatar;
+  }
+  if (typeof profileRaw.gender === "string" && GENDERS.includes(profileRaw.gender)) {
+    profile.gender = profileRaw.gender as Gender;
+  }
+  if (typeof profileRaw.country === "string" && /^[A-Z]{2,5}$/.test(profileRaw.country)) {
+    profile.country = profileRaw.country;
+  }
+  const region = trimmedText(profileRaw.region, MAX_REGION_LENGTH);
+  if (region) profile.region = region;
+  if (typeof profileRaw.jlpt === "string" && JLPT_LEVELS.includes(profileRaw.jlpt)) {
+    profile.jlpt = profileRaw.jlpt as JlptLevel;
+  }
+  if (isRecord(profileRaw.contact)) {
+    const platform = trimmedText(profileRaw.contact.platform, MAX_CONTACT_PLATFORM_LENGTH);
+    const id = trimmedText(profileRaw.contact.id, MAX_CONTACT_ID_LENGTH);
+    if (platform && id) profile.contact = { platform, id };
+  }
+  return profile;
+}
+
 /** 校验设置字段并生成规范化对象；结构错误返回 null */
-export function parseSettings(raw: unknown): SettingsData | null {
+export function parseSettings(
+  raw: unknown,
+  words: readonly string[] = [],
+): SettingsData | null {
   if (!isRecord(raw)) return null;
   const base = defaultSettings();
-  const profile = isRecord(raw.profile) ? raw.profile : {};
   const prefs = isRecord(raw.preferences) ? raw.preferences : {};
-  const nickname =
-    typeof profile.nickname === "string" ? profile.nickname.trim().slice(0, 24) || "学习者" : "学习者";
-  const avatar =
-    typeof profile.avatar === "string" &&
-    profile.avatar.length > 0 &&
-    profile.avatar.length <= MAX_AVATAR_LENGTH
-      ? profile.avatar
-      : undefined;
   return {
-    profile: { nickname, ...(avatar ? { avatar } : {}) },
+    profile: parseProfile(raw.profile, words),
     preferences: {
       showFurigana:
         typeof prefs.showFurigana === "boolean" ? prefs.showFurigana : base.preferences.showFurigana,
@@ -259,10 +322,14 @@ function parseWrongBookDeleted(raw: unknown, now: number): Record<string, number
  * 解析并规范化客户端上传的快照；结构错误返回 null。
  * updatedAt 会被限制在 [0, now]，避免客户端时钟超前导致永久压过其他设备。
  */
-export function parseSnapshot(raw: unknown, now: number): SyncSnapshot | null {
+export function parseSnapshot(
+  raw: unknown,
+  now: number,
+  words: readonly string[] = [],
+): SyncSnapshot | null {
   if (!isRecord(raw) || raw.version !== 1) return null;
   const settingsRaw = isRecord(raw.settings) ? raw.settings : {};
-  const data = parseSettings(settingsRaw.data);
+  const data = parseSettings(settingsRaw.data, words);
   if (!data) return null;
   const statsRaw = isRecord(raw.stats) ? raw.stats : {};
   const streakRaw = isRecord(statsRaw.streak) ? statsRaw.streak : {};
@@ -277,6 +344,7 @@ export function parseSnapshot(raw: unknown, now: number): SyncSnapshot | null {
       correctAnswers: Math.min(nonNegativeInt(statsRaw.correctAnswers), totalQuestions),
       totalSessions: nonNegativeInt(statsRaw.totalSessions),
       totalElapsedMs: nonNegativeInt(statsRaw.totalElapsedMs),
+      xp: nonNegativeInt(statsRaw.xp),
       streak: {
         current: nonNegativeInt(streakRaw.current),
         longest: nonNegativeInt(streakRaw.longest),

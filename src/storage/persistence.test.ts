@@ -13,6 +13,7 @@ import {
 import {
   createDefaultProgress,
   MAX_AVATAR_LENGTH,
+  MAX_REGION_LENGTH,
   PROGRESS_VERSION,
   type PracticeMode,
   type UserProgress,
@@ -266,6 +267,52 @@ describe("profile.avatar 持久化", () => {
       [STORAGE_KEY]: JSON.stringify({ version: PROGRESS_VERSION, profile: { avatar: 123 } }),
     });
     expect(loadProgress(s2).profile.avatar).toBeUndefined();
+  });
+});
+
+describe("profile 扩展字段持久化", () => {
+  it("性别 / 地区 / JLPT / 联系方式保存读回", () => {
+    const s = fakeStorage();
+    const profile = {
+      nickname: "小明",
+      gender: "female" as const,
+      country: "CN",
+      region: "海南",
+      jlpt: "N2" as const,
+      contact: { platform: "Discord", id: "xiaoming#1" },
+    };
+    saveProgress({ ...sampleProgress(), profile }, s);
+    expect(loadProgress(s).profile).toEqual(profile);
+  });
+
+  it("非法枚举值被丢弃（gender / country / jlpt）", () => {
+    const s = fakeStorage({
+      [STORAGE_KEY]: JSON.stringify({
+        version: PROGRESS_VERSION,
+        profile: { nickname: "小明", gender: "alien", country: "cn", jlpt: "N9" },
+      }),
+    });
+    const p = loadProgress(s).profile;
+    expect(p.gender).toBeUndefined();
+    expect(p.country).toBeUndefined();
+    expect(p.jlpt).toBeUndefined();
+  });
+
+  it("行政区超长截断，联系方式缺字段时整体丢弃", () => {
+    const s = fakeStorage({
+      [STORAGE_KEY]: JSON.stringify({
+        version: PROGRESS_VERSION,
+        profile: {
+          nickname: "小明",
+          country: "OTHER",
+          region: "x".repeat(60),
+          contact: { platform: "Discord", id: "   " },
+        },
+      }),
+    });
+    const p = loadProgress(s).profile;
+    expect(p.region).toHaveLength(MAX_REGION_LENGTH);
+    expect(p.contact).toBeUndefined();
   });
 });
 

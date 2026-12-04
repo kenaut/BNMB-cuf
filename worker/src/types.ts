@@ -5,4 +5,6 @@ export interface Env {
   APP_ORIGIN?: string;
   /** 可选：PBKDF2 迭代次数（默认 600000，最低 100000）。免费版 Workers CPU 受限时可下调。 */
   PBKDF2_ITERATIONS?: string;
+  /** 可选：敏感词库（逗号或换行分隔），通过 Secret 配置，不写入源码 */
+  SENSITIVE_WORDS?: string;
 }

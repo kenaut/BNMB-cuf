@@ -4,6 +4,7 @@ import { FORM_LABELS } from "../domain/conjugate";
 import type { Question } from "../quiz/quiz";
 import type { SessionResult } from "../training/session";
 import { formatClock, formatPercent, formatSeconds } from "../training/format";
+import { xpForSession } from "../training/xp";
 import { loadProgress } from "../storage/persistence";
 import RubyText from "./RubyText";
 
@@ -50,6 +51,7 @@ export default function ResultScreen({ result, questions, onRestart, onHome }: R
         }}
       >
         <StatBox label="答对题数" value={`${result.correct} / ${result.total}`} />
+        <StatBox label="本局 XP" value={`+${xpForSession(result)}`} />
         <StatBox label="总用时" value={formatClock(result.durationMs)} />
         <StatBox label="平均每题" value={formatSeconds(result.averageMs)} />
       </div>

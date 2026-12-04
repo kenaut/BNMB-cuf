@@ -3,7 +3,9 @@ import { AccountProvider, useAccount } from "./account/AccountProvider";
 import { AuthProvider } from "./auth/AuthProvider";
 import AccountBadge from "./components/AccountBadge";
 import AccountChooser from "./components/AccountChooser";
+import FriendsPage from "./components/FriendsPage";
 import LearnScreen from "./components/LearnScreen";
+import LeaderboardPage from "./components/LeaderboardPage";
 import SettingsScreen, { ModeSelectModal } from "./components/SettingsScreen";
 import SyncConflictModal from "./components/SyncConflictModal";
 import Training from "./training/Training";
@@ -13,7 +15,7 @@ import type { PracticeMode } from "./storage/progress";
 import { SyncProvider } from "./sync/SyncProvider";
 import { useTheme } from "./theme/useTheme";
 
-type Tab = "home" | "learn" | "table" | "settings";
+type Tab = "home" | "learn" | "table" | "leaderboard" | "friends" | "settings";
 
 /** 应用根：登录状态 → 账户模式 → 云同步（本地模式不触发同步） */
 export default function App() {
@@ -74,6 +76,12 @@ function AppShell() {
         <TabButton active={tab === "table"} onClick={() => setTab("table")}>
           查词
         </TabButton>
+        <TabButton active={tab === "leaderboard"} onClick={() => setTab("leaderboard")}>
+          排行
+        </TabButton>
+        <TabButton active={tab === "friends"} onClick={() => setTab("friends")}>
+          好友
+        </TabButton>
         <TabButton active={tab === "settings"} onClick={() => setTab("settings")}>
           设置
         </TabButton>
@@ -83,6 +91,8 @@ function AppShell() {
         {tab === "home" && <Training />}
         {tab === "learn" && <LearnScreen />}
         {tab === "table" && <VerbTable />}
+        {tab === "leaderboard" && <LeaderboardPage />}
+        {tab === "friends" && <FriendsPage />}
         {tab === "settings" && (
           <SettingsScreen themeMode={theme.mode} onThemeChange={theme.changeTheme} />
         )}
