@@ -32,6 +32,8 @@ function cloud(overrides: Partial<SyncSnapshot> = {}): SyncSnapshot {
     verbs: {},
     checkins: [],
     recentResults: [],
+    wrongBook: [],
+    wrongBookDeleted: {},
     ...overrides,
   };
 }

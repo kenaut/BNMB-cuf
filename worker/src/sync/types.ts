@@ -43,6 +43,17 @@ export interface RecentResult {
   elapsedMs: number;
 }
 
+/** 错题本条目：wrong_key = verbId|form|direction */
+export interface WrongBookEntry {
+  id: string;
+  verbId: string;
+  form: string;
+  direction: "forward" | "reverse";
+  kind: "input" | "choice";
+  wrongCount: number;
+  lastWrongAt: number;
+}
+
 export interface SyncSnapshot {
   version: 1;
   settings: { data: SettingsData; updatedAt: number };
@@ -51,12 +62,16 @@ export interface SyncSnapshot {
   verbs: Record<string, Counter>;
   checkins: string[];
   recentResults: RecentResult[];
+  wrongBook: WrongBookEntry[];
+  wrongBookDeleted: Record<string, number>;
 }
 
 export const MAX_FORMS = 100;
 export const MAX_VERBS = 2000;
 export const MAX_CHECKINS = 3000;
 export const MAX_RECENT_RESULTS = 50;
+export const MAX_WRONG_BOOK = 500;
+export const MAX_WRONG_BOOK_DELETED = 1000;
 export const MAX_AVATAR_LENGTH = 200_000;
 
 export function defaultSettings(): SettingsData {
@@ -89,6 +104,8 @@ export function emptySnapshot(): SyncSnapshot {
     verbs: {},
     checkins: [],
     recentResults: [],
+    wrongBook: [],
+    wrongBookDeleted: {},
   };
 }
 
@@ -181,6 +198,63 @@ function parseRecentResults(raw: unknown): RecentResult[] {
   return out;
 }
 
+/** 错题去重键（与前端 wrongEntryId 保持一致） */
+export function wrongBookKey(verbId: string, form: string, direction: string): string {
+  return `${verbId}|${form}|${direction}`;
+}
+
+function parseWrongBookEntry(item: unknown, now: number): WrongBookEntry | null {
+  if (!isRecord(item)) return null;
+  const { verbId, form, direction, kind } = item;
+  if (typeof verbId !== "string" || verbId === "" || verbId.length > 100) return null;
+  if (typeof form !== "string" || form === "" || form === "dictionary" || form.length > 40) {
+    return null;
+  }
+  if (direction !== "forward" && direction !== "reverse") return null;
+  if (kind !== "input" && kind !== "choice") return null;
+  const wrongCount = Math.min(Math.max(1, nonNegativeInt(item.wrongCount)), 1_000_000);
+  const lastWrongAt = Math.min(nonNegativeInt(item.lastWrongAt), now);
+  return {
+    id: wrongBookKey(verbId, form, direction),
+    verbId,
+    form,
+    direction,
+    kind,
+    wrongCount,
+    lastWrongAt,
+  };
+}
+
+function parseWrongBook(raw: unknown, now: number): WrongBookEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, WrongBookEntry>();
+  for (const item of raw) {
+    const entry = parseWrongBookEntry(item, now);
+    if (!entry) continue;
+    const prev = byId.get(entry.id);
+    if (prev) {
+      prev.wrongCount = Math.max(prev.wrongCount, entry.wrongCount);
+      prev.lastWrongAt = Math.max(prev.lastWrongAt, entry.lastWrongAt);
+    } else {
+      byId.set(entry.id, entry);
+    }
+  }
+  return [...byId.values()].slice(0, MAX_WRONG_BOOK);
+}
+
+function parseWrongBookDeleted(raw: unknown, now: number): Record<string, number> {
+  if (!isRecord(raw)) return {};
+  const items: Array<[string, number]> = [];
+  for (const [key, value] of Object.entries(raw)) {
+    if (key === "" || key.length > 200) continue;
+    const at = nonNegativeInt(value);
+    if (at <= 0) continue;
+    items.push([key, Math.min(at, now)]);
+  }
+  items.sort((a, b) => a[1] - b[1]);
+  return Object.fromEntries(items.slice(-MAX_WRONG_BOOK_DELETED));
+}
+
 /**
  * 解析并规范化客户端上传的快照；结构错误返回 null。
  * updatedAt 会被限制在 [0, now]，避免客户端时钟超前导致永久压过其他设备。
@@ -216,5 +290,7 @@ export function parseSnapshot(raw: unknown, now: number): SyncSnapshot | null {
       ? [...new Set(raw.checkins.filter(isDateString))].sort().slice(0, MAX_CHECKINS)
       : [],
     recentResults: parseRecentResults(raw.recentResults),
+    wrongBook: parseWrongBook(raw.wrongBook, now),
+    wrongBookDeleted: parseWrongBookDeleted(raw.wrongBookDeleted, now),
   };
 }

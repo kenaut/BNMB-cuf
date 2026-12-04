@@ -99,6 +99,18 @@ function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, settingsUpdatedA
         elapsedMs: 60000,
       },
     ],
+    wrongBook: [
+      {
+        id: "taberu|te|forward",
+        verbId: "taberu",
+        form: "te",
+        direction: "forward",
+        kind: "input",
+        wrongCount: 2,
+        lastWrongAt: 1000,
+      },
+    ],
+    wrongBookDeleted: { "taberu|nai|forward": 500 },
     // 以下为不应被服务端保存或回传的敏感 / 未知字段
     ttsApiKey: "sk-should-never-sync",
   };
@@ -167,6 +179,8 @@ async function main() {
   ok("签到去重并排序", JSON.stringify(uploaded.data.snapshot.checkins) === JSON.stringify(["2026-11-19", "2026-11-20"]));
   ok("分形态统计写入", uploaded.data.snapshot.forms["te-form"].attempts === 30);
   ok("设置 JSON 写入", uploaded.data.snapshot.settings.data.practiceMode === "free");
+  ok("错题本写入", uploaded.data.snapshot.wrongBook.length === 1 && uploaded.data.snapshot.wrongBook[0].verbId === "taberu");
+  ok("错题删除墓碑写入", uploaded.data.snapshot.wrongBookDeleted["taberu|nai|forward"] === 500);
 
   // 6. 下载与幂等
   const downloaded = await call("/api/sync", { cookie: cookieA });
@@ -177,6 +191,16 @@ async function main() {
   assert.deepStrictEqual(reuploaded.data.snapshot, uploaded.data.snapshot);
   ok("重复上传幂等（结果不变）", true);
   ok("重复上传不产生重复签到", reuploaded.data.snapshot.checkins.length === 2);
+  ok("重复上传不产生重复错题", reuploaded.data.snapshot.wrongBook.length === 1);
+
+  // 6b. 错题删除同步：墓碑晚于错题记录时，云端删除且不会复活
+  const deleteSnapshot = makeSnapshot();
+  deleteSnapshot.wrongBook = [];
+  deleteSnapshot.wrongBookDeleted = { "taberu|te|forward": Date.now() };
+  const deletedWrong = await putSnapshot(cookieA, deviceA, deleteSnapshot);
+  ok("错题删除墓碑生效", deletedWrong.data.snapshot.wrongBook.length === 0);
+  const reuploadDeleted = await putSnapshot(cookieA, deviceA, makeSnapshot());
+  ok("已删除错题不会被旧快照复活", reuploadDeleted.data.snapshot.wrongBook.length === 0);
 
   // 7. 冲突合并：设备上报较小累计值时，MAX 基线不会被回滚，统计不倒退；较新设置覆盖
   const conflict = makeSnapshot({ totalQuestions: 10, correctAnswers: 5, settingsUpdatedAt: 999_999, theme: "dark" });

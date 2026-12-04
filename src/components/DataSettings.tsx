@@ -7,6 +7,12 @@ import {
   saveProgress,
   serializeProgress,
 } from "../storage/persistence";
+import {
+  clearWrongBook,
+  loadWrongBook,
+  replaceWrongBook,
+  sanitizeWrongBook,
+} from "../storage/wrongbook";
 
 type Status = { type: "ok" | "error"; text: string } | null;
 
@@ -17,7 +23,9 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
 
   const handleExport = () => {
     try {
-      const blob = new Blob([serializeProgress(loadProgress())], { type: "application/json" });
+      const blob = new Blob([serializeProgress(loadProgress(), loadWrongBook())], {
+        type: "application/json",
+      });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -36,11 +44,23 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
       setStatus({ type: "error", text: `导入失败：${result.error}` });
       return;
     }
-    if (!window.confirm("导入将覆盖当前全部学习数据（累计统计、连续天数、历史成绩），确定继续吗？")) {
+    if (
+      !window.confirm(
+        "导入将覆盖当前全部学习数据（累计统计、连续天数、历史成绩、错题本），确定继续吗？",
+      )
+    ) {
       setStatus(null);
       return;
     }
     if (saveProgress(result.progress)) {
+      // 备份中包含错题本时一并恢复；旧备份没有该字段则保留本机现有错题
+      if (result.wrongBook) {
+        const wrongBook = sanitizeWrongBook(
+          result.wrongBook.entries,
+          result.wrongBook.deleted,
+        );
+        replaceWrongBook(wrongBook.entries, wrongBook.deleted);
+      }
       setStatus({ type: "ok", text: "导入成功，数据已更新。" });
       onChanged();
     } else {
@@ -52,6 +72,7 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
     if (!window.confirm("确定要清除全部学习数据吗？")) return;
     if (!window.confirm("再次确认：清除后无法恢复（可先导出备份）。真的要清除吗？")) return;
     clearProgress();
+    clearWrongBook();
     setStatus({ type: "ok", text: "已清除全部学习数据。" });
     onChanged();
   };

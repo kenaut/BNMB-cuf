@@ -6,6 +6,7 @@ import {
   parseImport,
   saveProgress,
   clearProgress,
+  serializeProgress,
   STORAGE_KEY,
   type StorageLike,
 } from "./persistence";
@@ -288,6 +289,49 @@ describe("parseImport", () => {
     const r = parseImport(JSON.stringify({ version: 2 }));
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.error).toMatch(/版本不兼容/);
+  });
+});
+
+describe("错题本备份", () => {
+  const wrongBook = {
+    entries: [
+      {
+        id: "taberu|te|forward",
+        verbId: "taberu",
+        form: "te" as const,
+        direction: "forward" as const,
+        kind: "input" as const,
+        wrongCount: 2,
+        lastWrongAt: 1000,
+      },
+    ],
+    deleted: { "taberu|nai|forward": 2000 },
+  };
+
+  it("导出包含错题条目与删除墓碑", () => {
+    const raw = JSON.parse(serializeProgress(sampleProgress(), wrongBook));
+    expect(raw.wrongBook).toHaveLength(1);
+    expect(raw.wrongBook[0].verbId).toBe("taberu");
+    expect(raw.wrongBookDeleted["taberu|nai|forward"]).toBe(2000);
+    // 学习进度字段仍完整保留
+    expect(raw.totalQuestions).toBe(10);
+  });
+
+  it("导入能取回错题本原始字段", () => {
+    const text = serializeProgress(sampleProgress(), wrongBook);
+    const result = parseImport(text);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.progress.totalQuestions).toBe(10);
+      expect(result.wrongBook?.entries).toHaveLength(1);
+      expect(result.wrongBook?.deleted).toEqual({ "taberu|nai|forward": 2000 });
+    }
+  });
+
+  it("旧备份没有错题字段时不覆盖本机错题", () => {
+    const result = parseImport(JSON.stringify({ version: PROGRESS_VERSION }));
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.wrongBook).toBeUndefined();
   });
 });
 

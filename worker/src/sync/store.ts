@@ -1,9 +1,10 @@
 import type { Env } from "../types";
-import { mergeRecent, mergeStreak } from "./merge";
+import { mergeRecent, mergeStreak, mergeWrongBook } from "./merge";
 import {
   defaultSettings,
   emptySnapshot,
   MAX_RECENT_RESULTS,
+  MAX_WRONG_BOOK,
   parseSettings,
   type Counter,
   type SyncSnapshot,
@@ -40,10 +41,33 @@ interface RecentRow {
   elapsed_ms: number;
 }
 
+interface WrongBookRow {
+  wrong_key: string;
+  verb_id: string;
+  form: string;
+  direction: string;
+  kind: string;
+  wrong_count: number;
+  last_wrong_at: number;
+}
+
+interface WrongDeletedRow {
+  wrong_key: string;
+  deleted_at: number;
+}
+
 /** 读取某用户的云端完整快照；无数据时返回空快照 */
 export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapshot> {
-  const [settingsResult, statsResult, formsResult, verbsResult, checkinsResult, recentResult] =
-    await env.DB.batch([
+  const [
+    settingsResult,
+    statsResult,
+    formsResult,
+    verbsResult,
+    checkinsResult,
+    recentResult,
+    wrongBookResult,
+    wrongDeletedResult,
+  ] = await env.DB.batch([
       env.DB.prepare("SELECT data, updated_at FROM user_settings WHERE user_id = ?").bind(userId),
       env.DB.prepare(
         `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms,
@@ -65,6 +89,13 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
          ORDER BY date_label DESC, id DESC LIMIT ?`,
       )
         .bind(userId, MAX_RECENT_RESULTS),
+      env.DB.prepare(
+        `SELECT wrong_key, verb_id, form, direction, kind, wrong_count, last_wrong_at
+         FROM wrong_book WHERE user_id = ? ORDER BY last_wrong_at DESC LIMIT ?`,
+      ).bind(userId, MAX_WRONG_BOOK),
+      env.DB.prepare(
+        "SELECT wrong_key, deleted_at FROM wrong_book_deleted WHERE user_id = ?",
+      ).bind(userId),
     ]);
 
   const snapshot = emptySnapshot();
@@ -119,6 +150,21 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
     accuracy: r.accuracy,
     elapsedMs: r.elapsed_ms,
   }));
+  snapshot.wrongBook = ((wrongBookResult.results ?? []) as WrongBookRow[]).map((r) => ({
+    id: r.wrong_key,
+    verbId: r.verb_id,
+    form: r.form,
+    direction: r.direction === "reverse" ? "reverse" : "forward",
+    kind: r.kind === "choice" ? "choice" : "input",
+    wrongCount: r.wrong_count,
+    lastWrongAt: r.last_wrong_at,
+  }));
+  snapshot.wrongBookDeleted = Object.fromEntries(
+    ((wrongDeletedResult.results ?? []) as WrongDeletedRow[]).map((r) => [
+      r.wrong_key,
+      r.deleted_at,
+    ]),
+  );
   return snapshot;
 }
 
@@ -410,6 +456,76 @@ export async function mergeAndSave(
     );
   }
 
+  // 错题本：并集合并 + 删除墓碑（幂等，多设备并发答题/删除都不丢）
+  const wrongBook = mergeWrongBook(
+    current.wrongBook,
+    current.wrongBookDeleted,
+    incoming.wrongBook,
+    incoming.wrongBookDeleted,
+  );
+  const currentWrong = new Map(current.wrongBook.map((e) => [e.id, e]));
+  const mergedWrongIds = new Set(wrongBook.entries.map((e) => e.id));
+  for (const entry of wrongBook.entries) {
+    const prev = currentWrong.get(entry.id);
+    if (
+      prev &&
+      prev.wrongCount === entry.wrongCount &&
+      prev.lastWrongAt === entry.lastWrongAt
+    ) {
+      continue;
+    }
+    statements.push(
+      env.DB.prepare(
+        `INSERT INTO wrong_book
+           (user_id, wrong_key, verb_id, form, direction, kind, wrong_count, last_wrong_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(user_id, wrong_key) DO UPDATE SET
+           verb_id = excluded.verb_id,
+           form = excluded.form,
+           direction = excluded.direction,
+           kind = excluded.kind,
+           wrong_count = excluded.wrong_count,
+           last_wrong_at = excluded.last_wrong_at`,
+      ).bind(
+        userId,
+        entry.id,
+        entry.verbId,
+        entry.form,
+        entry.direction,
+        entry.kind,
+        entry.wrongCount,
+        entry.lastWrongAt,
+      ),
+    );
+  }
+  for (const id of currentWrong.keys()) {
+    if (mergedWrongIds.has(id)) continue;
+    statements.push(
+      env.DB.prepare("DELETE FROM wrong_book WHERE user_id = ? AND wrong_key = ?").bind(
+        userId,
+        id,
+      ),
+    );
+  }
+  for (const [id, at] of Object.entries(wrongBook.deleted)) {
+    if (current.wrongBookDeleted[id] === at) continue;
+    statements.push(
+      env.DB.prepare(
+        `INSERT INTO wrong_book_deleted (user_id, wrong_key, deleted_at) VALUES (?, ?, ?)
+         ON CONFLICT(user_id, wrong_key) DO UPDATE SET
+           deleted_at = MAX(wrong_book_deleted.deleted_at, excluded.deleted_at)`,
+      ).bind(userId, id, at),
+    );
+  }
+  for (const id of Object.keys(current.wrongBookDeleted)) {
+    if (id in wrongBook.deleted) continue;
+    statements.push(
+      env.DB.prepare(
+        "DELETE FROM wrong_book_deleted WHERE user_id = ? AND wrong_key = ?",
+      ).bind(userId, id),
+    );
+  }
+
   await runBatched(env, statements);
   return {
     version: 1,
@@ -419,6 +535,8 @@ export async function mergeAndSave(
     verbs: verbs.map,
     checkins,
     recentResults,
+    wrongBook: wrongBook.entries,
+    wrongBookDeleted: wrongBook.deleted,
   };
 }
 
@@ -524,6 +642,37 @@ export async function replaceAndSave(
     );
   }
 
+  // 错题本：先清空该用户，再按上传值重建（含删除墓碑）
+  statements.push(env.DB.prepare("DELETE FROM wrong_book WHERE user_id = ?").bind(userId));
+  for (const entry of incoming.wrongBook) {
+    statements.push(
+      env.DB.prepare(
+        `INSERT INTO wrong_book
+           (user_id, wrong_key, verb_id, form, direction, kind, wrong_count, last_wrong_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(
+        userId,
+        entry.id,
+        entry.verbId,
+        entry.form,
+        entry.direction,
+        entry.kind,
+        entry.wrongCount,
+        entry.lastWrongAt,
+      ),
+    );
+  }
+  statements.push(
+    env.DB.prepare("DELETE FROM wrong_book_deleted WHERE user_id = ?").bind(userId),
+  );
+  for (const [id, at] of Object.entries(incoming.wrongBookDeleted)) {
+    statements.push(
+      env.DB.prepare(
+        "INSERT INTO wrong_book_deleted (user_id, wrong_key, deleted_at) VALUES (?, ?, ?)",
+      ).bind(userId, id, at),
+    );
+  }
+
   // 本设备基线精确重置为本次上传值；其他设备基线保持不变
   statements.push(
     env.DB.prepare(
@@ -582,5 +731,7 @@ export async function replaceAndSave(
     verbs: incoming.verbs,
     checkins,
     recentResults: incoming.recentResults,
+    wrongBook: incoming.wrongBook,
+    wrongBookDeleted: incoming.wrongBookDeleted,
   };
 }

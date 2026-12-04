@@ -1,5 +1,6 @@
 /** 本地进度 ⇄ 云同步快照 的纯函数转换（不读写存储，便于测试） */
 import type { DeviceStats } from "../storage/deviceStats";
+import type { WrongBookState } from "../storage/wrongbook";
 import {
   PROGRESS_VERSION,
   sanitizeProgress,
@@ -35,6 +36,7 @@ export function buildSnapshot(
   checkins: string[],
   settingsUpdatedAt: number,
   now: number,
+  wrongBook: WrongBookState = { entries: [], deleted: {} },
 ): SyncSnapshot {
   const recentResults: RecentResult[] = progress.recentResults
     .map((r) => ({ id: recentResultId(r), ...r }))
@@ -54,6 +56,8 @@ export function buildSnapshot(
     verbs: Object.fromEntries(Object.entries(device.verbs).map(([k, v]) => [k, { ...v }])),
     checkins: [...new Set(checkins)].sort(),
     recentResults,
+    wrongBook: wrongBook.entries.map((e) => ({ ...e })),
+    wrongBookDeleted: { ...wrongBook.deleted },
   };
 }
 

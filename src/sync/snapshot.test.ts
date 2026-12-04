@@ -52,6 +52,26 @@ describe("buildSnapshot", () => {
     expect(JSON.stringify(snapshot)).not.toMatch(/apiKey|tts|token|password/i);
   });
 
+  it("错题本条目与删除墓碑随快照上传", () => {
+    const snapshot = buildSnapshot(progress(), emptyDevice, [], 0, 0, {
+      entries: [
+        {
+          id: "taberu|te|forward",
+          verbId: "taberu",
+          form: "te",
+          direction: "forward",
+          kind: "input",
+          wrongCount: 2,
+          lastWrongAt: 1000,
+        },
+      ],
+      deleted: { "taberu|nai|forward": 2000 },
+    });
+    expect(snapshot.wrongBook).toHaveLength(1);
+    expect(snapshot.wrongBook[0].verbId).toBe("taberu");
+    expect(snapshot.wrongBookDeleted["taberu|nai|forward"]).toBe(2000);
+  });
+
   it("签到去重并排序，最近成绩带稳定 ID", () => {
     const snapshot = buildSnapshot(
       progress({
