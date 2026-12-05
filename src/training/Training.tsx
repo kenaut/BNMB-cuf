@@ -43,6 +43,8 @@ export default function Training({ active = true }: { active?: boolean }) {
     setWrongPractice(questions);
   }, []);
 
+  const startDefault = useCallback(() => session.start(), [session.start]);
+
   const startFreePractice = useCallback(
     () => setFreeScope({ forms: [], levels: [...VERB_LEVELS] }),
     [],
@@ -106,7 +108,7 @@ export default function Training({ active = true }: { active?: boolean }) {
           <MemoProfileCard />
           <MemoHomeScreen
             total={session.state.total}
-            onStart={session.start}
+            onStart={startDefault}
             onFreePractice={startFreePractice}
             onCustomStart={startCustom}
             onCustomPractice={openCustomPractice}
