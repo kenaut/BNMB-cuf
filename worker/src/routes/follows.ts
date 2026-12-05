@@ -1,5 +1,6 @@
 import { errorJson, json } from "../lib/http";
 import { getSessionUser } from "../lib/session";
+import { MAX_AVATAR_LENGTH } from "../sync/types";
 import type { Env } from "../types";
 
 /** 社交列表中返回的公开资料（不包含密码、会话等私有字段） */
@@ -11,7 +12,7 @@ export interface PublicUser {
   country?: string;
   region?: string;
   jlpt?: string;
-  /** 仅返回内置头像 ID；上传的 data URL 体积过大，不参与列表展示 */
+  /** 内置头像 ID，或上传头像的 data URL（长度受 MAX_AVATAR_LENGTH 限制） */
   avatar?: string;
   totalQuestions: number;
   correctAnswers: number;
@@ -85,7 +86,7 @@ const USER_SELECT = `
          CASE WHEN json_valid(s.data) THEN json_extract(s.data, '$.profile.region') END AS region,
          CASE WHEN json_valid(s.data) THEN json_extract(s.data, '$.profile.jlpt') END AS jlpt,
          CASE
-           WHEN json_valid(s.data) AND length(json_extract(s.data, '$.profile.avatar')) <= 64
+           WHEN json_valid(s.data) AND length(json_extract(s.data, '$.profile.avatar')) <= ${MAX_AVATAR_LENGTH}
            THEN json_extract(s.data, '$.profile.avatar')
          END AS avatar,
          CASE WHEN json_valid(s.data) THEN json_extract(s.data, '$.profile.contact.platform') END AS contact_platform,

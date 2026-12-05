@@ -15,6 +15,8 @@ const userB = { username: `e2e_b_${suffix}`, password: "Passw0rd!B" };
 const NEW_PASSWORD_A = "NewPassw0rd!A";
 const deviceA = `e2e-device-a-${suffix}`;
 const deviceA2 = `e2e-device-a2-${suffix}`;
+// 上传头像使用 data URL（长度远超内置头像 ID 的 64 字符限制）
+const AVATAR_DATA_URL = `data:image/jpeg;base64,${"A".repeat(80)}`;
 // 敏感词由本地环境提供，测试源码不写入真实词库
 const sensitiveWord = process.env.BNMB_TEST_SENSITIVE_WORD ?? "";
 
@@ -69,6 +71,7 @@ function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, xp = 0, settings
       data: {
         profile: {
           nickname: `玩家_${suffix}`,
+          avatar: AVATAR_DATA_URL,
           gender: "female",
           country: "CN",
           region: "海南",
@@ -215,6 +218,7 @@ async function main() {
     uploadedProfile,
   );
   ok("错题本写入", uploaded.data.snapshot.wrongBook.length === 1 && uploaded.data.snapshot.wrongBook[0].verbId === "taberu");
+  ok("上传头像 data URL 完整往返", uploadedProfile.avatar === AVATAR_DATA_URL, uploadedProfile.avatar?.slice(0, 32));
   ok("错题删除墓碑写入", uploaded.data.snapshot.wrongBookDeleted["taberu|nai|forward"] === 500);
 
   // 6. 下载与幂等
@@ -421,6 +425,11 @@ async function main() {
     { rankA, rankB },
   );
   ok("排行榜名次连续", xpBoard.data.users.every((u, i) => u.rank === i + 1));
+  ok(
+    "排行榜返回其他用户上传的头像",
+    xpBoard.data.users[rankA]?.avatar === AVATAR_DATA_URL,
+    xpBoard.data.users[rankA]?.avatar?.slice(0, 32),
+  );
   const streakBoard = await call("/api/leaderboard?type=streak", { cookie: cookieA });
   const streakIds = (streakBoard.data.users ?? []).map((u) => u.id);
   const streakA = streakIds.indexOf(userIdA);
