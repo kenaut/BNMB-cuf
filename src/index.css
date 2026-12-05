@@ -216,7 +216,7 @@ input:focus {
 }
 
 .fade-slide-in {
-  animation: fade-slide-in 240ms var(--ease-out) both;
+  animation: fade-slide-in 200ms var(--ease-out);
 }
 
 /* 弹窗遮罩淡入、内容弹性放大 */

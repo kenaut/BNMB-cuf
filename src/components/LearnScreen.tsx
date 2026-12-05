@@ -216,20 +216,23 @@ const CLASS_DOCS: {
 ];
 
 /** 学习页：动词三分类 + 全部活用形教程 */
-export default function LearnScreen() {
+export default function LearnScreen({ active = true }: { active?: boolean }) {
   return (
     <div style={{ display: "grid", gap: 16 }}>
       <section style={card}>
         <h2 style={{ marginTop: 0 }}>配套视频</h2>
         <div style={{ position: "relative", paddingTop: "56.25%", borderRadius: 6, overflow: "hidden", backgroundColor: "#000" }}>
-          <iframe
-            src="https://player.bilibili.com/player.html?bvid=BV1CRn36oEB2&autoplay=0"
-            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
-            scrolling="no"
-            frameBorder="no"
-            allowFullScreen
-            title="日语动词活用教程视频"
-          />
+          {/* 切离学习页时卸载播放器，避免外部 iframe 在后台持续占用资源 */}
+          {active && (
+            <iframe
+              src="https://player.bilibili.com/player.html?bvid=BV1CRn36oEB2&autoplay=0"
+              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }}
+              scrolling="no"
+              frameBorder="no"
+              allowFullScreen
+              title="日语动词活用教程视频"
+            />
+          )}
         </div>
       </section>
 
