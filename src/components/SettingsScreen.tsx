@@ -51,6 +51,19 @@ const PREF_ITEMS: Array<{ key: keyof Preferences; title: string; desc: string }>
   },
 ];
 
+/** 开发者与反馈入口（设置页最底部） */
+const DEVELOPER_LINKS: Array<{ label: string; href: string }> = [
+  { label: "开发者个人网站", href: "https://kenaut.dev/" },
+  { label: "开发者 B 站主页", href: "https://space.bilibili.com/1143704671" },
+  { label: "开发者小红书主页", href: "https://xhslink.com/o/AhrmlPRwvla" },
+  { label: "爱发电支持", href: "https://afdian.com/a/BNMB-LOVE" },
+  { label: "联系邮箱 kenaut1029@outlook.com", href: "mailto:kenaut1029@outlook.com" },
+  {
+    label: "QQ 群：砚兴名联·Creative Nexus",
+    href: "https://qun.qq.com/universal-share/share?ac=1&authKey=Z%2FazzAYK5LgeKYN24QaRHBpUV%2F5o%2FSK9rpyLDEODcI7X6%2BM3MkMmLbJ%2BbZaSBGlq&busi_data=eyJncm91cENvZGUiOiIxMDU0NDU2OTQ0IiwidG9rZW4iOiIvT3E2ajhlWEZ6VkpnWUFqbHhWaWVNTzN5QURXN28zLzBmU2k0RmRBb2VBbEk4WjlRb2xLTTRJUDhETUoxdUZwIiwidWluIjoiMzk3NjgzNDk0NiJ9&data=3iHiWcCRy3izdcMtW0aVZ23mFbhfU0ugOfLATpQgpv55oSHiMmM4kxSNX9Xs_WvHB6py-AC4h9Gun1UlqjmeZA&svctype=4&tempid=h5_group_info",
+  },
+];
+
 /** 把练习模式写入存档（存储不可用时调用方仍会更新本地状态） */
 function persistMode(mode: PracticeMode) {
   saveProgress({ ...loadProgress(), practiceMode: mode });
@@ -929,6 +942,52 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
             </span>
           </label>
         ))}
+      </section>
+
+      <section
+        style={{
+          backgroundColor: "var(--surface)",
+          border: "1px solid var(--border)",
+          borderRadius: 8,
+          padding: 24,
+        }}
+      >
+        <h2 style={{ margin: "0 0 4px", fontSize: 20 }}>开发者与反馈</h2>
+        <p style={{ margin: "0 0 16px", fontSize: 14, color: "var(--text-secondary)" }}>
+          关注开发者、反馈问题或加入交流群。
+        </p>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: 10,
+          }}
+        >
+          {DEVELOPER_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 8,
+                textDecoration: "none",
+                backgroundColor: "var(--surface)",
+                border: "1px solid var(--border)",
+                borderRadius: 8,
+                padding: "12px 16px",
+                color: "var(--text)",
+                fontSize: 14,
+              }}
+            >
+              <span>{link.label}</span>
+              <span style={{ color: "var(--text-secondary)" }}>↗</span>
+            </a>
+          ))}
+        </div>
       </section>
     </div>
   );

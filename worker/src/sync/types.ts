@@ -54,6 +54,15 @@ export interface StatsData {
   updatedAt: number;
 }
 
+/** 最近成绩的单题明细（用于回看题目与作答） */
+export interface RecentResultQuestion {
+  verbId: string;
+  form: string;
+  direction: "forward" | "reverse";
+  correct: boolean;
+  userAnswer?: string;
+}
+
 export interface RecentResult {
   /** 稳定 ID：date|elapsedMs|total|correct，用于跨设备去重 */
   id: string;
@@ -62,6 +71,8 @@ export interface RecentResult {
   correctAnswers: number;
   accuracy: number;
   elapsedMs: number;
+  /** 逐题明细；旧版本记录没有此字段 */
+  details?: RecentResultQuestion[];
 }
 
 /** 错题本条目：wrong_key = verbId|form|direction */
@@ -85,6 +96,11 @@ export interface SyncSnapshot {
   recentResults: RecentResult[];
   wrongBook: WrongBookEntry[];
   wrongBookDeleted: Record<string, number>;
+  /**
+   * 本设备按本地日期累计的 XP（YYYY-MM-DD → XP），用于日 / 周 / 月榜。
+   * 按 (设备, 日期) 取较大值合并；旧版本客户端不传此字段。
+   */
+  xpDaily?: Record<string, number>;
 }
 
 export const MAX_FORMS = 100;
@@ -93,6 +109,8 @@ export const MAX_CHECKINS = 3000;
 export const MAX_RECENT_RESULTS = 50;
 export const MAX_WRONG_BOOK = 500;
 export const MAX_WRONG_BOOK_DELETED = 1000;
+/** 每日 XP 最多保留最近 60 天 */
+export const MAX_XP_DAILY = 60;
 export const MAX_AVATAR_LENGTH = 200_000;
 export const MAX_REGION_LENGTH = 40;
 export const MAX_CONTACT_PLATFORM_LENGTH = 30;
@@ -241,6 +259,30 @@ function parseCounterMap(raw: unknown, maxKeys: number, keyLimit: number): Recor
   return out;
 }
 
+function parseRecentDetails(raw: unknown): RecentResultQuestion[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: RecentResultQuestion[] = [];
+  for (const item of raw) {
+    if (out.length >= 50) break;
+    if (!isRecord(item)) continue;
+    const { verbId, form, direction, correct, userAnswer } = item;
+    if (typeof verbId !== "string" || verbId === "" || verbId.length > 100) continue;
+    if (typeof form !== "string" || form === "" || form.length > 40) continue;
+    if (direction !== "forward" && direction !== "reverse") continue;
+    if (typeof correct !== "boolean") continue;
+    out.push({
+      verbId,
+      form,
+      direction,
+      correct,
+      ...(typeof userAnswer === "string" && userAnswer !== "" && userAnswer.length <= 200
+        ? { userAnswer }
+        : {}),
+    });
+  }
+  return out.length > 0 ? out : undefined;
+}
+
 function parseRecentResults(raw: unknown): RecentResult[] {
   if (!Array.isArray(raw)) return [];
   const out: RecentResult[] = [];
@@ -249,6 +291,7 @@ function parseRecentResults(raw: unknown): RecentResult[] {
     if (!isRecord(item)) continue;
     if (typeof item.id !== "string" || item.id.length === 0 || item.id.length > 200) continue;
     if (typeof item.date !== "string" || item.date.length > 40) continue;
+    const details = parseRecentDetails(item.details);
     out.push({
       id: item.id,
       date: item.date,
@@ -256,6 +299,7 @@ function parseRecentResults(raw: unknown): RecentResult[] {
       correctAnswers: nonNegativeInt(item.correctAnswers),
       accuracy: clampUnit(item.accuracy, 0),
       elapsedMs: nonNegativeInt(item.elapsedMs),
+      ...(details ? { details } : {}),
     });
   }
   return out;
@@ -318,6 +362,20 @@ function parseWrongBookDeleted(raw: unknown, now: number): Record<string, number
   return Object.fromEntries(items.slice(-MAX_WRONG_BOOK_DELETED));
 }
 
+/** 解析本设备每日 XP：只接受合法日期键与非负整数，并按日期保留最近 60 天 */
+function parseXpDaily(raw: unknown): Record<string, number> {
+  if (!isRecord(raw)) return {};
+  const items: Array<[string, number]> = [];
+  for (const [key, value] of Object.entries(raw)) {
+    if (!isDateString(key)) continue;
+    const xp = nonNegativeInt(value);
+    if (xp <= 0) continue;
+    items.push([key, xp]);
+  }
+  items.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  return Object.fromEntries(items.slice(-MAX_XP_DAILY));
+}
+
 /**
  * 解析并规范化客户端上传的快照；结构错误返回 null。
  * updatedAt 会被限制在 [0, now]，避免客户端时钟超前导致永久压过其他设备。
@@ -360,5 +418,6 @@ export function parseSnapshot(
     recentResults: parseRecentResults(raw.recentResults),
     wrongBook: parseWrongBook(raw.wrongBook, now),
     wrongBookDeleted: parseWrongBookDeleted(raw.wrongBookDeleted, now),
+    xpDaily: parseXpDaily(raw.xpDaily),
   };
 }

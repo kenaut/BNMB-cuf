@@ -8,6 +8,7 @@ import {
   MAX_WRONG_BOOK,
   parseSettings,
   type Counter,
+  type RecentResultQuestion,
   type SyncSnapshot,
 } from "./types";
 
@@ -41,6 +42,20 @@ interface RecentRow {
   correct_answers: number;
   accuracy: number;
   elapsed_ms: number;
+  details?: string | null;
+}
+
+/** 解析数据库中的逐题明细 JSON；损坏或为空时忽略 */
+function parseStoredDetails(raw: string | null | undefined): RecentResultQuestion[] | undefined {
+  if (!raw) return undefined;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0
+      ? (parsed as RecentResultQuestion[])
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 interface WrongBookRow {
@@ -86,7 +101,7 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
         userId,
       ),
       env.DB.prepare(
-        `SELECT id, date_label, total_questions, correct_answers, accuracy, elapsed_ms
+        `SELECT id, date_label, total_questions, correct_answers, accuracy, elapsed_ms, details
          FROM recent_results WHERE user_id = ?
          ORDER BY date_label DESC, id DESC LIMIT ?`,
       )
@@ -148,14 +163,18 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
   snapshot.checkins = ((checkinsResult.results ?? []) as Array<{ study_date: string }>).map(
     (r) => r.study_date,
   );
-  snapshot.recentResults = ((recentResult.results ?? []) as RecentRow[]).map((r) => ({
-    id: r.id,
-    date: r.date_label,
-    totalQuestions: r.total_questions,
-    correctAnswers: r.correct_answers,
-    accuracy: r.accuracy,
-    elapsedMs: r.elapsed_ms,
-  }));
+  snapshot.recentResults = ((recentResult.results ?? []) as RecentRow[]).map((r) => {
+    const details = parseStoredDetails(r.details);
+    return {
+      id: r.id,
+      date: r.date_label,
+      totalQuestions: r.total_questions,
+      correctAnswers: r.correct_answers,
+      accuracy: r.accuracy,
+      elapsedMs: r.elapsed_ms,
+      ...(details ? { details } : {}),
+    };
+  });
   snapshot.wrongBook = ((wrongBookResult.results ?? []) as WrongBookRow[]).map((r) => ({
     id: r.wrong_key,
     verbId: r.verb_id,
@@ -181,6 +200,34 @@ async function runBatched(env: Env, statements: D1PreparedStatement[]): Promise<
   }
 }
 
+/**
+ * 每日 XP 以「设备 + 日期」为键记录累计值，写入时取较大值：
+ * - 重复上报同一份数据幂等；
+ * - 延迟到达的较小快照不会回滚；
+ * - 多台设备同一天的 XP 由排行榜查询按 user_id 汇总相加。
+ */
+function pushXpDaily(
+  env: Env,
+  statements: D1PreparedStatement[],
+  userId: string,
+  deviceId: string,
+  daily: Record<string, number>,
+  now: number,
+): void {
+  for (const [date, xp] of Object.entries(daily)) {
+    if (xp <= 0) continue;
+    statements.push(
+      env.DB.prepare(
+        `INSERT INTO device_xp_daily (user_id, device_id, stat_date, xp, updated_at)
+         VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(user_id, device_id, stat_date) DO UPDATE SET
+           xp = MAX(device_xp_daily.xp, excluded.xp),
+           updated_at = MAX(device_xp_daily.updated_at, excluded.updated_at)`,
+      ).bind(userId, deviceId, date, xp, now),
+    );
+  }
+}
+
 interface DeviceBaseline {
   stats: {
     totalQuestions: number;
@@ -191,6 +238,8 @@ interface DeviceBaseline {
   };
   forms: Record<string, Counter>;
   verbs: Record<string, Counter>;
+  /** 该设备按本地日期累计的 XP（YYYY-MM-DD → XP） */
+  xpDaily: Record<string, number>;
 }
 
 /** 读取某台设备上次上报的累计值（用于计算增量） */
@@ -199,7 +248,7 @@ export async function loadDeviceBaseline(
   userId: string,
   deviceId: string,
 ): Promise<DeviceBaseline> {
-  const [statsResult, formsResult, verbsResult] = await env.DB.batch([
+  const [statsResult, formsResult, verbsResult, xpDailyResult] = await env.DB.batch([
     env.DB.prepare(
       `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms, xp
        FROM sync_devices WHERE user_id = ? AND device_id = ?`,
@@ -209,6 +258,9 @@ export async function loadDeviceBaseline(
     ).bind(userId, deviceId),
     env.DB.prepare(
       "SELECT verb_id AS key, attempts, correct FROM device_verb_stats WHERE user_id = ? AND device_id = ?",
+    ).bind(userId, deviceId),
+    env.DB.prepare(
+      "SELECT stat_date, xp FROM device_xp_daily WHERE user_id = ? AND device_id = ?",
     ).bind(userId, deviceId),
   ]);
 
@@ -226,6 +278,10 @@ export async function loadDeviceBaseline(
     total_elapsed_ms: number;
     xp: number;
   } | null;
+  const xpDaily: Record<string, number> = {};
+  for (const row of (xpDailyResult.results ?? []) as Array<{ stat_date: string; xp: number }>) {
+    xpDaily[row.stat_date] = row.xp;
+  }
   return {
     stats: {
       totalQuestions: statsRow?.total_questions ?? 0,
@@ -236,6 +292,7 @@ export async function loadDeviceBaseline(
     },
     forms: toMap(formsResult.results),
     verbs: toMap(verbsResult.results),
+    xpDaily,
   };
 }
 
@@ -439,6 +496,9 @@ export async function mergeAndSave(
   upsertDeviceCounters("device_form_stats", "form_id", incoming.forms, baseline.forms);
   upsertDeviceCounters("device_verb_stats", "verb_id", incoming.verbs, baseline.verbs);
 
+  // 每日 XP：按设备 + 日期取较大值（排行榜日 / 周 / 月榜数据源）
+  pushXpDaily(env, statements, userId, deviceId, incoming.xpDaily ?? {}, now);
+
   // 签到：只插入新增日期
   const currentDates = new Set(current.checkins);
   const checkins = [...currentDates];
@@ -462,8 +522,8 @@ export async function mergeAndSave(
     statements.push(
       env.DB.prepare(
         `INSERT OR IGNORE INTO recent_results
-           (id, user_id, date_label, total_questions, correct_answers, accuracy, elapsed_ms, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+           (id, user_id, date_label, total_questions, correct_answers, accuracy, elapsed_ms, details, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).bind(
         result.id,
         userId,
@@ -472,6 +532,7 @@ export async function mergeAndSave(
         result.correctAnswers,
         result.accuracy,
         result.elapsedMs,
+        result.details ? JSON.stringify(result.details) : null,
         now,
       ),
     );
@@ -650,8 +711,8 @@ export async function replaceAndSave(
     statements.push(
       env.DB.prepare(
         `INSERT OR IGNORE INTO recent_results
-           (id, user_id, date_label, total_questions, correct_answers, accuracy, elapsed_ms, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+           (id, user_id, date_label, total_questions, correct_answers, accuracy, elapsed_ms, details, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).bind(
         result.id,
         userId,
@@ -660,6 +721,7 @@ export async function replaceAndSave(
         result.correctAnswers,
         result.accuracy,
         result.elapsedMs,
+        result.details ? JSON.stringify(result.details) : null,
         now,
       ),
     );
@@ -746,6 +808,9 @@ export async function replaceAndSave(
       ).bind(userId, deviceId, key, value.attempts, value.correct),
     );
   }
+
+  // 每日 XP：保留云端已有历史，仅按设备 + 日期取较大值补写（每日贡献是单调累计值）
+  pushXpDaily(env, statements, userId, deviceId, incoming.xpDaily ?? {}, now);
 
   await runBatched(env, statements);
   return {

@@ -1,26 +1,27 @@
-import { memo, useState } from "react";
+import { memo, useCallback, useState } from "react";
 import type { ReactNode } from "react";
 import { AccountProvider, useAccount } from "./account/AccountProvider";
 import { AuthProvider } from "./auth/AuthProvider";
-import AccountBadge from "./components/AccountBadge";
 import AccountChooser from "./components/AccountChooser";
+import ClassifyTraining from "./components/ClassifyTraining";
 import FriendsPage from "./components/FriendsPage";
 import LearnScreen from "./components/LearnScreen";
 import LeaderboardPage from "./components/LeaderboardPage";
 import SettingsScreen, { ModeSelectModal } from "./components/SettingsScreen";
 import SyncConflictModal from "./components/SyncConflictModal";
-import Training from "./training/Training";
+import Training, { type PracticeActivity } from "./training/Training";
 import VerbTable from "./components/VerbTable";
 import { loadProgress, saveProgress } from "./storage/persistence";
 import type { PracticeMode } from "./storage/progress";
 import { SyncProvider } from "./sync/SyncProvider";
 import { useTheme } from "./theme/useTheme";
 
-type Tab = "home" | "learn" | "table" | "leaderboard" | "friends" | "settings";
+type Tab = "home" | "learn" | "classify" | "table" | "leaderboard" | "friends" | "settings";
 
 // 各标签页保持挂载后，缓存组件实例：切换标签时未变化的页面不再重复渲染
 const MemoTraining = memo(Training);
 const MemoLearnScreen = memo(LearnScreen);
+const MemoClassifyTraining = memo(ClassifyTraining);
 const MemoVerbTable = memo(VerbTable);
 const MemoLeaderboardPage = memo(LeaderboardPage);
 const MemoFriendsPage = memo(FriendsPage);
@@ -61,12 +62,31 @@ function AppShell() {
   const [mode, setMode] = useState<PracticeMode | undefined>(
     () => loadProgress().practiceMode,
   );
+  // 练习进行中：隐藏站点标题、账户信息与标签栏，题目区占满视口
+  const [immersive, setImmersive] = useState(false);
+  // 全屏练习时的活动类型，用于标题下方展示模式信息
+  const [activity, setActivity] = useState<PracticeActivity>("scored");
   const theme = useTheme();
 
-  const switchTab = (next: Tab) => {
-    setVisited((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
-    setTab(next);
-  };
+  const handleImmersiveChange = useCallback(
+    (value: boolean, nextActivity: PracticeActivity = "scored") => {
+      setImmersive(value);
+      if (value) setActivity(nextActivity);
+    },
+    [],
+  );
+
+  const switchTab = useCallback(
+    (next: Tab) => {
+      if (immersive) return;
+      setVisited((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
+      setTab(next);
+    },
+    [immersive],
+  );
+
+  /** 信息卡上的「重新登录」跳到设置页 */
+  const openSettings = useCallback(() => switchTab("settings"), [switchTab]);
 
   const chooseMode = (m: PracticeMode) => {
     saveProgress({ ...loadProgress(), practiceMode: m });
@@ -74,44 +94,73 @@ function AppShell() {
   };
 
   return (
-    <main className="app-shell">
-      <h1 style={{ marginBottom: 4 }}>变にまび</h1>
-      <p className="subtitle">天天变，烦不烦？</p>
+    <main className={immersive ? "app-shell app-shell-immersive" : "app-shell"}>
+      {/* 练习全屏时保留标题，仅隐藏副标题、账户信息与标签栏 */}
+      <h1 style={immersive ? { fontSize: 22, margin: 0 } : { marginBottom: 4 }}>
+        变にまび
+      </h1>
+      {immersive && (
+        <p style={{ margin: "6px 0 14px", fontSize: 13, color: "var(--text-secondary)" }}>
+          {activity === "wrong"
+            ? "错题练习 · 不计分"
+            : activity === "free"
+              ? "自由练习 · 不计分"
+              : activity === "classify"
+                ? "形辩训练 · 计分训练（XP 50%）"
+                : `${mode === "free" ? "自由模式" : "闯关模式"} · 计分训练`}
+        </p>
+      )}
+      {!immersive && (
+        <>
+          <p className="subtitle">天天变，烦不烦？</p>
 
-      <div style={{ marginBottom: 16 }}>
-        <AccountBadge onOpenSettings={() => switchTab("settings")} />
-      </div>
-
-      <nav className="tabs" aria-label="主导航">
-        <TabButton active={tab === "home"} onClick={() => switchTab("home")}>
-          主页
-        </TabButton>
-        <TabButton active={tab === "learn"} onClick={() => switchTab("learn")}>
-          学习
-        </TabButton>
-        <TabButton active={tab === "table"} onClick={() => switchTab("table")}>
-          查词
-        </TabButton>
-        <TabButton active={tab === "leaderboard"} onClick={() => switchTab("leaderboard")}>
-          排行
-        </TabButton>
-        <TabButton active={tab === "friends"} onClick={() => switchTab("friends")}>
-          好友
-        </TabButton>
-        <TabButton active={tab === "settings"} onClick={() => switchTab("settings")}>
-          设置
-        </TabButton>
-      </nav>
+          <nav className="tabs" aria-label="主导航">
+            <TabButton active={tab === "home"} onClick={() => switchTab("home")}>
+              主页
+            </TabButton>
+            <TabButton active={tab === "learn"} onClick={() => switchTab("learn")}>
+              学习
+            </TabButton>
+            <TabButton active={tab === "classify"} onClick={() => switchTab("classify")}>
+              形辩
+            </TabButton>
+            <TabButton active={tab === "table"} onClick={() => switchTab("table")}>
+              查词
+            </TabButton>
+            <TabButton active={tab === "leaderboard"} onClick={() => switchTab("leaderboard")}>
+              排行
+            </TabButton>
+            <TabButton active={tab === "friends"} onClick={() => switchTab("friends")}>
+              好友
+            </TabButton>
+            <TabButton active={tab === "settings"} onClick={() => switchTab("settings")}>
+              设置
+            </TabButton>
+          </nav>
+        </>
+      )}
 
       <div>
         {visited.has("home") && (
           <TabPanel active={tab === "home"}>
-            <MemoTraining active={tab === "home"} />
+            <MemoTraining
+              active={tab === "home"}
+              onImmersiveChange={handleImmersiveChange}
+              onOpenSettings={openSettings}
+            />
           </TabPanel>
         )}
         {visited.has("learn") && (
           <TabPanel active={tab === "learn"}>
             <MemoLearnScreen active={tab === "learn"} />
+          </TabPanel>
+        )}
+        {visited.has("classify") && (
+          <TabPanel active={tab === "classify"}>
+            <MemoClassifyTraining
+              active={tab === "classify"}
+              onImmersiveChange={handleImmersiveChange}
+            />
           </TabPanel>
         )}
         {visited.has("table") && (

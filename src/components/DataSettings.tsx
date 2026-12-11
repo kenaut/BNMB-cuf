@@ -13,6 +13,17 @@ import {
   replaceWrongBook,
   sanitizeWrongBook,
 } from "../storage/wrongbook";
+import {
+  clearClassifyProgress,
+  loadClassifyProgress,
+  sanitizeClassifyProgress,
+  saveClassifyProgress,
+} from "../storage/classifyProgress";
+import {
+  clearClassifyWrongBook,
+  loadClassifyWrongEntries,
+  replaceClassifyWrongEntries,
+} from "../storage/classifyWrongbook";
 
 type Status = { type: "ok" | "error"; text: string } | null;
 
@@ -23,9 +34,19 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
 
   const handleExport = () => {
     try {
-      const blob = new Blob([serializeProgress(loadProgress(), loadWrongBook())], {
-        type: "application/json",
-      });
+      const blob = new Blob(
+        [
+          serializeProgress(
+            loadProgress(),
+            loadWrongBook(),
+            loadClassifyProgress(),
+            loadClassifyWrongEntries(),
+          ),
+        ],
+        {
+          type: "application/json",
+        },
+      );
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -61,6 +82,11 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
         );
         replaceWrongBook(wrongBook.entries, wrongBook.deleted);
       }
+      // 备份中包含形辩分类训练数据时一并恢复；旧备份没有该字段则保留本机现有数据
+      if (result.classify) {
+        saveClassifyProgress(sanitizeClassifyProgress(result.classify.progress));
+        replaceClassifyWrongEntries(result.classify.wrongBook);
+      }
       setStatus({ type: "ok", text: "导入成功，数据已更新。" });
       onChanged();
     } else {
@@ -73,6 +99,8 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
     if (!window.confirm("再次确认：清除后无法恢复（可先导出备份）。真的要清除吗？")) return;
     clearProgress();
     clearWrongBook();
+    clearClassifyProgress();
+    clearClassifyWrongBook();
     setStatus({ type: "ok", text: "已清除全部学习数据。" });
     onChanged();
   };

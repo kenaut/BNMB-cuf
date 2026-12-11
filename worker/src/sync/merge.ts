@@ -62,11 +62,16 @@ export function mergeWrongBook(
   return { entries: entryList, deleted: Object.fromEntries(deletedList) };
 }
 
-/** 最近成绩按稳定 ID 去重，按日期倒序保留最新 N 条 */
+/** 最近成绩按稳定 ID 去重，优先保留带逐题明细的记录，按日期倒序保留最新 N 条 */
 export function mergeRecent(a: RecentResult[], b: RecentResult[]): RecentResult[] {
   const byId = new Map<string, RecentResult>();
   for (const item of [...a, ...b]) {
-    if (!byId.has(item.id)) byId.set(item.id, item);
+    const prev = byId.get(item.id);
+    if (!prev) {
+      byId.set(item.id, item);
+    } else if (!prev.details?.length && item.details?.length) {
+      byId.set(item.id, item);
+    }
   }
   return [...byId.values()]
     .sort((x, y) => (x.date === y.date ? (x.id < y.id ? 1 : -1) : x.date < y.date ? 1 : -1))

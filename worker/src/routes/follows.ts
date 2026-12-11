@@ -38,6 +38,8 @@ export interface PublicUser {
 /** 排行榜条目：公开资料 + 名次 */
 export interface LeaderboardUser extends PublicUser {
   rank: number;
+  /** 指定周期（日 / 周 / 月）内获得的 XP；总榜与连胜榜不返回该字段 */
+  periodXp?: number;
 }
 
 interface UserRow {
@@ -77,8 +79,8 @@ const QUERY_MAX = 32;
 const USER_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** 公共查询片段：用户名 + 设置中的公开资料 + 统计 */
-const USER_SELECT = `
-  SELECT u.id AS id,
+const USER_COLUMNS = `
+         u.id AS id,
          u.username AS username,
          CASE WHEN json_valid(s.data) THEN json_extract(s.data, '$.profile.nickname') END AS nickname,
          CASE WHEN json_valid(s.data) THEN json_extract(s.data, '$.profile.gender') END AS gender,
@@ -97,11 +99,14 @@ const USER_SELECT = `
          st.xp AS xp,
          st.streak_current AS streak_current,
          st.streak_longest AS streak_longest,
-         u.created_at AS joined_at
+         u.created_at AS joined_at`;
+
+const USER_FROM = `
   FROM users u
   LEFT JOIN user_settings s ON s.user_id = u.id
-  LEFT JOIN user_stats st ON st.user_id = u.id
-`;
+  LEFT JOIN user_stats st ON st.user_id = u.id`;
+
+const USER_SELECT = `SELECT ${USER_COLUMNS} ${USER_FROM}`;
 
 function text(value: unknown): string | undefined {
   return typeof value === "string" && value.length > 0 ? value : undefined;
@@ -360,17 +365,91 @@ export async function handleUnfollow(
   return json({ ok: true, isFollowing: false, isFollower: reverse.isFollower, isFriend: false });
 }
 
+/** 排行榜周期：日 / 周 / 月 / 总榜 */
+export type LeaderboardPeriod = "day" | "week" | "month" | "all";
+
+const PERIODS: readonly string[] = ["day", "week", "month", "all"];
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function pad2(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+/** 在 YYYY-MM-DD 上按天偏移（用 UTC 计算，避免服务器时区影响） */
+function shiftDate(date: string, days: number): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d) + days * 86_400_000);
+  return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())}`;
+}
+
+/** 本周一（周一为一周起点） */
+function startOfWeek(date: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = 周日
+  return shiftDate(date, -((dow + 6) % 7));
+}
+
+/** 本期日期区间（含首尾），基于客户端传入的本地日期计算 */
+function periodRange(
+  period: Exclude<LeaderboardPeriod, "all">,
+  today: string,
+): { from: string; to: string } {
+  if (period === "day") return { from: today, to: today };
+  if (period === "week") return { from: startOfWeek(today), to: today };
+  return { from: `${today.slice(0, 7)}-01`, to: today };
+}
+
 /**
- * GET /api/leaderboard?type=xp|streak：全部云端用户的排行榜。
- * XP 榜按累计 XP 降序；连胜榜按当前连续学习天数降序，
- * 依次以最长连胜、XP、注册时间作为同分排序依据。
+ * GET /api/leaderboard?type=xp|streak&period=day|week|month|all&date=YYYY-MM-DD
+ * - XP 总榜：按累计 XP 降序；
+ * - XP 日 / 周 / 月榜：按本期（本地日历日 / 本周一至今 / 本月 1 日至今）获得的 XP 降序，
+ *   仅返回本期有 XP 的用户；多设备的每日 XP 汇总后参与排名；
+ * - 连胜榜：按当前连续学习天数降序，不接受周期参数（始终为总榜）。
+ * `date` 为客户端本地日期，缺省或非法时使用服务器 UTC 日期。
  */
 export async function handleLeaderboard(request: Request, env: Env): Promise<Response> {
   const me = await getSessionUser(request, env);
   if (!me) return errorJson("unauthorized", 401);
 
-  const type = new URL(request.url).searchParams.get("type") ?? "xp";
+  const url = new URL(request.url);
+  const type = url.searchParams.get("type") ?? "xp";
   if (type !== "xp" && type !== "streak") return errorJson("invalid_type", 400);
+
+  const periodParam = url.searchParams.get("period") ?? "all";
+  if (!PERIODS.includes(periodParam)) return errorJson("invalid_period", 400);
+  // 连胜榜没有周期维度，忽略 period
+  const period: LeaderboardPeriod = type === "streak" ? "all" : (periodParam as LeaderboardPeriod);
+
+  const dateParam = url.searchParams.get("date");
+  const today =
+    dateParam && DATE_RE.test(dateParam) ? dateParam : new Date().toISOString().slice(0, 10);
+
+  if (period !== "all") {
+    const { from, to } = periodRange(period, today);
+    const [result, relations] = await Promise.all([
+      env.DB.prepare(
+        `SELECT * FROM (
+           SELECT ${USER_COLUMNS},
+                  (SELECT COALESCE(SUM(d.xp), 0) FROM device_xp_daily d
+                    WHERE d.user_id = u.id AND d.stat_date >= ? AND d.stat_date <= ?) AS period_xp
+           ${USER_FROM}
+         )
+         WHERE period_xp > 0
+         ORDER BY period_xp DESC, COALESCE(xp, 0) DESC, joined_at ASC, id ASC`,
+      )
+        .bind(from, to)
+        .all<UserRow & { period_xp: number }>(),
+      loadRelations(env, me.id),
+    ]);
+
+    const rows = (result.results ?? []) as Array<UserRow & { period_xp: number }>;
+    const users: LeaderboardUser[] = rows.map((row, index) => ({
+      rank: index + 1,
+      ...toPublicUser(row, relations, false),
+      periodXp: row.period_xp,
+    }));
+    return json({ type, period, from, to, users });
+  }
 
   const orderBy =
     type === "xp"
@@ -387,7 +466,7 @@ export async function handleLeaderboard(request: Request, env: Env): Promise<Res
     rank: index + 1,
     ...toPublicUser(row, relations, false),
   }));
-  return json({ type, users });
+  return json({ type, period, users });
 }
 
 /**

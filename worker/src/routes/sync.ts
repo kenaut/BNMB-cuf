@@ -32,6 +32,7 @@ export async function handleSyncGet(request: Request, env: Env): Promise<Respons
       totalSessions: baseline.stats.totalSessions,
       totalElapsedMs: baseline.stats.totalElapsedMs,
       xp: baseline.stats.xp,
+      xpDaily: baseline.xpDaily,
       forms: baseline.forms,
       verbs: baseline.verbs,
     },

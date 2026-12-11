@@ -94,6 +94,29 @@ body {
   color: var(--text);
 }
 
+/* 选择题选项：窄屏单列、常规两列，避免宽屏下出现 3+1 的不齐排列 */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 480px) {
+  .choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 练习全屏：保持无导航的沉浸感，但把题面收进舒适阅读宽度，避免宽屏拉伸 */
+.app-shell-immersive {
+  max-width: 820px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+/* 练习内容从标题下方自然排布；内容较长时整页滚动，不做垂直居中 */
+
 .subtitle {
   margin-top: 0;
   color: var(--text-secondary);
@@ -162,6 +185,10 @@ rt {
 @media (max-width: 600px) {
   .app-shell {
     padding: 16px 12px;
+  }
+
+  .app-shell-immersive {
+    padding: 10px 10px calc(12px + env(safe-area-inset-bottom));
   }
 
   h1 {

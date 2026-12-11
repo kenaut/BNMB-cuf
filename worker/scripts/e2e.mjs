@@ -101,6 +101,8 @@ function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, xp = 0, settings
     },
     forms: { "te-form": { attempts: totalQuestions, correct: correctAnswers } },
     verbs: { "v-1": { attempts: totalQuestions, correct: correctAnswers } },
+    // 每日 XP：按设备 + 日期累计，日 / 周 / 月榜据此汇总
+    xpDaily: xp > 0 ? { "2026-11-20": xp } : {},
     checkins: ["2026-11-20", "2026-11-19", "2026-11-20"],
     recentResults: [
       {
@@ -110,6 +112,10 @@ function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, xp = 0, settings
         correctAnswers: 8,
         accuracy: 0.8,
         elapsedMs: 60000,
+        details: [
+          { verbId: "taberu", form: "te", direction: "forward", correct: true, userAnswer: "たべて" },
+          { verbId: "iku", form: "nai", direction: "reverse", correct: false, userAnswer: "いかない" },
+        ],
       },
     ],
     wrongBook: [
@@ -218,6 +224,15 @@ async function main() {
     uploadedProfile,
   );
   ok("错题本写入", uploaded.data.snapshot.wrongBook.length === 1 && uploaded.data.snapshot.wrongBook[0].verbId === "taberu");
+  const uploadedDetails = uploaded.data.snapshot.recentResults?.[0]?.details;
+  ok(
+    "最近成绩逐题明细完整往返",
+    Array.isArray(uploadedDetails) &&
+      uploadedDetails.length === 2 &&
+      uploadedDetails[0].userAnswer === "たべて" &&
+      uploadedDetails[1].direction === "reverse",
+    uploadedDetails,
+  );
   ok("上传头像 data URL 完整往返", uploadedProfile.avatar === AVATAR_DATA_URL, uploadedProfile.avatar?.slice(0, 32));
   ok("错题删除墓碑写入", uploaded.data.snapshot.wrongBookDeleted["taberu|nai|forward"] === 500);
 
@@ -442,6 +457,59 @@ async function main() {
     { streakA },
   );
   ok("同连胜时按最长连胜与 XP 排序（A 在 B 前）", streakA < streakB, { streakA, streakB });
+
+  // 12c-2. 日 / 周 / 月榜：按客户端本地日期汇总本期获得的 XP
+  const dayBoard = await call("/api/leaderboard?type=xp&period=day&date=2026-11-20", {
+    cookie: cookieA,
+  });
+  ok(
+    "日榜按指定日期返回本期 XP 并排名（多设备同一日汇总）",
+    dayBoard.status === 200 &&
+      dayBoard.data.period === "day" &&
+      dayBoard.data.from === "2026-11-20" &&
+      dayBoard.data.users[0]?.id === userIdA &&
+      dayBoard.data.users[0]?.periodXp === 570,
+    dayBoard.data,
+  );
+  const weekBoard = await call("/api/leaderboard?type=xp&period=week&date=2026-11-20", {
+    cookie: cookieA,
+  });
+  ok(
+    "周榜包含本周内练习的用户",
+    weekBoard.status === 200 &&
+      weekBoard.data.period === "week" &&
+      weekBoard.data.users.some((u) => u.id === userIdA && u.periodXp > 0),
+    weekBoard.data,
+  );
+  const monthBoard = await call("/api/leaderboard?type=xp&period=month&date=2026-11-20", {
+    cookie: cookieA,
+  });
+  ok(
+    "月榜包含本月内练习的用户",
+    monthBoard.status === 200 &&
+      monthBoard.data.period === "month" &&
+      monthBoard.data.users.some((u) => u.id === userIdA),
+    monthBoard.data,
+  );
+  const emptyDayBoard = await call("/api/leaderboard?type=xp&period=day&date=2026-01-01", {
+    cookie: cookieA,
+  });
+  ok(
+    "没有练习的日期返回空榜",
+    emptyDayBoard.status === 200 && emptyDayBoard.data.users.length === 0,
+    emptyDayBoard.data,
+  );
+  const invalidPeriod = await call("/api/leaderboard?type=xp&period=year", { cookie: cookieA });
+  ok(
+    "非法周期返回 400",
+    invalidPeriod.status === 400 && invalidPeriod.data.error === "invalid_period",
+  );
+  const dayBaseline = await call(`/api/sync?deviceId=${deviceA}`, { cookie: cookieA });
+  ok(
+    "设备基线返回每日 XP（账号切换时延续）",
+    dayBaseline.data.deviceBaseline?.xpDaily?.["2026-11-20"] === 420,
+    dayBaseline.data.deviceBaseline?.xpDaily,
+  );
   const invalidBoard = await call("/api/leaderboard?type=unknown", { cookie: cookieA });
   ok("非法排行榜类型返回 400", invalidBoard.status === 400 && invalidBoard.data.error === "invalid_type");
 
