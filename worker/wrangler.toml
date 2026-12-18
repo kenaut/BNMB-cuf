@@ -11,3 +11,13 @@ binding = "DB"
 database_name = "bnmb-db"
 database_id = "3244120d-0019-4b09-9aed-3c381f513ec8"
 migrations_dir = "migrations"
+
+# 语法题库（与用户数据分离）：前端只缓存、不打包语法内容。
+# 本地：npm run edu:migrate:local && npm run edu:seed:local
+# 线上：先在 Cloudflare 创建名为 bnmb-edu 的 D1，把下面的 database_id 换成真实 ID，
+#       再执行 edu:migrate / edu:seed（加 --remote）。
+[[d1_databases]]
+binding = "EDU_DB"
+database_name = "bnmb-edu"
+database_id = "00000000-0000-4000-8000-0000000000e1"
+migrations_dir = "edu-migrations"

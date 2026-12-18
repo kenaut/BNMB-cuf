@@ -5,8 +5,9 @@ import { AuthProvider } from "./auth/AuthProvider";
 import AccountChooser from "./components/AccountChooser";
 import AccountSyncScreen from "./components/AccountSyncScreen";
 import ClassifyTraining from "./components/ClassifyTraining";
+import GrammarTraining from "./components/GrammarTraining";
 import FriendsPage from "./components/FriendsPage";
-import LearnScreen from "./components/LearnScreen";
+import LearnHub from "./components/LearnHub";
 import LeaderboardPage from "./components/LeaderboardPage";
 import SettingsScreen, { ModeSelectModal } from "./components/SettingsScreen";
 import SyncConflictModal from "./components/SyncConflictModal";
@@ -17,7 +18,7 @@ import type { PracticeMode } from "./storage/progress";
 import { SyncProvider, useSync } from "./sync/SyncProvider";
 import { useTheme } from "./theme/useTheme";
 
-type Tab = "home" | "learn" | "classify" | "table" | "leaderboard" | "friends" | "settings";
+type Tab = "home" | "learn" | "classify" | "grammar" | "table" | "leaderboard" | "friends" | "settings";
 
 /** 标签页切换时淡出 / 淡入的时长（毫秒） */
 const TAB_FADE_MS = 140;
@@ -26,8 +27,9 @@ const TAB_SLIDE_MS = 280;
 
 // 各标签页保持挂载后，缓存组件实例：切换标签时未变化的页面不再重复渲染
 const MemoTraining = memo(Training);
-const MemoLearnScreen = memo(LearnScreen);
+const MemoLearnHub = memo(LearnHub);
 const MemoClassifyTraining = memo(ClassifyTraining);
+const MemoGrammarTraining = memo(GrammarTraining);
 const MemoVerbTable = memo(VerbTable);
 const MemoLeaderboardPage = memo(LeaderboardPage);
 const MemoFriendsPage = memo(FriendsPage);
@@ -164,6 +166,8 @@ function AppShell() {
               ? "自由练习 · 不计分"
               : activity === "classify"
                 ? "形辩训练 · 计分训练（XP 50%）"
+                : activity === "grammar"
+                  ? "活用训练 · 计分训练"
                 : `${mode === "free" ? "自由模式" : "闯关模式"} · 计分训练`}
         </p>
       )}
@@ -180,6 +184,9 @@ function AppShell() {
             </TabButton>
             <TabButton active={tab === "classify"} onClick={() => switchTab("classify")}>
               形辩
+            </TabButton>
+            <TabButton active={tab === "grammar"} onClick={() => switchTab("grammar")}>
+              活用
             </TabButton>
             <TabButton active={tab === "table"} onClick={() => switchTab("table")}>
               查词
@@ -216,13 +223,21 @@ function AppShell() {
         )}
         {visited.has("learn") && (
           <TabPanel active={tab === "learn"}>
-            <MemoLearnScreen active={tab === "learn"} />
+            <MemoLearnHub active={tab === "learn"} />
           </TabPanel>
         )}
         {visited.has("classify") && (
           <TabPanel active={tab === "classify"}>
             <MemoClassifyTraining
               active={tab === "classify"}
+              onImmersiveChange={handleImmersiveChange}
+            />
+          </TabPanel>
+        )}
+        {visited.has("grammar") && (
+          <TabPanel active={tab === "grammar"}>
+            <MemoGrammarTraining
+              active={tab === "grammar"}
               onImmersiveChange={handleImmersiveChange}
             />
           </TabPanel>

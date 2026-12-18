@@ -1,0 +1,49 @@
+{
+  "books": [
+    {
+      "id": "bnmb-n5",
+      "title": "变にまびJLPT-N5级动词语法",
+      "level": "N5",
+      "description": "从ます形到意向形，打牢动词活用与最基础的句型接续。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 2
+    },
+    {
+      "id": "bnmb-n4",
+      "title": "变にまびJLPT-N4级动词语法",
+      "level": "N4",
+      "description": "受身、使役、条件形、可能形与「てある／ておく／てしまう」等补助动词表达。",
+      "sortOrder": 2,
+      "free": 1,
+      "version": 2
+    },
+    {
+      "id": "bnmb-n3",
+      "title": "变にまびJLPT-N3级动词语法",
+      "level": "N3",
+      "description": "「ようにする／ことになる」、授受表现、使役受身与「ばかり／ところ」等中级动词句型。",
+      "sortOrder": 3,
+      "free": 1,
+      "version": 2
+    },
+    {
+      "id": "bnmb-n2",
+      "title": "变にまびJLPT-N2级动词语法",
+      "level": "N2",
+      "description": "「ざるを得ない／かねる／つつある」、推断断定与逆接等书面语动词语法。",
+      "sortOrder": 4,
+      "free": 1,
+      "version": 2
+    },
+    {
+      "id": "bnmb-n1",
+      "title": "变にまびJLPT-N1级动词语法",
+      "level": "N1",
+      "description": "「ずにはいられない／を余儀なくされる／べく／がたい」等高级动词表达。",
+      "sortOrder": 5,
+      "free": 1,
+      "version": 2
+    }
+  ]
+}

@@ -8,6 +8,11 @@ import {
   handleRegister,
 } from "./routes/auth";
 import {
+  handleGrammarBookList,
+  handleGrammarSetDetail,
+  handleGrammarSetList,
+} from "./routes/edu";
+import {
   handleFollow,
   handleFollowList,
   handleLeaderboard,
@@ -92,6 +97,22 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/auth/account") {
     if (method !== "DELETE") return errorJson("method_not_allowed", 405);
     return handleDeleteAccount(request, env);
+  }
+
+  if (path === "/api/edu/grammar-books") {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleGrammarBookList(env);
+  }
+  if (path === "/api/edu/grammar-sets") {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleGrammarSetList(env);
+  }
+  if (path.startsWith("/api/edu/grammar-sets/")) {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleGrammarSetDetail(
+      env,
+      decodeURIComponent(path.slice("/api/edu/grammar-sets/".length)),
+    );
   }
 
   if (path === "/api/sync") {
