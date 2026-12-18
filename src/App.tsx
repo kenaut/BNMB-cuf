@@ -1,8 +1,9 @@
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AccountProvider, useAccount } from "./account/AccountProvider";
 import { AuthProvider } from "./auth/AuthProvider";
 import AccountChooser from "./components/AccountChooser";
+import AccountSyncScreen from "./components/AccountSyncScreen";
 import ClassifyTraining from "./components/ClassifyTraining";
 import FriendsPage from "./components/FriendsPage";
 import LearnScreen from "./components/LearnScreen";
@@ -13,10 +14,15 @@ import Training, { type PracticeActivity } from "./training/Training";
 import VerbTable from "./components/VerbTable";
 import { loadProgress, saveProgress } from "./storage/persistence";
 import type { PracticeMode } from "./storage/progress";
-import { SyncProvider } from "./sync/SyncProvider";
+import { SyncProvider, useSync } from "./sync/SyncProvider";
 import { useTheme } from "./theme/useTheme";
 
 type Tab = "home" | "learn" | "classify" | "table" | "leaderboard" | "friends" | "settings";
+
+/** 标签页切换时淡出 / 淡入的时长（毫秒） */
+const TAB_FADE_MS = 140;
+/** 新页面从左侧滑入的时长（毫秒，需与 CSS 动画一致） */
+const TAB_SLIDE_MS = 280;
 
 // 各标签页保持挂载后，缓存组件实例：切换标签时未变化的页面不再重复渲染
 const MemoTraining = memo(Training);
@@ -40,9 +46,22 @@ export default function App() {
   );
 }
 
-/** 首次进入门禁：加载中 / 账户选择页 / 主界面 */
+/** 首次进入门禁：加载中 / 账户选择页 / 登录后首次同步 / 主界面 */
 function AppGate() {
-  const { entry } = useAccount();
+  const { entry, type } = useAccount();
+  const { initialSyncDone } = useSync();
+  // 同步失败或离线时允许用户先进入主界面（本机数据仍可用）
+  const [skipSync, setSkipSync] = useState(false);
+  // 进入云端模式后加载页至少展示 600ms，避免同步瞬间完成时闪一下就跳走
+  const [gateHeldLongEnough, setGateHeldLongEnough] = useState(true);
+
+  useEffect(() => {
+    if (type !== "cloud") return;
+    setGateHeldLongEnough(false);
+    const timer = window.setTimeout(() => setGateHeldLongEnough(true), 600);
+    return () => window.clearTimeout(timer);
+  }, [type]);
+
   if (entry === "loading") {
     return (
       <main className="app-shell">
@@ -51,6 +70,15 @@ function AppGate() {
     );
   }
   if (entry === "chooser") return <AccountChooser />;
+  // 云端账户登录后先完成首次同步（或处理冲突）再进入主界面
+  if (type === "cloud" && !skipSync && (!initialSyncDone || !gateHeldLongEnough)) {
+    return (
+      <>
+        <AccountSyncScreen onSkip={() => setSkipSync(true)} />
+        <SyncConflictModal />
+      </>
+    );
+  }
   return <AppShell />;
 }
 
@@ -67,6 +95,23 @@ function AppShell() {
   // 全屏练习时的活动类型，用于标题下方展示模式信息
   const [activity, setActivity] = useState<PracticeActivity>("scored");
   const theme = useTheme();
+  /** 标签切换时的淡出 / 淡入过渡（旧页面淡出，新页面从左侧滑入） */
+  const [fading, setFading] = useState(false);
+  /** 新页面入场动画开关：切换完成后重新触发从左侧滑入 */
+  const [entering, setEntering] = useState(false);
+  const tabRef = useRef<Tab>("home");
+  tabRef.current = tab;
+  const immersiveRef = useRef(immersive);
+  immersiveRef.current = immersive;
+  const fadingRef = useRef(false);
+  const fadeTimerRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (fadeTimerRef.current !== null) window.clearTimeout(fadeTimerRef.current);
+    },
+    [],
+  );
 
   const handleImmersiveChange = useCallback(
     (value: boolean, nextActivity: PracticeActivity = "scored") => {
@@ -76,14 +121,26 @@ function AppShell() {
     [],
   );
 
-  const switchTab = useCallback(
-    (next: Tab) => {
-      if (immersive) return;
+  const switchTab = useCallback((next: Tab) => {
+    if (immersiveRef.current) return;
+    if (tabRef.current === next || fadingRef.current) return;
+    fadingRef.current = true;
+    setFading(true);
+    setEntering(false);
+    // 先淡出旧页面，再切换标签并用「从左侧滑入」动画呈现新页面
+    fadeTimerRef.current = window.setTimeout(() => {
+      fadeTimerRef.current = null;
       setVisited((prev) => (prev.has(next) ? prev : new Set(prev).add(next)));
       setTab(next);
-    },
-    [immersive],
-  );
+      fadingRef.current = false;
+      setFading(false);
+      setEntering(true);
+      fadeTimerRef.current = window.setTimeout(() => {
+        fadeTimerRef.current = null;
+        setEntering(false);
+      }, TAB_SLIDE_MS);
+    }, TAB_FADE_MS);
+  }, []);
 
   /** 信息卡上的「重新登录」跳到设置页 */
   const openSettings = useCallback(() => switchTab("settings"), [switchTab]);
@@ -140,7 +197,14 @@ function AppShell() {
         </>
       )}
 
-      <div>
+      {/* 页面容器：切换标签时旧页面淡出，新页面从左侧滑入，内容仍保持挂载 */}
+      <div
+        className={entering ? "page-slide-in" : undefined}
+        style={{
+          opacity: fading ? 0 : 1,
+          transition: `opacity ${TAB_FADE_MS}ms var(--ease-out)`,
+        }}
+      >
         {visited.has("home") && (
           <TabPanel active={tab === "home"}>
             <MemoTraining

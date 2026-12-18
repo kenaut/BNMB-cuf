@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { playSound } from "../audio/sound";
 import AccountSettings from "./AccountSettings";
 import ProfilePage from "./ProfilePage";
@@ -321,6 +321,28 @@ const ttsInputStyle = {
 /** 设置页：练习模式 + 界面外观 + 音量控制 + AI 接入 + 做题偏好（立即生效） */
 export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScreenProps) {
   const [page, setPage] = useState<"main" | "appearance" | "volume" | "tts" | "about">("main");
+  // 子页面切换：先淡出当前页，切换后再淡入新页面
+  const [pageFading, setPageFading] = useState(false);
+  const pageFadeTimerRef = useRef<number | null>(null);
+  const goPage = useCallback(
+    (next: typeof page) => {
+      if (next === page) return;
+      setPageFading(true);
+      if (pageFadeTimerRef.current !== null) window.clearTimeout(pageFadeTimerRef.current);
+      pageFadeTimerRef.current = window.setTimeout(() => {
+        pageFadeTimerRef.current = null;
+        setPage(next);
+        setPageFading(false);
+      }, 120);
+    },
+    [page],
+  );
+  useEffect(
+    () => () => {
+      if (pageFadeTimerRef.current !== null) window.clearTimeout(pageFadeTimerRef.current);
+    },
+    [],
+  );
   const [mode, setMode] = useState<PracticeMode | undefined>(
     () => loadProgress().practiceMode,
   );
@@ -430,8 +452,8 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
 
   if (page === "about") {
     return (
-      <div style={{ display: "grid", gap: 16 }}>
-        <BackToSettings onClick={() => setPage("main")} />
+      <div className="fade-slide-in" style={{ display: "grid", gap: 16, opacity: pageFading ? 0 : 1, transition: "opacity 120ms var(--ease-out)" }}>
+        <BackToSettings onClick={() => goPage("main")} />
         <section
           style={{
             backgroundColor: "var(--surface)",
@@ -452,8 +474,8 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
 
   if (page === "appearance") {
     return (
-      <div style={{ display: "grid", gap: 16 }}>
-        <BackToSettings onClick={() => setPage("main")} />
+      <div className="fade-slide-in" style={{ display: "grid", gap: 16, opacity: pageFading ? 0 : 1, transition: "opacity 120ms var(--ease-out)" }}>
+        <BackToSettings onClick={() => goPage("main")} />
         <section
           style={{
             backgroundColor: "var(--surface)",
@@ -475,8 +497,8 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
   if (page === "volume") {
     const percent = Math.round(soundVolume * 100);
     return (
-      <div style={{ display: "grid", gap: 16 }}>
-        <BackToSettings onClick={() => setPage("main")} />
+      <div className="fade-slide-in" style={{ display: "grid", gap: 16, opacity: pageFading ? 0 : 1, transition: "opacity 120ms var(--ease-out)" }}>
+        <BackToSettings onClick={() => goPage("main")} />
         <section
           style={{
             backgroundColor: "var(--surface)",
@@ -541,8 +563,8 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
     const enabled = isTtsReady(tts);
     const preset = getTtsProvider(tts.provider);
     return (
-      <div style={{ display: "grid", gap: 16 }}>
-        <BackToSettings onClick={() => setPage("main")} />
+      <div className="fade-slide-in" style={{ display: "grid", gap: 16, opacity: pageFading ? 0 : 1, transition: "opacity 120ms var(--ease-out)" }}>
+        <BackToSettings onClick={() => goPage("main")} />
         <section
           style={{
             backgroundColor: "var(--surface)",
@@ -736,7 +758,7 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
   }
 
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <div style={{ display: "grid", gap: 16, opacity: pageFading ? 0 : 1, transition: "opacity 120ms var(--ease-out)" }}>
       <AccountSettings />
 
       <section
@@ -752,7 +774,7 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
           昵称、头像、性别、地区、JLPT 等级、联系方式与学习统计。
         </p>
         <button
-          onClick={() => setPage("about")}
+          onClick={() => goPage("about")}
           style={{
             display: "flex",
             alignItems: "center",
@@ -803,7 +825,7 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
           浅色 / 深色 / 跟随系统，修改立即生效。
         </p>
         <button
-          onClick={() => setPage("appearance")}
+          onClick={() => goPage("appearance")}
           style={{
             display: "flex",
             alignItems: "center",
@@ -839,7 +861,7 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
           答题反馈提示音，音量可随时调整。
         </p>
         <button
-          onClick={() => setPage("volume")}
+          onClick={() => goPage("volume")}
           style={{
             display: "flex",
             alignItems: "center",
@@ -875,7 +897,7 @@ export default function SettingsScreen({ themeMode, onThemeChange }: SettingsScr
           接入你自己的第三方 AI 服务，配置只保存在本设备。
         </p>
         <button
-          onClick={() => setPage("tts")}
+          onClick={() => goPage("tts")}
           style={{
             display: "flex",
             alignItems: "center",
