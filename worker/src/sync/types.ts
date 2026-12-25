@@ -24,6 +24,15 @@ export interface Profile {
   contact?: ProfileContact;
 }
 
+export interface GrammarCurrentBook {
+  id: string;
+  title: string;
+  level: string;
+  description: string;
+  chapterCount: number;
+  questionCount: number;
+}
+
 export interface SettingsData {
   profile: Profile;
   preferences: {
@@ -35,6 +44,7 @@ export interface SettingsData {
   practiceMode?: "adventure" | "free";
   theme: "system" | "light" | "dark";
   soundVolume: number;
+  grammarCurrentBook?: GrammarCurrentBook;
 }
 
 export interface StreakData {
@@ -86,6 +96,100 @@ export interface WrongBookEntry {
   lastWrongAt: number;
 }
 
+export interface ModeTotals {
+  totalQuestions: number;
+  correctAnswers: number;
+  totalSessions: number;
+  totalElapsedMs: number;
+}
+
+export interface ClassifyResultQuestion {
+  verbId: string;
+  correct: boolean;
+  userAnswer?: string;
+}
+
+export interface ClassifyRecentResult {
+  kind: "classification";
+  date: string;
+  totalQuestions: number;
+  correctAnswers: number;
+  accuracy: number;
+  elapsedMs: number;
+  details?: ClassifyResultQuestion[];
+}
+
+export interface ClassifyRecentResultWithId extends ClassifyRecentResult {
+  id: string;
+}
+
+export interface ClassifySyncProgress extends ModeTotals {
+  recentResults: ClassifyRecentResultWithId[];
+}
+
+export interface ClassifyWrongEntry {
+  verbId: string;
+  wrongCount: number;
+  lastWrongAt: number;
+}
+
+export interface GrammarResultQuestion {
+  questionId: string;
+  kind: string;
+  prompt: string;
+  userAnswer: string;
+  answer: string;
+  explanation: string;
+  correct: boolean;
+}
+
+export interface GrammarRecentResult {
+  kind: "grammar";
+  setId: string;
+  setTitle: string;
+  date: string;
+  totalQuestions: number;
+  correctAnswers: number;
+  accuracy: number;
+  elapsedMs: number;
+  details?: GrammarResultQuestion[];
+}
+
+export interface GrammarRecentResultWithId extends GrammarRecentResult {
+  id: string;
+}
+
+export interface GrammarSyncProgress extends ModeTotals {
+  recentResults: GrammarRecentResultWithId[];
+}
+
+export interface GrammarQuestionData {
+  id: string;
+  setId: string;
+  kind: string;
+  prompt: string;
+  sentence: string;
+  verb: string;
+  targetForm: string;
+  choices: string[];
+  answer: string;
+  alternatives: string[];
+  explanation: string;
+  audioText: string;
+  sentenceRuby?: string;
+  choicesRuby?: string[];
+  answerRuby?: string;
+  verbRuby?: string;
+  sortOrder: number;
+}
+
+export interface GrammarWrongEntry {
+  question: GrammarQuestionData;
+  setTitle: string;
+  wrongCount: number;
+  lastWrongAt: number;
+}
+
 export interface SyncSnapshot {
   version: 1;
   settings: { data: SettingsData; updatedAt: number };
@@ -101,6 +205,12 @@ export interface SyncSnapshot {
    * 按 (设备, 日期) 取较大值合并；旧版本客户端不传此字段。
    */
   xpDaily?: Record<string, number>;
+  classifyProgress?: ClassifySyncProgress;
+  classifyWrongBook?: ClassifyWrongEntry[];
+  classifyWrongBookDeleted?: Record<string, number>;
+  grammarProgress?: GrammarSyncProgress;
+  grammarWrongBook?: GrammarWrongEntry[];
+  grammarWrongBookDeleted?: Record<string, number>;
 }
 
 export const MAX_FORMS = 100;
@@ -109,6 +219,11 @@ export const MAX_CHECKINS = 3000;
 export const MAX_RECENT_RESULTS = 50;
 export const MAX_WRONG_BOOK = 500;
 export const MAX_WRONG_BOOK_DELETED = 1000;
+export const MAX_CLASSIFY_RECENT_RESULTS = 50;
+export const MAX_GRAMMAR_RECENT_RESULTS = 12;
+export const MAX_CLASSIFY_WRONG_BOOK = 500;
+export const MAX_GRAMMAR_WRONG_BOOK = 200;
+export const MAX_DELETED_KEYS = 1000;
 /** 每日 XP 最多保留最近 60 天 */
 export const MAX_XP_DAILY = 60;
 export const MAX_AVATAR_LENGTH = 200_000;
@@ -242,6 +357,9 @@ export function parseSettings(
     theme:
       raw.theme === "light" || raw.theme === "dark" || raw.theme === "system" ? raw.theme : "system",
     soundVolume: clampUnit(raw.soundVolume, base.soundVolume),
+    ...(parseGrammarCurrentBook(raw.grammarCurrentBook)
+      ? { grammarCurrentBook: parseGrammarCurrentBook(raw.grammarCurrentBook) }
+      : {}),
   };
 }
 
@@ -376,6 +494,212 @@ function parseXpDaily(raw: unknown): Record<string, number> {
   return Object.fromEntries(items.slice(-MAX_XP_DAILY));
 }
 
+function boundedText(value: unknown, max: number): string {
+  return typeof value === "string" ? value.slice(0, max) : "";
+}
+
+function parseStringList(raw: unknown, maxItems: number, maxLength: number): string[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((item): item is string => typeof item === "string")
+    .slice(0, maxItems)
+    .map((item) => item.slice(0, maxLength));
+}
+
+function parseModeTotals(raw: unknown): ModeTotals {
+  if (!isRecord(raw)) {
+    return { totalQuestions: 0, correctAnswers: 0, totalSessions: 0, totalElapsedMs: 0 };
+  }
+  const totalQuestions = nonNegativeInt(raw.totalQuestions);
+  return {
+    totalQuestions,
+    correctAnswers: Math.min(nonNegativeInt(raw.correctAnswers), totalQuestions),
+    totalSessions: nonNegativeInt(raw.totalSessions),
+    totalElapsedMs: nonNegativeInt(raw.totalElapsedMs),
+  };
+}
+
+function parseGrammarCurrentBook(raw: unknown): GrammarCurrentBook | undefined {
+  if (!isRecord(raw)) return undefined;
+  const id = boundedText(raw.id, 100);
+  if (!id) return undefined;
+  return {
+    id,
+    title: boundedText(raw.title, 200) || id,
+    level: boundedText(raw.level, 30),
+    description: boundedText(raw.description, 300),
+    chapterCount: nonNegativeInt(raw.chapterCount),
+    questionCount: nonNegativeInt(raw.questionCount),
+  };
+}
+
+function parseClassifyDetails(raw: unknown): ClassifyResultQuestion[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: ClassifyResultQuestion[] = [];
+  for (const item of raw) {
+    if (out.length >= 50 || !isRecord(item)) continue;
+    const verbId = boundedText(item.verbId, 100);
+    if (!verbId || typeof item.correct !== "boolean") continue;
+    out.push({
+      verbId,
+      correct: item.correct,
+      ...(typeof item.userAnswer === "string" && item.userAnswer.length <= 40
+        ? { userAnswer: item.userAnswer }
+        : {}),
+    });
+  }
+  return out.length > 0 ? out : undefined;
+}
+
+function parseClassifyRecent(raw: unknown): ClassifyRecentResultWithId[] {
+  if (!Array.isArray(raw)) return [];
+  const out: ClassifyRecentResultWithId[] = [];
+  for (const item of raw) {
+    if (out.length >= MAX_CLASSIFY_RECENT_RESULTS || !isRecord(item)) continue;
+    const id = boundedText(item.id, 200);
+    const date = boundedText(item.date, 40);
+    if (!id || !date) continue;
+    const details = parseClassifyDetails(item.details);
+    out.push({
+      id,
+      kind: "classification",
+      date,
+      totalQuestions: nonNegativeInt(item.totalQuestions),
+      correctAnswers: nonNegativeInt(item.correctAnswers),
+      accuracy: clampUnit(item.accuracy, 0),
+      elapsedMs: nonNegativeInt(item.elapsedMs),
+      ...(details ? { details } : {}),
+    });
+  }
+  return out;
+}
+
+function parseGrammarDetails(raw: unknown): GrammarResultQuestion[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: GrammarResultQuestion[] = [];
+  for (const item of raw) {
+    if (out.length >= 50 || !isRecord(item)) continue;
+    const questionId = boundedText(item.questionId, 200);
+    if (!questionId) continue;
+    out.push({
+      questionId,
+      kind: boundedText(item.kind, 40),
+      prompt: boundedText(item.prompt, 500),
+      userAnswer: boundedText(item.userAnswer, 500),
+      answer: boundedText(item.answer, 500),
+      explanation: boundedText(item.explanation, 2000),
+      correct: item.correct === true,
+    });
+  }
+  return out.length > 0 ? out : undefined;
+}
+
+function parseGrammarRecent(raw: unknown): GrammarRecentResultWithId[] {
+  if (!Array.isArray(raw)) return [];
+  const out: GrammarRecentResultWithId[] = [];
+  for (const item of raw) {
+    if (out.length >= MAX_GRAMMAR_RECENT_RESULTS || !isRecord(item)) continue;
+    const id = boundedText(item.id, 200);
+    const setId = boundedText(item.setId, 100);
+    const date = boundedText(item.date, 40);
+    if (!id || !setId || !date) continue;
+    const details = parseGrammarDetails(item.details);
+    out.push({
+      id,
+      kind: "grammar",
+      setId,
+      setTitle: boundedText(item.setTitle, 200) || setId,
+      date,
+      totalQuestions: nonNegativeInt(item.totalQuestions),
+      correctAnswers: nonNegativeInt(item.correctAnswers),
+      accuracy: clampUnit(item.accuracy, 0),
+      elapsedMs: nonNegativeInt(item.elapsedMs),
+      ...(details ? { details } : {}),
+    });
+  }
+  return out;
+}
+
+function parseClassifyWrongEntries(raw: unknown, now: number): ClassifyWrongEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, ClassifyWrongEntry>();
+  for (const item of raw) {
+    if (byId.size >= MAX_CLASSIFY_WRONG_BOOK || !isRecord(item)) continue;
+    const verbId = boundedText(item.verbId, 100);
+    if (!verbId) continue;
+    const wrongCount = Math.min(Math.max(1, nonNegativeInt(item.wrongCount)), 1_000_000);
+    const lastWrongAt = Math.min(nonNegativeInt(item.lastWrongAt), now);
+    const prev = byId.get(verbId);
+    byId.set(verbId, {
+      verbId,
+      wrongCount: prev ? Math.max(prev.wrongCount, wrongCount) : wrongCount,
+      lastWrongAt: prev ? Math.max(prev.lastWrongAt, lastWrongAt) : lastWrongAt,
+    });
+  }
+  return [...byId.values()];
+}
+
+function parseGrammarQuestion(raw: unknown): GrammarQuestionData | null {
+  if (!isRecord(raw)) return null;
+  const id = boundedText(raw.id, 200);
+  const answer = boundedText(raw.answer, 500);
+  if (!id || !answer || typeof raw.kind !== "string") return null;
+  return {
+    id,
+    setId: boundedText(raw.setId, 100),
+    kind: raw.kind.slice(0, 40),
+    prompt: boundedText(raw.prompt, 500),
+    sentence: boundedText(raw.sentence, 4000),
+    verb: boundedText(raw.verb, 200),
+    targetForm: boundedText(raw.targetForm, 100),
+    choices: parseStringList(raw.choices, 12, 500),
+    answer,
+    alternatives: parseStringList(raw.alternatives, 20, 500),
+    explanation: boundedText(raw.explanation, 3000),
+    audioText: boundedText(raw.audioText, 4000),
+    ...(typeof raw.sentenceRuby === "string" ? { sentenceRuby: raw.sentenceRuby.slice(0, 4000) } : {}),
+    ...(Array.isArray(raw.choicesRuby)
+      ? { choicesRuby: parseStringList(raw.choicesRuby, 12, 1000) }
+      : {}),
+    ...(typeof raw.answerRuby === "string" ? { answerRuby: raw.answerRuby.slice(0, 1000) } : {}),
+    ...(typeof raw.verbRuby === "string" ? { verbRuby: raw.verbRuby.slice(0, 500) } : {}),
+    sortOrder: nonNegativeInt(raw.sortOrder),
+  };
+}
+
+function parseGrammarWrongEntries(raw: unknown, now: number): GrammarWrongEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const byId = new Map<string, GrammarWrongEntry>();
+  for (const item of raw) {
+    if (byId.size >= MAX_GRAMMAR_WRONG_BOOK || !isRecord(item)) continue;
+    const question = parseGrammarQuestion(item.question);
+    if (!question) continue;
+    const wrongCount = Math.min(Math.max(1, nonNegativeInt(item.wrongCount)), 1_000_000);
+    const lastWrongAt = Math.min(nonNegativeInt(item.lastWrongAt), now);
+    const prev = byId.get(question.id);
+    byId.set(question.id, {
+      question,
+      setTitle: boundedText(item.setTitle, 200),
+      wrongCount: prev ? Math.max(prev.wrongCount, wrongCount) : wrongCount,
+      lastWrongAt: prev ? Math.max(prev.lastWrongAt, lastWrongAt) : lastWrongAt,
+    });
+  }
+  return [...byId.values()];
+}
+
+function parseDeletedMap(raw: unknown, now: number, maxKeys: number): Record<string, number> {
+  if (!isRecord(raw)) return {};
+  const items: Array<[string, number]> = [];
+  for (const [key, value] of Object.entries(raw)) {
+    if (!key || key.length > 200) continue;
+    const at = nonNegativeInt(value);
+    if (at <= 0) continue;
+    items.push([key, Math.min(at, now)]);
+  }
+  items.sort((a, b) => a[1] - b[1]);
+  return Object.fromEntries(items.slice(-maxKeys));
+}
+
 /**
  * 解析并规范化客户端上传的快照；结构错误返回 null。
  * updatedAt 会被限制在 [0, now]，避免客户端时钟超前导致永久压过其他设备。
@@ -419,5 +743,29 @@ export function parseSnapshot(
     wrongBook: parseWrongBook(raw.wrongBook, now),
     wrongBookDeleted: parseWrongBookDeleted(raw.wrongBookDeleted, now),
     xpDaily: parseXpDaily(raw.xpDaily),
+    classifyProgress: isRecord(raw.classifyProgress)
+      ? {
+          ...parseModeTotals(raw.classifyProgress),
+          recentResults: parseClassifyRecent(raw.classifyProgress.recentResults),
+        }
+      : undefined,
+    classifyWrongBook: parseClassifyWrongEntries(raw.classifyWrongBook, now),
+    classifyWrongBookDeleted: parseDeletedMap(
+      raw.classifyWrongBookDeleted,
+      now,
+      MAX_DELETED_KEYS,
+    ),
+    grammarProgress: isRecord(raw.grammarProgress)
+      ? {
+          ...parseModeTotals(raw.grammarProgress),
+          recentResults: parseGrammarRecent(raw.grammarProgress.recentResults),
+        }
+      : undefined,
+    grammarWrongBook: parseGrammarWrongEntries(raw.grammarWrongBook, now),
+    grammarWrongBookDeleted: parseDeletedMap(
+      raw.grammarWrongBookDeleted,
+      now,
+      MAX_DELETED_KEYS,
+    ),
   };
 }

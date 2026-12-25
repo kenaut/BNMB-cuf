@@ -1,0 +1,374 @@
+{
+  "sets": [
+    {
+      "id": "stdjp-v2-adv-low-n1-3",
+      "bookId": "stdjp-v2-advanced-lower",
+      "level": "N1",
+      "title": "新标日高级下册｜～べく・～にあたって・～んがため",
+      "summary": "对应第二版高级下册动词语法：表示目的与「在……之际」的高级书面表达，注意前接形式。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "留学する（　）、毎日貯金している。",
+          "choices": [
+            "べく",
+            "にあたって",
+            "んがため",
+            "にわたって"
+          ],
+          "answer": "べく",
+          "explanation": "「～べく」表示明确目的，前接辞书形：留学するべく。",
+          "sentenceRuby": "[留学](りゅうがく)する（　）、[毎日](まいにち)[貯金](ちょきん)している。",
+          "verbRuby": "",
+          "answerRuby": "べく",
+          "choicesRuby": [
+            "べく",
+            "にあたって",
+            "んがため",
+            "にわたって"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "新製品の開発（　）、市場調査を行った。",
+          "choices": [
+            "にあたって",
+            "べく",
+            "をめぐって",
+            "に至って"
+          ],
+          "answer": "にあたって",
+          "explanation": "「～にあたって」表示在某个重要时刻或场合：開発にあたって。",
+          "sentenceRuby": "[新](しん)[製品](せいひん)の[開発](かいはつ)（　）、[市場](しじょう)[調査](ちょうさ)を[行](おこな)った。",
+          "verbRuby": "",
+          "answerRuby": "にあたって",
+          "choicesRuby": [
+            "にあたって",
+            "べく",
+            "をめぐって",
+            "に[至](いた)って"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "自分の夢を（　）べく、上京した。",
+          "verb": "実現する",
+          "targetForm": "辞书形＋べく",
+          "answer": "実現する",
+          "alternatives": [
+            "じつげんする"
+          ],
+          "explanation": "「べく」前接辞书形：実現するべく。",
+          "audioText": "自分の夢を実現するべく、上京した。",
+          "sentenceRuby": "[自分](じぶん)の[夢](ゆめ)を（　）べく、[上京](じょうきょう)した。",
+          "verbRuby": "[実現](じつげん)する",
+          "answerRuby": "[実現](じつげん)する",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "チームは（　）んがために、全力を尽くした。",
+          "verb": "勝つ",
+          "targetForm": "ない形词干＋んがため",
+          "answer": "勝た",
+          "alternatives": [
+            "かた"
+          ],
+          "explanation": "「～んがため」前接ない形词干：勝つ → 勝たんがため。",
+          "audioText": "チームは勝たんがために、全力を尽くした。",
+          "sentenceRuby": "チームは（　）んがために、[全力](ぜんりょく)を[尽](つ)くした。",
+          "verbRuby": "[勝](か)つ",
+          "answerRuby": "[勝](か)た",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "新しい事業を始める。＋ あたって",
+          "targetForm": "～にあたって",
+          "answer": "新しい事業を始めるにあたって、準備が必要だ。",
+          "alternatives": [
+            "あたらしいじぎょうをはじめるにあたって、じゅんびがひつようだ。"
+          ],
+          "explanation": "「始めるにあたって」表示在开始新事业之际。",
+          "audioText": "新しい事業を始めるにあたって、準備が必要だ。",
+          "sentenceRuby": "[新](あたら)しい[事業](じぎょう)を[始](はじ)める。＋ あたって",
+          "verbRuby": "",
+          "answerRuby": "[新](あたら)しい[事業](じぎょう)を[始](はじ)めるにあたって、[準備](じゅんび)が[必要](ひつよう)だ。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "試験に合格するんがため、毎日勉強している。",
+          "choices": [
+            "試験に",
+            "合格するんがため",
+            "毎日勉強している",
+            "。"
+          ],
+          "answer": "合格するんがため",
+          "explanation": "「んがため」接ない形词干，应为「合格せんがため」。",
+          "sentenceRuby": "[試験](しけん)に[合格](ごうかく)するんがため、[毎日](まいにち)[勉強](べんきょう)している。",
+          "verbRuby": "",
+          "answerRuby": "[合格](ごうかく)するんがため",
+          "choicesRuby": [
+            "[試験](しけん)に",
+            "[合格](ごうかく)するんがため",
+            "[毎日](まいにち)[勉強](べんきょう)している",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "留学します。＋ 日本語を勉強しています。",
+          "targetForm": "～べく",
+          "answer": "留学するべく、日本語を勉強している。",
+          "alternatives": [
+            "りゅうがくするべく、にほんごをべんきょうしている。"
+          ],
+          "explanation": "用「留学するべく」表示明确目的，后项是为此付出的行动。",
+          "audioText": "留学するべく、日本語を勉強している。",
+          "sentenceRuby": "[留学](りゅうがく)します。＋ [日本語](にほんご)を[勉強](べんきょう)しています。",
+          "verbRuby": "",
+          "answerRuby": "[留学](りゅうがく)するべく、[日本語](にほんご)を[勉強](べんきょう)している。",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "stdjp-v2-adv-low-n1-4",
+      "bookId": "stdjp-v2-advanced-lower",
+      "level": "N1",
+      "title": "新标日高级下册｜～ずにはおかない・～がたい・～かねない",
+      "summary": "对应第二版高级下册动词语法：表示必然引起、难以做到与可能发生的三类高级否定表达。",
+      "sortOrder": 2,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "その映画は見る人を感動させ（　）。",
+          "choices": [
+            "ずにはおかない",
+            "がたい",
+            "かねない",
+            "ずにはいられない"
+          ],
+          "answer": "ずにはおかない",
+          "explanation": "「～ずにはおかない」表示必然引起某种结果：感動させずにはおかない。",
+          "sentenceRuby": "その[映画](えいが)は[見](み)る[人](ひと)を[感動](かんどう)させ（　）。",
+          "verbRuby": "",
+          "answerRuby": "ずにはおかない",
+          "choicesRuby": [
+            "ずにはおかない",
+            "がたい",
+            "かねない",
+            "ずにはいられない"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "彼の話は信じ（　）。",
+          "choices": [
+            "がたい",
+            "かねない",
+            "ずにはおかない",
+            "つつある"
+          ],
+          "answer": "がたい",
+          "explanation": "「～がたい」表示心理上难以做到：信じがたい（难以置信）。",
+          "sentenceRuby": "[彼](かれ)の[話](はなし)は[信](しん)じ（　）。",
+          "verbRuby": "",
+          "answerRuby": "がたい",
+          "choicesRuby": [
+            "がたい",
+            "かねない",
+            "ずにはおかない",
+            "つつある"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "そんなに無理をすると、病気に（　）かねない。",
+          "verb": "なる",
+          "targetForm": "ます形词干＋かねない",
+          "answer": "なり",
+          "alternatives": [
+            "成り"
+          ],
+          "explanation": "「～かねない」接ます形词干：なる → なりかねない（有可能变成）。",
+          "audioText": "そんなに無理をすると、病気になりかねない。",
+          "sentenceRuby": "そんなに[無理](むり)をすると、[病気](びょうき)に（　）かねない。",
+          "verbRuby": "なる",
+          "answerRuby": "なり",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "彼のしたことは（　）がたい行為だ。",
+          "verb": "許す",
+          "targetForm": "ます形词干＋がたい",
+          "answer": "許し",
+          "alternatives": [
+            "ゆるし"
+          ],
+          "explanation": "「～がたい」接ます形词干：許す → 許しがたい（难以原谅）。",
+          "audioText": "彼のしたことは許しがたい行為だ。",
+          "sentenceRuby": "[彼](かれ)のしたことは（　）がたい[行為](こうい)だ。",
+          "verbRuby": "[許](ゆる)す",
+          "answerRuby": "[許](ゆる)し",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "その事件は多くの人を驚かせた。",
+          "targetForm": "～ずにはおかない",
+          "answer": "その事件は多くの人を驚かせずにはおかない。",
+          "alternatives": [
+            "そのじけんはおおくのひとをおどろかせずにはおかない。"
+          ],
+          "explanation": "「驚かせる」的ない形词干「驚かせ」接ずにはおかない。",
+          "audioText": "その事件は多くの人を驚かせずにはおかない。",
+          "sentenceRuby": "その[事件](じけん)は[多](おお)くの[人](ひと)を[驚](おどろ)かせた。",
+          "verbRuby": "",
+          "answerRuby": "その[事件](じけん)は[多](おお)くの[人](ひと)を[驚](おどろ)かせずにはおかない。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "その計画は失敗するがたい。",
+          "choices": [
+            "その計画は",
+            "失敗するがたい",
+            "。"
+          ],
+          "answer": "失敗するがたい",
+          "explanation": "「がたい」接ます形词干，应为「失敗しがたい」；表示有可能则用「かねない」。",
+          "sentenceRuby": "その[計画](けいかく)は[失敗](しっぱい)するがたい。",
+          "verbRuby": "",
+          "answerRuby": "[失敗](しっぱい)するがたい",
+          "choicesRuby": [
+            "その[計画](けいかく)は",
+            "[失敗](しっぱい)するがたい",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "無理をします。＋ 体を壊します。",
+          "targetForm": "～かねない",
+          "answer": "無理をすると、体を壊しかねない。",
+          "alternatives": [
+            "むりをすると、からだをこわしかねない。"
+          ],
+          "explanation": "「壊す」的ます形词干「壊し」接かねない，表示有可能发生不好结果。",
+          "audioText": "無理をすると、体を壊しかねない。",
+          "sentenceRuby": "[無理](むり)をします。＋ [体](からだ)を[壊](こわ)します。",
+          "verbRuby": "",
+          "answerRuby": "[無理](むり)をすると、[体](からだ)を[壊](こわ)しかねない。",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "stdjp-v2-adv-low-extra",
+      "bookId": "stdjp-v2-advanced-lower",
+      "level": "N1",
+      "title": "新标日高级下册｜动词句型补充",
+      "summary": "〜んばかり、〜を余儀なくされる、〜に至る、〜べく、〜んがため、〜ずにはおかない等高级表达。",
+      "sortOrder": 3,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合本课动词语法的正确表达。",
+          "sentence": "早く帰る（　）、仕事を終えた。",
+          "choices": [
+            "べく",
+            "べし",
+            "べからず",
+            "べき"
+          ],
+          "answer": "べく",
+          "alternatives": [],
+          "explanation": "「〜べく」表示目的，意为“为了……”。",
+          "audioText": "早く帰るべく、仕事を終えた。",
+          "sentenceRuby": "[早く](はやく)[[帰](かえ)る](かえる)（　）、[仕事](しごと)を[終](お)えた。",
+          "verbRuby": "",
+          "answerRuby": "べく",
+          "choicesRuby": [
+            "べく",
+            "べし",
+            "べからず",
+            "べき"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合本课动词语法的正确表达。",
+          "sentence": "合格する（　）、毎日練習した。",
+          "choices": [
+            "んがため",
+            "ため",
+            "がため",
+            "んため"
+          ],
+          "answer": "んがため",
+          "alternatives": [],
+          "explanation": "「〜んがため」表示强烈目的，前项用动词ない形去掉ない接んがため。",
+          "audioText": "合格するんがため、毎日練習した。",
+          "sentenceRuby": "[合格](ごうかく)する（　）、[毎日](まいにち)[練習](れんしゅう)した。",
+          "verbRuby": "",
+          "answerRuby": "んがため",
+          "choicesRuby": [
+            "んがため",
+            "ため",
+            "がため",
+            "んため"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合本课动词语法的正确表达。",
+          "sentence": "彼の話は人を感動させ（　）。",
+          "choices": [
+            "ずにはおかない",
+            "ずにはおかないです",
+            "ずにおかない",
+            "ずにはおきます"
+          ],
+          "answer": "ずにはおかない",
+          "alternatives": [],
+          "explanation": "「〜ずにはおかない」表示必然会引发某种结果。",
+          "audioText": "彼の話は人を感動させずにはおかない。",
+          "sentenceRuby": "[彼](かれ)の[話](はなし)は[人](ひと)を[感動](かんどう)させ（　）。",
+          "verbRuby": "",
+          "answerRuby": "ずにはおかない",
+          "choicesRuby": [
+            "ずにはおかない",
+            "ずにはおかないです",
+            "ずにおかない",
+            "ずにはおきます"
+          ]
+        }
+      ]
+    }
+  ]
+}

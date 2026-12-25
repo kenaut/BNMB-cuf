@@ -1,0 +1,3140 @@
+{
+  "sets": [
+    {
+      "id": "renjiao-g7-grammar",
+      "bookId": "renjiao-g7",
+      "level": "N5",
+      "title": "七年级动词语法题集",
+      "summary": "对应《人教版日语 七年级全一册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "毎朝七時に（　）。",
+          "choices": [
+            "起きます",
+            "起きる",
+            "起きて",
+            "起きた"
+          ],
+          "answer": "起きます",
+          "explanation": "「毎朝」是习惯性动作，句末用礼貌体ます形：起きる → 起きます。",
+          "sentenceRuby": "[毎朝](まいあさ)[七](しち)[時](じ)に（　）。",
+          "verbRuby": "",
+          "answerRuby": "[起](お)きます",
+          "choicesRuby": [
+            "[起](お)きます",
+            "[起](お)きる",
+            "[起](お)きて",
+            "[起](お)きた"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "昨日は学校へ（　）。",
+          "choices": [
+            "行きませんでした",
+            "行きません",
+            "行かない",
+            "行かなかった"
+          ],
+          "answer": "行きませんでした",
+          "explanation": "「昨日」表示过去，礼貌体的否定过去是「～ませんでした」。",
+          "sentenceRuby": "[昨日](きのう)は[学校](がっこう)へ（　）。",
+          "verbRuby": "",
+          "answerRuby": "[行](い)きませんでした",
+          "choicesRuby": [
+            "[行](い)きませんでした",
+            "[行](い)きません",
+            "[行](い)かない",
+            "[行](い)かなかった"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "毎日日本語を（　）。",
+          "verb": "書く",
+          "targetForm": "ます形",
+          "answer": "書きます",
+          "alternatives": [
+            "かきます"
+          ],
+          "explanation": "五段动词「書く」的ます形把词尾く变为き：書きます。",
+          "audioText": "毎日日本語を書きます。",
+          "sentenceRuby": "[毎日](まいにち)[日本語](にほんご)を（　）。",
+          "verbRuby": "[書](か)く",
+          "answerRuby": "[書](か)きます",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "朝ごはんを（　）。",
+          "verb": "食べる",
+          "targetForm": "ます形",
+          "answer": "食べます",
+          "alternatives": [
+            "たべます"
+          ],
+          "explanation": "一段动词「食べる」去掉词尾る直接接ます：食べます。",
+          "audioText": "朝ごはんを食べます。",
+          "sentenceRuby": "[朝](あさ)ごはんを（　）。",
+          "verbRuby": "[食](た)べる",
+          "answerRuby": "[食](た)べます",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "毎日日本語を勉強する。",
+          "targetForm": "ます形",
+          "answer": "毎日日本語を勉強します。",
+          "alternatives": [
+            "まいにちにほんごをべんきょうします。"
+          ],
+          "explanation": "サ变动词「勉強する」变为礼貌体「勉強します」。",
+          "audioText": "毎日日本語を勉強します。",
+          "sentenceRuby": "[毎日](まいにち)[日本語](にほんご)を[勉強](べんきょう)する。",
+          "verbRuby": "",
+          "answerRuby": "[毎日](まいにち)[日本語](にほんご)を[勉強](べんきょう)します。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "兄は新聞を読む。",
+          "targetForm": "ます形",
+          "answer": "兄は新聞を読みます。",
+          "alternatives": [
+            "あにはしんぶんをよみます。"
+          ],
+          "explanation": "五段动词「読む」的ます形是「読みます」。",
+          "audioText": "兄は新聞を読みます。",
+          "sentenceRuby": "[兄](あに)は[新聞](しんぶん)を[読](よ)む。",
+          "verbRuby": "",
+          "answerRuby": "[兄](あに)は[新聞](しんぶん)を[読](よ)みます。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "私は毎朝パンを食べるます。",
+          "choices": [
+            "私は",
+            "毎朝",
+            "食べるます",
+            "パンを"
+          ],
+          "answer": "食べるます",
+          "explanation": "辞书形不能直接连接ます，「食べる」的ます形是「食べます」，正确句子为「私は毎朝パンを食べます」。",
+          "sentenceRuby": "[私](わたし)は[毎朝](まいあさ)パンを[食](た)べるます。",
+          "verbRuby": "",
+          "answerRuby": "[食](た)べるます",
+          "choicesRuby": [
+            "[私](わたし)は",
+            "[毎朝](まいあさ)",
+            "[食](た)べるます",
+            "パンを"
+          ]
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "彼は昨日来ましませんでした。",
+          "choices": [
+            "彼は",
+            "昨日",
+            "来ましませんでした",
+            "。"
+          ],
+          "answer": "来ましませんでした",
+          "explanation": "「来る」的礼貌体是「来ます」，其否定过去为「来ませんでした」，不用「ましませんでした」。",
+          "sentenceRuby": "[彼](かれ)は[昨日](きのう)[来](き)ましませんでした。",
+          "verbRuby": "",
+          "answerRuby": "[来](き)ましませんでした",
+          "choicesRuby": [
+            "[彼](かれ)は",
+            "[昨日](きのう)",
+            "[来](き)ましませんでした",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "音楽を聞きます。＋ 勉強します。",
+          "targetForm": "～ながら（ます形词干＋ながら）",
+          "answer": "音楽を聞きながら勉強します。",
+          "alternatives": [
+            "おんがくをききながらべんきょうします。"
+          ],
+          "explanation": "「ながら」表示同时进行，前项动词用ます形去掉ます：聞きます → 聞きながら。",
+          "audioText": "音楽を聞きながら勉強します。",
+          "sentenceRuby": "[音楽](おんがく)を[聞](き)きます。＋ [勉強](べんきょう)します。",
+          "verbRuby": "",
+          "answerRuby": "[音楽](おんがく)を[聞](き)きながら[勉強](べんきょう)します。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "コーヒーを飲みます。＋ 新聞を読みます。",
+          "targetForm": "～ながら（ます形词干＋ながら）",
+          "answer": "コーヒーを飲みながら新聞を読みます。",
+          "alternatives": [
+            "こーひーをのみながらしんぶんをよみます。"
+          ],
+          "explanation": "主句放在后面，前项用「飲みながら」表示一边喝咖啡一边看报。",
+          "audioText": "コーヒーを飲みながら新聞を読みます。",
+          "sentenceRuby": "コーヒーを[飲](の)みます。＋ [新聞](しんぶん)を[読](よ)みます。",
+          "verbRuby": "",
+          "answerRuby": "コーヒーを[飲](の)みながら[新聞](しんぶん)を[読](よ)みます。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "ここに名前を（　）ください。",
+          "choices": [
+            "書いて",
+            "書く",
+            "書かない",
+            "書いた"
+          ],
+          "answer": "書いて",
+          "explanation": "「～てください」表示请求，需要て形：書く（イ音便）→ 書いて。",
+          "sentenceRuby": "ここに[名前](なまえ)を（　）ください。",
+          "verbRuby": "",
+          "answerRuby": "[書](か)いて",
+          "choicesRuby": [
+            "[書](か)いて",
+            "[書](か)く",
+            "[書](か)かない",
+            "[書](か)いた"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "今、雨が（　）います。",
+          "choices": [
+            "降って",
+            "降りて",
+            "降る",
+            "降った"
+          ],
+          "answer": "降って",
+          "explanation": "「～ています」表示正在进行的动作，降る（促音便）→ 降って。",
+          "sentenceRuby": "[今](いま)、[雨](あめ)が（　）います。",
+          "verbRuby": "",
+          "answerRuby": "[降](ふ)って",
+          "choicesRuby": [
+            "[降](ふ)って",
+            "[降](お)りて",
+            "[降](ふ)る",
+            "[降](ふ)った"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "ここで少し（　）ください。",
+          "verb": "待つ",
+          "targetForm": "て形",
+          "answer": "待って",
+          "alternatives": [
+            "まって"
+          ],
+          "explanation": "五段动词词尾つ变为促音便：待つ → 待って。",
+          "audioText": "ここで少し待ってください。",
+          "sentenceRuby": "ここで[少](すこ)し（　）ください。",
+          "verbRuby": "[待](ま)つ",
+          "answerRuby": "[待](ま)って",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "この本を（　）ください。",
+          "verb": "読む",
+          "targetForm": "て形",
+          "answer": "読んで",
+          "alternatives": [
+            "よんで"
+          ],
+          "explanation": "词尾む、ぶ、ぬ为拨音便：読む → 読んで。",
+          "audioText": "この本を読んでください。",
+          "sentenceRuby": "この[本](ほん)を（　）ください。",
+          "verbRuby": "[読](よ)む",
+          "answerRuby": "[読](よ)んで",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "ドアを開ける。",
+          "targetForm": "～てください",
+          "answer": "ドアを開けてください。",
+          "alternatives": [
+            "どあをあけてください。"
+          ],
+          "explanation": "「開ける」是一段动词，て形直接接て：開けてください。",
+          "audioText": "ドアを開けてください。",
+          "sentenceRuby": "ドアを[開](あ)ける。",
+          "verbRuby": "",
+          "answerRuby": "ドアを[開](あ)けてください。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "薬を飲む。",
+          "targetForm": "～てください",
+          "answer": "薬を飲んでください。",
+          "alternatives": [
+            "くすりをのんでください。"
+          ],
+          "explanation": "「飲む」的て形是拨音便「飲んで」，再加ください表示请求。",
+          "audioText": "薬を飲んでください。",
+          "sentenceRuby": "[薬](くすり)を[飲](の)む。",
+          "verbRuby": "",
+          "answerRuby": "[薬](くすり)を[飲](の)んでください。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "ここで写真を撮てはだめです。",
+          "choices": [
+            "ここで",
+            "写真を",
+            "撮ては",
+            "だめです"
+          ],
+          "answer": "撮ては",
+          "explanation": "「撮る」的て形是促音便「撮って」，正确为「撮ってはだめです」。",
+          "sentenceRuby": "ここで[写真](しゃしん)を[撮](と)てはだめです。",
+          "verbRuby": "",
+          "answerRuby": "[撮](と)ては",
+          "choicesRuby": [
+            "ここで",
+            "[写真](しゃしん)を",
+            "[撮](と)ては",
+            "だめです"
+          ]
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "朝ごはんを食べるてから、学校へ行きます。",
+          "choices": [
+            "朝ごはんを",
+            "食べるてから",
+            "学校へ",
+            "行きます"
+          ],
+          "answer": "食べるてから",
+          "explanation": "「～てから」前面必须用て形：食べる → 食べてから。",
+          "sentenceRuby": "[朝](あさ)ごはんを[食](た)べるてから、[学校](がっこう)へ[行](い)きます。",
+          "verbRuby": "",
+          "answerRuby": "[食](た)べるてから",
+          "choicesRuby": [
+            "[朝](あさ)ごはんを",
+            "[食](た)べるてから",
+            "[学校](がっこう)へ",
+            "[行](い)きます"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "食べます。＋ 寝ます。",
+          "targetForm": "～てから",
+          "answer": "食べてから寝ます。",
+          "alternatives": [
+            "たべてからねます。"
+          ],
+          "explanation": "「～てから」表示前项动作完成后再做后项：食べて → 食べてから寝ます。",
+          "audioText": "食べてから寝ます。",
+          "sentenceRuby": "[食](た)べます。＋ [寝](ね)ます。",
+          "verbRuby": "",
+          "answerRuby": "[食](た)べてから[寝](ね)ます。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "仕事が終わります。＋ 飲みに行きます。",
+          "targetForm": "～てから",
+          "answer": "仕事が終わってから飲みに行きます。",
+          "alternatives": [
+            "しごとがおわってからのみにいきます。"
+          ],
+          "explanation": "「終わる」的て形是促音便「終わって」，再加から表示之后。",
+          "audioText": "仕事が終わってから飲みに行きます。",
+          "sentenceRuby": "[仕事](しごと)が[終](お)わります。＋ [飲](の)みに[行](い)きます。",
+          "verbRuby": "",
+          "answerRuby": "[仕事](しごと)が[終](お)わってから[飲](の)みに[行](い)きます。",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "renjiao-g8-grammar",
+      "bookId": "renjiao-g8",
+      "level": "N5-N4",
+      "title": "八年级动词语法题集",
+      "summary": "对应《人教版日语 八年级全一册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "ここで（　）でください。",
+          "choices": [
+            "入らない",
+            "入って",
+            "入る",
+            "入った"
+          ],
+          "answer": "入らない",
+          "explanation": "「～ないでください」表示禁止请求，需要ない形：入る → 入らない。",
+          "sentenceRuby": "ここで（　）でください。",
+          "verbRuby": "",
+          "answerRuby": "[入](はい)らない",
+          "choicesRuby": [
+            "[入](はい)らない",
+            "[入](はい)って",
+            "[入](はい)る",
+            "[入](はい)った"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "明日は（　）なくてもいいです。",
+          "choices": [
+            "来",
+            "来て",
+            "来た",
+            "来ます"
+          ],
+          "answer": "来",
+          "explanation": "「なくてもいい」接在ない形词干后：「来ない」去掉ない → 来なくてもいいです。",
+          "sentenceRuby": "[明日](あした)は（　）なくてもいいです。",
+          "verbRuby": "",
+          "answerRuby": "[来](き)",
+          "choicesRuby": [
+            "[来](き)",
+            "[来](き)て",
+            "[来](き)た",
+            "[来](き)ます"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "お酒を（　）でください。",
+          "verb": "飲む",
+          "targetForm": "ない形",
+          "answer": "飲まない",
+          "alternatives": [
+            "のまない"
+          ],
+          "explanation": "五段动词词尾む变为ま段加ない：飲む → 飲まない。",
+          "audioText": "お酒を飲まないでください。",
+          "sentenceRuby": "お[酒](さけ)を（　）でください。",
+          "verbRuby": "[飲](の)む",
+          "answerRuby": "[飲](の)まない",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "今日は（　）でください。",
+          "verb": "起きる",
+          "targetForm": "ない形",
+          "answer": "起きない",
+          "alternatives": [
+            "おきない"
+          ],
+          "explanation": "一段动词去掉词尾る加ない：起きる → 起きない。",
+          "audioText": "今日は起きないでください。",
+          "sentenceRuby": "[今日](きょう)は（　）でください。",
+          "verbRuby": "[起](お)きる",
+          "answerRuby": "[起](お)きない",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "ここで写真を撮る。",
+          "targetForm": "～ないでください",
+          "answer": "ここで写真を撮らないでください。",
+          "alternatives": [
+            "ここでしゃしんをとらないでください。"
+          ],
+          "explanation": "「撮る」的ない形是「撮らない」，加でください表示请不要拍照。",
+          "audioText": "ここで写真を撮らないでください。",
+          "sentenceRuby": "ここで[写真](しゃしん)を[撮](と)る。",
+          "verbRuby": "",
+          "answerRuby": "ここで[写真](しゃしん)を[撮](と)らないでください。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "無理に食べる。",
+          "targetForm": "～なくてもいいです",
+          "answer": "無理に食べなくてもいいです。",
+          "alternatives": [
+            "むりにたべなくてもいいです。"
+          ],
+          "explanation": "「食べない」的词干「食べ」加なくてもいい表示不必勉强吃。",
+          "audioText": "無理に食べなくてもいいです。",
+          "sentenceRuby": "[無理](むり)に[食](た)べる。",
+          "verbRuby": "",
+          "answerRuby": "[無理](むり)に[食](た)べなくてもいいです。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "宿題をしないければなりません。",
+          "choices": [
+            "宿題を",
+            "しないければ",
+            "なりません",
+            "。"
+          ],
+          "answer": "しないければ",
+          "explanation": "「～なければなりません」接ない形词干：「しない」→「しなければなりません」。",
+          "sentenceRuby": "[宿題](しゅくだい)をしないければなりません。",
+          "verbRuby": "",
+          "answerRuby": "しないければ",
+          "choicesRuby": [
+            "[宿題](しゅくだい)を",
+            "しないければ",
+            "なりません",
+            "。"
+          ]
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "明日は来ないてもいいです。",
+          "choices": [
+            "明日は",
+            "来ないても",
+            "いいです",
+            "。"
+          ],
+          "answer": "来ないても",
+          "explanation": "「なくてもいい」接在ない形词干后：「来ない」→ 来なくてもいいです。",
+          "sentenceRuby": "[明日](あした)は[来](こ)ないてもいいです。",
+          "verbRuby": "",
+          "answerRuby": "[来](こ)ないても",
+          "choicesRuby": [
+            "[明日](あした)は",
+            "[来](こ)ないても",
+            "いいです",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "窓を開けます。＋ 寝ました。",
+          "targetForm": "～ないで",
+          "answer": "窓を開けないで寝ました。",
+          "alternatives": [
+            "まどをあけないでねました。"
+          ],
+          "explanation": "「～ないで」表示在不做前项的状态下做后项：開ける → 開けないで。",
+          "audioText": "窓を開けないで寝ました。",
+          "sentenceRuby": "[窓](まど)を[開](あ)けます。＋ [寝](ね)ました。",
+          "verbRuby": "",
+          "answerRuby": "[窓](まど)を[開](あ)けないで[寝](ね)ました。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "朝ごはんを食べます。＋ 学校へ行きました。",
+          "targetForm": "～ないで",
+          "answer": "朝ごはんを食べないで学校へ行きました。",
+          "alternatives": [
+            "あさごはんをたべないでがっこうへいきました。"
+          ],
+          "explanation": "「食べる」的ない形「食べない」加で，表示没吃早饭就去了学校。",
+          "audioText": "朝ごはんを食べないで学校へ行きました。",
+          "sentenceRuby": "[朝](あさ)ごはんを[食](た)べます。＋ [学校](がっこう)へ[行](い)きました。",
+          "verbRuby": "",
+          "answerRuby": "[朝](あさ)ごはんを[食](た)べないで[学校](がっこう)へ[行](い)きました。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "富士山に（　）ことがありますか。",
+          "choices": [
+            "登った",
+            "登る",
+            "登って",
+            "登ります"
+          ],
+          "answer": "登った",
+          "explanation": "「～たことがある」表示经历，前面用た形：登ったことがあります。",
+          "sentenceRuby": "[富士山](ふじさん)に（　）ことがありますか。",
+          "verbRuby": "",
+          "answerRuby": "[登](のぼ)った",
+          "choicesRuby": [
+            "[登](のぼ)った",
+            "[登](のぼ)る",
+            "[登](のぼ)って",
+            "[登](のぼ)ります"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "昨日映画を（　）。",
+          "choices": [
+            "見た",
+            "見る",
+            "見ます",
+            "見て"
+          ],
+          "answer": "見た",
+          "explanation": "「昨日」表示过去，普通体过去式用た形：見た。",
+          "sentenceRuby": "[昨日](きのう)[映画](えいが)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[見](み)た",
+          "choicesRuby": [
+            "[見](み)た",
+            "[見](み)る",
+            "[見](み)ます",
+            "[見](み)て"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "この本はもう（　）。",
+          "verb": "読む",
+          "targetForm": "た形",
+          "answer": "読んだ",
+          "alternatives": [
+            "よんだ"
+          ],
+          "explanation": "词尾む为拨音便：読む → 読んだ。",
+          "audioText": "この本はもう読んだ。",
+          "sentenceRuby": "この[本](ほん)はもう（　）。",
+          "verbRuby": "[読](よ)む",
+          "answerRuby": "[読](よ)んだ",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "先週、京都へ（　）。",
+          "verb": "行く",
+          "targetForm": "た形",
+          "answer": "行った",
+          "alternatives": [
+            "いった"
+          ],
+          "explanation": "「行く」是特殊的促音便：行く → 行った（不是行いた）。",
+          "audioText": "先週、京都へ行った。",
+          "sentenceRuby": "[先週](せんしゅう)、[京都](きょうと)へ（　）。",
+          "verbRuby": "[行](い)く",
+          "answerRuby": "[行](い)った",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "京都へ行く。",
+          "targetForm": "～たことがある",
+          "answer": "京都へ行ったことがあります。",
+          "alternatives": [
+            "きょうとへいったことがあります。"
+          ],
+          "explanation": "「行く」的た形是「行った」，加ことがあります表示曾经去过。",
+          "audioText": "京都へ行ったことがあります。",
+          "sentenceRuby": "[京都](きょうと)へ[行](い)く。",
+          "verbRuby": "",
+          "answerRuby": "[京都](きょうと)へ[行](い)ったことがあります。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "昨日友達に会う。",
+          "targetForm": "た形（过去式）",
+          "answer": "昨日友達に会った。",
+          "alternatives": [
+            "きのうともだちにあった。"
+          ],
+          "explanation": "「会う」的た形是促音便「会った」。",
+          "audioText": "昨日友達に会った。",
+          "sentenceRuby": "[昨日](きのう)[友達](ともだち)に[会](あ)う。",
+          "verbRuby": "",
+          "answerRuby": "[昨日](きのう)[友達](ともだち)に[会](あ)った。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "ご飯を食べるたあとで、薬を飲みます。",
+          "choices": [
+            "ご飯を",
+            "食べるたあとで",
+            "薬を",
+            "飲みます"
+          ],
+          "answer": "食べるたあとで",
+          "explanation": "「～たあとで」前面用た形：食べる → 食べたあとで。",
+          "sentenceRuby": "ご[飯](はん)を[食](た)べるたあとで、[薬](くすり)を[飲](の)みます。",
+          "verbRuby": "",
+          "answerRuby": "[食](た)べるたあとで",
+          "choicesRuby": [
+            "ご[飯](はん)を",
+            "[食](た)べるたあとで",
+            "[薬](くすり)を",
+            "[飲](の)みます"
+          ]
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "日本で寿司を食べだことがあります。",
+          "choices": [
+            "日本で",
+            "寿司を",
+            "食べだことが",
+            "あります"
+          ],
+          "answer": "食べだことが",
+          "explanation": "「食べる」的た形是「食べた」，正确为「食べたことがあります」。",
+          "sentenceRuby": "[日本](にほん)で[寿司](すし)を[食](た)べだことがあります。",
+          "verbRuby": "",
+          "answerRuby": "[食](た)べだことが",
+          "choicesRuby": [
+            "[日本](にほん)で",
+            "[寿司](すし)を",
+            "[食](た)べだことが",
+            "あります"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "ご飯を食べます。＋ テレビを見ます。",
+          "targetForm": "～たあとで",
+          "answer": "ご飯を食べたあとでテレビを見ます。",
+          "alternatives": [
+            "ごはんをたべたあとでてれびをみます。"
+          ],
+          "explanation": "「～たあとで」表示后项在前项之后进行：食べた → 食べたあとで。",
+          "audioText": "ご飯を食べたあとでテレビを見ます。",
+          "sentenceRuby": "ご[飯](はん)を[食](た)べます。＋ テレビを[見](み)ます。",
+          "verbRuby": "",
+          "answerRuby": "ご[飯](はん)を[食](た)べたあとでテレビを[見](み)ます。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "宿題をします。＋ 寝ます。",
+          "targetForm": "～たあとで",
+          "answer": "宿題をしたあとで寝ます。",
+          "alternatives": [
+            "しゅくだいをしたあとでねます。"
+          ],
+          "explanation": "「する」的た形是「した」，加あとで表示做完作业之后。",
+          "audioText": "宿題をしたあとで寝ます。",
+          "sentenceRuby": "[宿題](しゅくだい)をします。＋ [寝](ね)ます。",
+          "verbRuby": "",
+          "answerRuby": "[宿題](しゅくだい)をしたあとで[寝](ね)ます。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "私は先生に作文を（　）。",
+          "choices": [
+            "ほめられた",
+            "ほめた",
+            "ほめさせた",
+            "ほめている"
+          ],
+          "answer": "ほめられた",
+          "explanation": "「先生に」表示动作来源，用受身形「ほめられた」（被老师表扬了）。",
+          "sentenceRuby": "[私](わたし)は[先生](せんせい)に[作文](さくぶん)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "ほめられた",
+          "choicesRuby": [
+            "ほめられた",
+            "ほめた",
+            "ほめさせた",
+            "ほめている"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "母は弟に薬を（　）。",
+          "choices": [
+            "飲ませた",
+            "飲んだ",
+            "飲まれた",
+            "飲ませられた"
+          ],
+          "answer": "飲ませた",
+          "explanation": "「母は弟に」表示让弟弟做某事，用使役形「飲ませた」（让弟弟吃药）。",
+          "sentenceRuby": "[母](はは)は[弟](おとうと)に[薬](くすり)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[飲](の)ませた",
+          "choicesRuby": [
+            "[飲](の)ませた",
+            "[飲](の)んだ",
+            "[飲](の)まれた",
+            "[飲](の)ませられた"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "この本は多くの人に（　）ています。",
+          "verb": "読む",
+          "targetForm": "受身形",
+          "answer": "読まれ",
+          "alternatives": [
+            "よまれ"
+          ],
+          "explanation": "五段动词受身形：词尾む变为ま段加れる，読む → 読まれる。",
+          "audioText": "この本は多くの人に読まれています。",
+          "sentenceRuby": "この[本](ほん)は[多](おお)くの[人](ひと)に（　）ています。",
+          "verbRuby": "[読](よ)む",
+          "answerRuby": "[読](よ)まれ",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "先生は学生を事務所に（　）。",
+          "verb": "行く",
+          "targetForm": "使役形",
+          "answer": "行かせた",
+          "alternatives": [
+            "いかせた"
+          ],
+          "explanation": "五段动词使役形：词尾く变为か段加せる，行く → 行かせる。",
+          "audioText": "先生は学生を事務所に行かせた。",
+          "sentenceRuby": "[先生](せんせい)は[学生](がくせい)を[事務所](じむしょ)に（　）。",
+          "verbRuby": "[行](い)く",
+          "answerRuby": "[行](い)かせた",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "先生が私を褒める。",
+          "targetForm": "受身形",
+          "answer": "私は先生に褒められた。",
+          "alternatives": [
+            "わたしはせんせいにほめられた。"
+          ],
+          "explanation": "把「先生が私を褒める」改成受身：私は先生に褒められた。",
+          "sentenceRuby": "[先生](せんせい)が[私](わたし)を[褒](ほ)める。",
+          "verbRuby": "",
+          "answerRuby": "[私](わたし)は[先生](せんせい)に[褒](ほ)められた。",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "renjiao-g9-grammar",
+      "bookId": "renjiao-g9",
+      "level": "N4",
+      "title": "九年级动词语法题集",
+      "summary": "对应《人教版日语 九年级全一册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "子供が野菜を食べる。",
+          "targetForm": "使役形（母は～に～させる）",
+          "answer": "母は子供に野菜を食べさせた。",
+          "alternatives": [
+            "はははこどもにやさいをたべさせた。"
+          ],
+          "explanation": "一段动词使役形：食べる → 食べさせる，用「～に」表示被使役者。",
+          "audioText": "母は子供に野菜を食べさせた。",
+          "sentenceRuby": "[子供](こども)が[野菜](やさい)を[食](た)べる。",
+          "verbRuby": "",
+          "answerRuby": "[母](はは)は[子供](こども)に[野菜](やさい)を[食](た)べさせた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "私は友達に笑わられた。",
+          "choices": [
+            "私は",
+            "友達に",
+            "笑わられた",
+            "。"
+          ],
+          "answer": "笑わられた",
+          "explanation": "「笑う」的受身形是「笑われる」，正确为「私は友達に笑われた」。",
+          "sentenceRuby": "[私](わたし)は[友達](ともだち)に[笑](わら)わられた。",
+          "verbRuby": "",
+          "answerRuby": "[笑](わら)わられた",
+          "choicesRuby": [
+            "[私](わたし)は",
+            "[友達](ともだち)に",
+            "[笑](わら)わられた",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "娘がピアノを弾きます。＋ 父が聞きます。",
+          "targetForm": "使役形（～に～させる）",
+          "answer": "父は娘にピアノを弾かせた。",
+          "alternatives": [
+            "ちちはむすめにぴあのをひかせた。"
+          ],
+          "explanation": "「弾く」的使役形是「弾かせる」，表示父亲让女儿弹钢琴。",
+          "audioText": "父は娘にピアノを弾かせた。",
+          "sentenceRuby": "[娘](むすめ)がピアノを[弾](はじ)きます。＋ [父](ちち)が[聞](き)きます。",
+          "verbRuby": "",
+          "answerRuby": "[父](ちち)は[娘](むすめ)にピアノを[弾](ひ)かせた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "窓が（　）あります。",
+          "choices": [
+            "開けて",
+            "開いて",
+            "開ける",
+            "開けた"
+          ],
+          "answer": "開けて",
+          "explanation": "「～てある」表示人为动作留下的状态，前面用他动词：開けてある。",
+          "sentenceRuby": "[窓](まど)が（　）あります。",
+          "verbRuby": "",
+          "answerRuby": "[開](あ)けて",
+          "choicesRuby": [
+            "[開](あ)けて",
+            "[開](あ)いて",
+            "[開](あ)ける",
+            "[開](あ)けた"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "会議の前に資料を（　）おきます。",
+          "choices": [
+            "コピーして",
+            "コピーする",
+            "コピーした",
+            "コピーしない"
+          ],
+          "answer": "コピーして",
+          "explanation": "「～ておく」表示为了将来事先做好准备，用て形：コピーしておく。",
+          "sentenceRuby": "[会議](かいぎ)の[前](まえ)に[資料](しりょう)を（　）おきます。",
+          "verbRuby": "",
+          "answerRuby": "コピーして",
+          "choicesRuby": [
+            "コピーして",
+            "コピーする",
+            "コピーした",
+            "コピーしない"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "会議の資料はもう（　）あります。",
+          "verb": "準備する",
+          "targetForm": "てある形",
+          "answer": "準備して",
+          "alternatives": [
+            "じゅんびして"
+          ],
+          "explanation": "「準備する」的て形是「準備して」，加ある表示资料已经准备好。",
+          "audioText": "会議の資料はもう準備してあります。",
+          "sentenceRuby": "[会議](かいぎ)の[資料](しりょう)はもう（　）あります。",
+          "verbRuby": "[準備](じゅんび)する",
+          "answerRuby": "[準備](じゅんび)して",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "ケーキを全部（　）。",
+          "verb": "食べる",
+          "targetForm": "てしまう形（过去式）",
+          "answer": "食べてしまった",
+          "alternatives": [
+            "たべてしまった"
+          ],
+          "explanation": "「～てしまう」表示完成或遗憾，过去式为「食べてしまった」。",
+          "audioText": "ケーキを全部食べてしまった。",
+          "sentenceRuby": "ケーキを[全部](ぜんぶ)（　）。",
+          "verbRuby": "[食](た)べる",
+          "answerRuby": "[食](た)べてしまった",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "部屋を掃除する。",
+          "targetForm": "～ておきます",
+          "answer": "部屋を掃除しておきます。",
+          "alternatives": [
+            "へやをそうじしておきます。"
+          ],
+          "explanation": "「掃除する」的て形「掃除して」加おきます，表示事先打扫好。",
+          "audioText": "部屋を掃除しておきます。",
+          "sentenceRuby": "[部屋](へや)を[掃除](そうじ)する。",
+          "verbRuby": "",
+          "answerRuby": "[部屋](へや)を[掃除](そうじ)しておきます。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "財布をなくす。",
+          "targetForm": "～てしまいました",
+          "answer": "財布をなくしてしまいました。",
+          "alternatives": [
+            "さいふをなくしてしまいました。"
+          ],
+          "explanation": "「なくす」的て形「なくして」加しまいました，表示遗憾的结果。",
+          "audioText": "財布をなくしてしまいました。",
+          "sentenceRuby": "[財布](さいふ)をなくす。",
+          "verbRuby": "",
+          "answerRuby": "[財布](さいふ)をなくしてしまいました。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "窓が開いてあります。",
+          "choices": [
+            "窓が",
+            "開いて",
+            "あります",
+            "。"
+          ],
+          "answer": "開いて",
+          "explanation": "「～てある」表示人为结果，需用他动词「開けて」，正确为「窓が開けてあります」。",
+          "sentenceRuby": "[窓](まど)が[開](あ)いてあります。",
+          "verbRuby": "",
+          "answerRuby": "[開](あ)いて",
+          "choicesRuby": [
+            "[窓](まど)が",
+            "[開](あ)いて",
+            "あります",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "財布を落とします。＋ 困りました。",
+          "targetForm": "～てしまう",
+          "answer": "財布を落としてしまって困った。",
+          "alternatives": [
+            "さいふをおとしてしまってこまった。"
+          ],
+          "explanation": "「落とす」的て形「落として」加しまって，说明不小心丢了钱包导致为难。",
+          "audioText": "財布を落としてしまって困った。",
+          "sentenceRuby": "[財布](さいふ)を[落](お)とします。＋ [困](こま)りました。",
+          "verbRuby": "",
+          "answerRuby": "[財布](さいふ)を[落](お)としてしまって[困](こま)った。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "日本へ（　）、秋がいいです。",
+          "choices": [
+            "行くなら",
+            "行くと",
+            "行けば",
+            "行ったら"
+          ],
+          "answer": "行くなら",
+          "explanation": "「～なら」提示话题并给出建议或判断：日本へ行くなら秋がいい。",
+          "sentenceRuby": "[日本](にほん)へ（　）、[秋](あき)がいいです。",
+          "verbRuby": "",
+          "answerRuby": "[行](い)くなら",
+          "choicesRuby": [
+            "[行](い)くなら",
+            "[行](い)くと",
+            "[行](い)けば",
+            "[行](い)ったら"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "時間が（　）ば、行きます。",
+          "verb": "ある",
+          "targetForm": "ば形",
+          "answer": "あれ",
+          "alternatives": [
+            "有れ"
+          ],
+          "explanation": "「ある」的ば形是「あれば」，注意不是「あらば」。",
+          "audioText": "時間があれば、行きます。",
+          "sentenceRuby": "[時間](じかん)が（　）ば、[行](い)きます。",
+          "verbRuby": "ある",
+          "answerRuby": "あれ",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "雨が（　）、中止します。",
+          "verb": "降る",
+          "targetForm": "たら形",
+          "answer": "降ったら",
+          "alternatives": [
+            "ふったら"
+          ],
+          "explanation": "「降る」的たら形为「降ったら」，表示假设条件。",
+          "audioText": "雨が降ったら、中止します。",
+          "sentenceRuby": "[雨](あめ)が（　）、[中止](ちゅうし)します。",
+          "verbRuby": "[降](ふ)る",
+          "answerRuby": "[降](ふ)ったら",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "春になる。＋ 桜が咲く。",
+          "targetForm": "と条件形",
+          "answer": "春になると、桜が咲く。",
+          "alternatives": [
+            "はるになると、さくらがさく。"
+          ],
+          "explanation": "「～と」表示必然的自然结果，前接辞书形：春になると桜が咲く。",
+          "sentenceRuby": "[春](はる)になる。＋ [桜](さくら)が[咲](さ)く。",
+          "verbRuby": "",
+          "answerRuby": "[春](はる)になると、[桜](さくら)が[咲](さ)く。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "もし雨が降ったらば、中止します。",
+          "choices": [
+            "もし",
+            "雨が",
+            "降ったらば",
+            "中止します"
+          ],
+          "answer": "降ったらば",
+          "explanation": "「たら」与「ば」不能叠加使用，应为「降ったら」或「降れば」。",
+          "sentenceRuby": "もし[雨](あめ)が[降](ふ)ったらば、[中止](ちゅうし)します。",
+          "verbRuby": "",
+          "answerRuby": "[降](ふ)ったらば",
+          "choicesRuby": [
+            "もし",
+            "[雨](あめ)が",
+            "[降](ふ)ったらば",
+            "[中止](ちゅうし)します"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "家に着きます。＋ 電話してください。",
+          "targetForm": "～たら",
+          "answer": "家に着いたら、電話してください。",
+          "alternatives": [
+            "いえについたら、でんわしてください。"
+          ],
+          "explanation": "「～たら」表示前项实现后再做后项：着いたら電話してください。",
+          "audioText": "家に着いたら、電話してください。",
+          "sentenceRuby": "[家](いえ)に[着](つ)きます。＋ [電話](でんわ)してください。",
+          "verbRuby": "",
+          "answerRuby": "[家](いえ)に[着](つ)いたら、[電話](でんわ)してください。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "私は日本語が少し（　）。",
+          "choices": [
+            "話せる",
+            "話す",
+            "話される",
+            "話させる"
+          ],
+          "answer": "話せる",
+          "explanation": "表示能力用可能形「話せる」，能力对象常用「が」。",
+          "sentenceRuby": "[私](わたし)は[日本語](にほんご)が[少](すこ)し（　）。",
+          "verbRuby": "",
+          "answerRuby": "[話](はな)せる",
+          "choicesRuby": [
+            "[話](はな)せる",
+            "[話](はな)す",
+            "[話](はな)される",
+            "[話](はな)させる"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "窓を開けると、海が（　）。",
+          "choices": [
+            "見えます",
+            "見られます",
+            "見ます",
+            "見せます"
+          ],
+          "answer": "見えます",
+          "explanation": "自然映入眼帘用「見える」；「見られる」表示有条件能看到。",
+          "sentenceRuby": "[窓](まど)を[開](あ)けると、[海](うみ)が（　）。",
+          "verbRuby": "",
+          "answerRuby": "[見](み)えます",
+          "choicesRuby": [
+            "[見](み)えます",
+            "[見](み)られます",
+            "[見](み)ます",
+            "[見](み)せます"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "このペンで（　）ますか。",
+          "verb": "書く",
+          "targetForm": "可能形",
+          "answer": "書け",
+          "alternatives": [
+            "かけ"
+          ],
+          "explanation": "五段动词可能形：词尾く变え段加る，書く → 書ける。",
+          "audioText": "このペンで書けますか。",
+          "sentenceRuby": "このペンで（　）ますか。",
+          "verbRuby": "[書](か)く",
+          "answerRuby": "[書](か)け",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "renjiao-g10-bixiu-1-grammar",
+      "bookId": "renjiao-g10-bixiu-1",
+      "level": "N4-N3",
+      "title": "高一动词语法题集",
+      "summary": "对应《人教版普通高中日语 必修 第一册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "明日、（　）ますか。",
+          "verb": "来る",
+          "targetForm": "可能形",
+          "answer": "来られ",
+          "alternatives": [
+            "こられ"
+          ],
+          "explanation": "「来る」的可能形是「来られる」，ます形为「来られます」。",
+          "audioText": "明日、来られますか。",
+          "sentenceRuby": "[明日](あした)、（　）ますか。",
+          "verbRuby": "[来](く)る",
+          "answerRuby": "[来](きた)られ",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "私は英語を話す。",
+          "targetForm": "可能形",
+          "answer": "私は英語が話せる。",
+          "alternatives": [
+            "わたしはえいごがはなせる。"
+          ],
+          "explanation": "可能句常把「を」换成「が」：英語が話せる。",
+          "sentenceRuby": "[私](わたし)は[英語](えいご)を[話](はな)す。",
+          "verbRuby": "",
+          "answerRuby": "[私](わたし)は[英語](えいご)が[話](はな)せる。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "毎日、日本語を勉強せられます。",
+          "choices": [
+            "毎日",
+            "日本語を",
+            "勉強せられます",
+            "。"
+          ],
+          "answer": "勉強せられます",
+          "explanation": "「する」的可能形是「できる」，「せられる」是使役受身，不能表示能力。",
+          "sentenceRuby": "[毎日](まいにち)、[日本語](にほんご)を[勉強](べんきょう)せられます。",
+          "verbRuby": "",
+          "answerRuby": "[勉強](べんきょう)せられます",
+          "choicesRuby": [
+            "[毎日](まいにち)",
+            "[日本語](にほんご)を",
+            "[勉強](べんきょう)せられます",
+            "。"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "来年、日本へ（　）と思っています。",
+          "choices": [
+            "行こう",
+            "行く",
+            "行った",
+            "行け"
+          ],
+          "answer": "行こう",
+          "explanation": "「～（よ）うと思っている」表示持续的想法，用意向形：行こうと思っている。",
+          "sentenceRuby": "[来年](らいねん)、[日本](にほん)へ（　）と[思](おも)っています。",
+          "verbRuby": "",
+          "answerRuby": "[行](い)こう",
+          "choicesRuby": [
+            "[行](い)こう",
+            "[行](い)く",
+            "[行](い)った",
+            "[行](い)け"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "週末は家で（　）つもりです。",
+          "choices": [
+            "休む",
+            "休もう",
+            "休んだ",
+            "休める"
+          ],
+          "answer": "休む",
+          "explanation": "「つもり」前接辞书形：休むつもりです。",
+          "sentenceRuby": "[週末](しゅうまつ)は[家](いえ)で（　）つもりです。",
+          "verbRuby": "",
+          "answerRuby": "[休](やす)む",
+          "choicesRuby": [
+            "[休](やす)む",
+            "[休](やす)もう",
+            "[休](やす)んだ",
+            "[休](やす)める"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "夏休みに何を（　）か。",
+          "verb": "する",
+          "targetForm": "意向形",
+          "answer": "しよう",
+          "alternatives": [
+            "為よう"
+          ],
+          "explanation": "「する」的意向形是「しよう」：何をしようか。",
+          "audioText": "夏休みに何をしようか。",
+          "sentenceRuby": "[夏休](なつやす)みに[何](なに)を（　）か。",
+          "verbRuby": "する",
+          "answerRuby": "しよう",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "会議は三時から（　）予定です。",
+          "verb": "始まる",
+          "targetForm": "辞书形＋予定",
+          "answer": "始まる",
+          "alternatives": [
+            "はじまる"
+          ],
+          "explanation": "「予定」前接辞书形：始まる予定です。",
+          "audioText": "会議は三時から始まる予定です。",
+          "sentenceRuby": "[会議](かいぎ)は[三](さん)[時](じ)から（　）[予定](よてい)です。",
+          "verbRuby": "[始](はじ)まる",
+          "answerRuby": "[始](はじ)まる",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "来年、留学する。＋ つもり",
+          "targetForm": "～つもりです",
+          "answer": "来年、留学するつもりです。",
+          "alternatives": [
+            "らいねん、りゅうがくするつもりです。"
+          ],
+          "explanation": "「留学する」接つもりです，表示自己的打算。",
+          "audioText": "来年、留学するつもりです。",
+          "sentenceRuby": "[来年](らいねん)、[留学](りゅうがく)する。＋ つもり",
+          "verbRuby": "",
+          "answerRuby": "[来年](らいねん)、[留学](りゅうがく)するつもりです。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "日本へ行こうつもりです。",
+          "choices": [
+            "日本へ",
+            "行こうつもりです",
+            "。"
+          ],
+          "answer": "行こうつもりです",
+          "explanation": "「つもり」前接辞书形，应为「行くつもりです」。",
+          "sentenceRuby": "[日本](にほん)へ[行](い)こうつもりです。",
+          "verbRuby": "",
+          "answerRuby": "[行](い)こうつもりです",
+          "choicesRuby": [
+            "[日本](にほん)へ",
+            "[行](い)こうつもりです",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "週末、映画を見ます。＋ 予定",
+          "targetForm": "～予定です",
+          "answer": "週末、映画を見る予定です。",
+          "alternatives": [
+            "しゅうまつ、えいがをみるよていです。"
+          ],
+          "explanation": "把「見ます」改成辞书形接「予定です」，表示计划。",
+          "audioText": "週末、映画を見る予定です。",
+          "sentenceRuby": "[週末](しゅうまつ)、[映画](えいが)を[見](み)ます。＋ [予定](よてい)",
+          "verbRuby": "",
+          "answerRuby": "[週末](しゅうまつ)、[映画](えいが)を[見](み)る[予定](よてい)です。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "毎日野菜を食べる（　）。",
+          "choices": [
+            "ようにしています",
+            "ことにしています",
+            "ことになります",
+            "つもりでした"
+          ],
+          "answer": "ようにしています",
+          "explanation": "「～ようにしている」表示有意识地保持某种习惯，用辞书形接续。",
+          "sentenceRuby": "[毎日](まいにち)[野菜](やさい)を[食](た)べる（　）。",
+          "verbRuby": "",
+          "answerRuby": "ようにしています",
+          "choicesRuby": [
+            "ようにしています",
+            "ことにしています",
+            "ことになります",
+            "つもりでした"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "会社の辞令で、来月から大阪で働く（　）。",
+          "choices": [
+            "ことになりました",
+            "ことにしました",
+            "ようにしました",
+            "つもりでした"
+          ],
+          "answer": "ことになりました",
+          "explanation": "由公司安排等外部因素决定时用「～ことになる」；自己决定才用「ことにする」。",
+          "sentenceRuby": "[会社](かいしゃ)の[辞令](じれい)で、[来月](らいげつ)から[大阪](おおさか)で[働](はたら)く（　）。",
+          "verbRuby": "",
+          "answerRuby": "ことになりました",
+          "choicesRuby": [
+            "ことになりました",
+            "ことにしました",
+            "ようにしました",
+            "つもりでした"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "大事な書類を（　）ようにしています。",
+          "verb": "忘れる",
+          "targetForm": "ない形＋ようにする",
+          "answer": "忘れない",
+          "alternatives": [
+            "わすれない"
+          ],
+          "explanation": "「～ないようにする」表示努力避免某事，忘れる → 忘れないようにする。",
+          "audioText": "大事な書類を忘れないようにしています。",
+          "sentenceRuby": "[大事](だいじ)な[書類](しょるい)を（　）ようにしています。",
+          "verbRuby": "[忘](わす)れる",
+          "answerRuby": "[忘](わす)れない",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "今年から（　）ことにしました。",
+          "verb": "禁煙する",
+          "targetForm": "辞书形＋ことにする",
+          "answer": "禁煙する",
+          "alternatives": [
+            "きんえんする"
+          ],
+          "explanation": "「～ことにする」表示自己决定，前面用辞书形：禁煙することにした。",
+          "audioText": "今年から禁煙することにしました。",
+          "sentenceRuby": "[今年](ことし)から（　）ことにしました。",
+          "verbRuby": "[禁煙](きんえん)する",
+          "answerRuby": "[禁煙](きんえん)する",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "早く寝る。",
+          "targetForm": "～ようにしています",
+          "answer": "早く寝るようにしています。",
+          "alternatives": [
+            "はやくねるようにしています。"
+          ],
+          "explanation": "用辞书形「寝る」加ようにしています，表示正在坚持早睡。",
+          "audioText": "早く寝るようにしています。",
+          "sentenceRuby": "[早](はや)く[寝](ね)る。",
+          "verbRuby": "",
+          "answerRuby": "[早](はや)く[寝](ね)るようにしています。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "会議は来週に変更する。",
+          "targetForm": "～ことになった",
+          "answer": "会議は来週に変更することになった。",
+          "alternatives": [
+            "かいぎはらいしゅうにへんこうすることになった。"
+          ],
+          "explanation": "既定结果用「～ことになった」：変更することになった。",
+          "audioText": "会議は来週に変更することになった。",
+          "sentenceRuby": "[会議](かいぎ)は[来週](らいしゅう)に[変更](へんこう)する。",
+          "verbRuby": "",
+          "answerRuby": "[会議](かいぎ)は[来週](らいしゅう)に[変更](へんこう)することになった。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "毎日運動するようになっています。",
+          "choices": [
+            "毎日",
+            "運動する",
+            "ようになっています",
+            "。"
+          ],
+          "answer": "ようになっています",
+          "explanation": "表示主观努力的习惯用「ようにしています」；「ようになっている」表示客观变化的结果。",
+          "sentenceRuby": "[毎日](まいにち)[運動](うんどう)するようになっています。",
+          "verbRuby": "",
+          "answerRuby": "ようになっています",
+          "choicesRuby": [
+            "[毎日](まいにち)",
+            "[運動](うんどう)する",
+            "ようになっています",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "日本語が上手になります。＋ 毎日話します。",
+          "targetForm": "～ように",
+          "answer": "日本語が上手になるように毎日話しています。",
+          "alternatives": [
+            "にほんごがじょうずになるようにまいにちはなしています。"
+          ],
+          "explanation": "「～ように」表示目的，前项用辞书形：上手になるように話しています。",
+          "audioText": "日本語が上手になるように毎日話しています。",
+          "sentenceRuby": "[日本語](にほんご)が[上手](じょうず)になります。＋ [毎日](まいにち)[話](はな)します。",
+          "verbRuby": "",
+          "answerRuby": "[日本語](にほんご)が[上手](じょうず)になるように[毎日](まいにち)[話](はな)しています。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "友達が私に本を（　）。",
+          "choices": [
+            "貸してくれた",
+            "貸してあげた",
+            "貸してもらった",
+            "貸してほしい"
+          ],
+          "answer": "貸してくれた",
+          "explanation": "别人为我做某事用「～てくれる」：友達が私に貸してくれた。",
+          "sentenceRuby": "[友達](ともだち)が[私](わたし)に[本](ほん)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[貸](か)してくれた",
+          "choicesRuby": [
+            "[貸](か)してくれた",
+            "[貸](か)してあげた",
+            "[貸](か)してもらった",
+            "[貸](か)してほしい"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "私は先生に作文を（　）。",
+          "choices": [
+            "直してもらった",
+            "直してくれた",
+            "直してあげた",
+            "直してほしい"
+          ],
+          "answer": "直してもらった",
+          "explanation": "「私は～に～てもらう」表示我请别人为我做某事：先生に直してもらった。",
+          "sentenceRuby": "[私](わたし)は[先生](せんせい)に[作文](さくぶん)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[直](なお)してもらった",
+          "choicesRuby": [
+            "[直](なお)してもらった",
+            "[直](なお)してくれた",
+            "[直](なお)してあげた",
+            "[直](なお)してほしい"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renjiao-g10-bixiu-2-grammar",
+      "bookId": "renjiao-g10-bixiu-2",
+      "level": "N3",
+      "title": "高一动词语法题集",
+      "summary": "对应《人教版普通高中日语 必修 第二册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "先生に作文を（　）たいです。",
+          "verb": "見せる",
+          "targetForm": "てもらう形",
+          "answer": "見せて",
+          "alternatives": [
+            "みせて"
+          ],
+          "explanation": "「見せる」的て形是「見せて」，接もらう表示请老师看。",
+          "audioText": "先生に作文を見せてもらいたいです。",
+          "sentenceRuby": "[先生](せんせい)に[作文](さくぶん)を（　）たいです。",
+          "verbRuby": "[見](み)せる",
+          "answerRuby": "[見](み)せて",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "妹の宿題を（　）あげました。",
+          "verb": "手伝う",
+          "targetForm": "てあげる形",
+          "answer": "手伝って",
+          "alternatives": [
+            "てつだって"
+          ],
+          "explanation": "「手伝う」的て形是促音便「手伝って」，接あげる表示为妹妹做。",
+          "audioText": "妹の宿題を手伝ってあげました。",
+          "sentenceRuby": "[妹](いもうと)の[宿題](しゅくだい)を（　）あげました。",
+          "verbRuby": "[手伝](てつだ)う",
+          "answerRuby": "[手伝](てつだ)って",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "母が私に料理を作る。",
+          "targetForm": "～てくれる",
+          "answer": "母が私に料理を作ってくれた。",
+          "alternatives": [
+            "ははがわたしにりょうりをつくってくれた。"
+          ],
+          "explanation": "母亲为我做某事，用「作ってくれた」。",
+          "audioText": "母が私に料理を作ってくれた。",
+          "sentenceRuby": "[母](はは)が[私](わたし)に[料理](りょうり)を[作](つく)る。",
+          "verbRuby": "",
+          "answerRuby": "[母](はは)が[私](わたし)に[料理](りょうり)を[作](つく)ってくれた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "私は弟に宿題を教える。",
+          "targetForm": "～てあげる",
+          "answer": "私は弟に宿題を教えてあげた。",
+          "alternatives": [
+            "わたしはおとうとにしゅくだいをおしえてあげた。"
+          ],
+          "explanation": "我为弟弟做某事，用「教えてあげた」。",
+          "audioText": "私は弟に宿題を教えてあげた。",
+          "sentenceRuby": "[私](わたし)は[弟](おとうと)に[宿題](しゅくだい)を[教](おし)える。",
+          "verbRuby": "",
+          "answerRuby": "[私](わたし)は[弟](おとうと)に[宿題](しゅくだい)を[教](おし)えてあげた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "私は彼に駅まで送ってくれた。",
+          "choices": [
+            "私は",
+            "彼に",
+            "駅まで",
+            "送ってくれた"
+          ],
+          "answer": "送ってくれた",
+          "explanation": "主语是「私は」时应用「送ってもらった」；「くれた」的主语应是给予者。",
+          "sentenceRuby": "[私](わたし)は[彼](かれ)に[駅](えき)まで[送](おく)ってくれた。",
+          "verbRuby": "",
+          "answerRuby": "[送](おく)ってくれた",
+          "choicesRuby": [
+            "[私](わたし)は",
+            "[彼](かれ)に",
+            "[駅](えき)まで",
+            "[送](おく)ってくれた"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "友達が手伝います。＋ 早く終わりました。",
+          "targetForm": "～てくれる",
+          "answer": "友達が手伝ってくれたので、早く終わった。",
+          "alternatives": [
+            "ともだちがてつだってくれたので、はやくおわった。"
+          ],
+          "explanation": "朋友为我帮忙用「手伝ってくれた」，后续说明结果。",
+          "audioText": "友達が手伝ってくれたので、早く終わった。",
+          "sentenceRuby": "[友達](ともだち)が[手伝](てつだ)います。＋ [早](はや)く[終](お)わりました。",
+          "verbRuby": "",
+          "answerRuby": "[友達](ともだち)が[手伝](てつだ)ってくれたので、[早](はや)く[終](お)わった。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "私は部長に残業（　）。",
+          "choices": [
+            "させられた",
+            "させた",
+            "された",
+            "させてもらった"
+          ],
+          "answer": "させられた",
+          "explanation": "「～に～させられる」表示被迫做某事：残業させられた。",
+          "sentenceRuby": "[私](わたし)は[部長](ぶちょう)に[残業](ざんぎょう)（　）。",
+          "verbRuby": "",
+          "answerRuby": "させられた",
+          "choicesRuby": [
+            "させられた",
+            "させた",
+            "された",
+            "させてもらった"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "子供のころ、母に毎日ピアノを（　）。",
+          "choices": [
+            "練習させられた",
+            "練習した",
+            "練習させた",
+            "練習された"
+          ],
+          "answer": "練習させられた",
+          "explanation": "自己被迫练习用使役受身：練習させられた。",
+          "sentenceRuby": "[子供](こども)のころ、[母](はは)に[毎日](まいにち)ピアノを（　）。",
+          "verbRuby": "",
+          "answerRuby": "[練習](れんしゅう)させられた",
+          "choicesRuby": [
+            "[練習](れんしゅう)させられた",
+            "[練習](れんしゅう)した",
+            "[練習](れんしゅう)させた",
+            "[練習](れんしゅう)された"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "弟は薬を（　）。",
+          "verb": "飲む",
+          "targetForm": "使役受身形",
+          "answer": "飲まされた",
+          "alternatives": [
+            "のまされた"
+          ],
+          "explanation": "五段「飲む」的使役受身是「飲まされる」，表示被逼着喝药。",
+          "audioText": "弟は薬を飲まされた。",
+          "sentenceRuby": "[弟](おとうと)は[薬](くすり)を（　）。",
+          "verbRuby": "[飲](の)む",
+          "answerRuby": "[飲](の)まされた",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "子供は野菜を（　）。",
+          "verb": "食べる",
+          "targetForm": "使役受身形",
+          "answer": "食べさせられた",
+          "alternatives": [
+            "たべさせられた"
+          ],
+          "explanation": "一段动词使役受身：食べる → 食べさせられる。",
+          "audioText": "子供は野菜を食べさせられた。",
+          "sentenceRuby": "[子供](こども)は[野菜](やさい)を（　）。",
+          "verbRuby": "[食](た)べる",
+          "answerRuby": "[食](た)べさせられた",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "先生が私に作文を書く。",
+          "targetForm": "使役受身（～に～される）",
+          "answer": "私は先生に作文を書かされた。",
+          "alternatives": [
+            "わたしはせんせいにさくぶんをかかされた。"
+          ],
+          "explanation": "把「先生が私に書かせる」改成使役受身：私は先生に書かされた。",
+          "audioText": "私は先生に作文を書かされた。",
+          "sentenceRuby": "[先生](せんせい)が[私](わたし)に[作文](さくぶん)を[書](か)く。",
+          "verbRuby": "",
+          "answerRuby": "[私](わたし)は[先生](せんせい)に[作文](さくぶん)を[書](か)かされた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "私は友達に笑わさせられた。",
+          "choices": [
+            "私は",
+            "友達に",
+            "笑わさせられた",
+            "。"
+          ],
+          "answer": "笑わさせられた",
+          "explanation": "五段「笑う」的使役受身是「笑わされる」，正确为「笑わされた」。",
+          "sentenceRuby": "[私](わたし)は[友達](ともだち)に[笑](わら)わさせられた。",
+          "verbRuby": "",
+          "answerRuby": "[笑](わら)わさせられた",
+          "choicesRuby": [
+            "[私](わたし)は",
+            "[友達](ともだち)に",
+            "[笑](わら)わさせられた",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "毎日、上司が私に残業します。＋ 疲れました。",
+          "targetForm": "使役受身（～させられる）",
+          "answer": "毎日、上司に残業させられて疲れた。",
+          "alternatives": [
+            "まいにち、じょうしにざんぎょうさせられてつかれた。"
+          ],
+          "explanation": "用「残業させられて」表示被迫加班，并引出疲惫的结果。",
+          "audioText": "毎日、上司に残業させられて疲れた。",
+          "sentenceRuby": "[毎日](まいにち)、[上司](じょうし)が[私](わたし)に[残業](ざんぎょう)します。＋ [疲](つか)れました。",
+          "verbRuby": "",
+          "answerRuby": "[毎日](まいにち)、[上司](じょうし)に[残業](ざんぎょう)させられて[疲](つか)れた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "今、駅に（　）ところです。",
+          "choices": [
+            "着いた",
+            "着く",
+            "着いている",
+            "着くだろう"
+          ],
+          "answer": "着いた",
+          "explanation": "「～たところ」表示动作刚刚完成：着いたところです。",
+          "sentenceRuby": "[今](いま)、[駅](えき)に（　）ところです。",
+          "verbRuby": "",
+          "answerRuby": "[着](つ)いた",
+          "choicesRuby": [
+            "[着](つ)いた",
+            "[着](つ)く",
+            "[着](つ)いている",
+            "[着](つ)くだろう"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "今から昼ご飯を（　）ところです。",
+          "choices": [
+            "食べる",
+            "食べた",
+            "食べている",
+            "食べさせる"
+          ],
+          "answer": "食べる",
+          "explanation": "「～るところ」表示动作即将开始：食べるところです。",
+          "sentenceRuby": "[今](いま)から[昼](ひる)ご[飯](はん)を（　）ところです。",
+          "verbRuby": "",
+          "answerRuby": "[食](た)べる",
+          "choicesRuby": [
+            "[食](た)べる",
+            "[食](た)べた",
+            "[食](た)べている",
+            "[食](た)べさせる"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "先週、新しいパソコンを（　）ばかりです。",
+          "verb": "買う",
+          "targetForm": "た形＋ばかり",
+          "answer": "買った",
+          "alternatives": [
+            "かった"
+          ],
+          "explanation": "「～たばかり」表示动作刚完成不久，用た形：買ったばかり。",
+          "audioText": "先週、新しいパソコンを買ったばかりです。",
+          "sentenceRuby": "[先週](せんしゅう)、[新](あたら)しいパソコンを（　）ばかりです。",
+          "verbRuby": "[買](か)う",
+          "answerRuby": "[買](か)った",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "会議は今（　）ところです。",
+          "verb": "始める",
+          "targetForm": "ている形＋ところ",
+          "answer": "始めて",
+          "alternatives": [
+            "はじめて"
+          ],
+          "explanation": "「～ているところ」表示正在进行的动作：始めているところ。",
+          "audioText": "会議は今始めているところです。",
+          "sentenceRuby": "[会議](かいぎ)は[今](いま)（　）ところです。",
+          "verbRuby": "[始](はじ)める",
+          "answerRuby": "[始](はじ)めて",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "日本に来る。＋ たばかり",
+          "targetForm": "～たばかりです",
+          "answer": "日本に来たばかりです。",
+          "alternatives": [
+            "にほんにきたばかりです。"
+          ],
+          "explanation": "「来る」的た形「来た」接ばかり，表示刚来日本不久。",
+          "audioText": "日本に来たばかりです。",
+          "sentenceRuby": "[日本](にほん)に[来](く)る。＋ たばかり",
+          "verbRuby": "",
+          "answerRuby": "[日本](にほん)に[来](き)たばかりです。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "日本に来るばかりです。",
+          "choices": [
+            "日本に",
+            "来るばかりです",
+            "。"
+          ],
+          "answer": "来るばかりです",
+          "explanation": "表示「刚刚」应用た形：来たばかりです。",
+          "sentenceRuby": "[日本](にほん)に[来](く)るばかりです。",
+          "verbRuby": "",
+          "answerRuby": "[来](く)るばかりです",
+          "choicesRuby": [
+            "[日本](にほん)に",
+            "[来](く)るばかりです",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "宿題が終わりました。＋ 今です。",
+          "targetForm": "～たところです",
+          "answer": "今、宿題が終わったところです。",
+          "alternatives": [
+            "いま、しゅくだいがおわったところです。"
+          ],
+          "explanation": "「終わったところ」表示刚刚结束的瞬间。",
+          "audioText": "今、宿題が終わったところです。",
+          "sentenceRuby": "[宿題](しゅくだい)が[終](お)わりました。＋ [今](いま)です。",
+          "verbRuby": "",
+          "answerRuby": "[今](いま)、[宿題](しゅくだい)が[終](お)わったところです。",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "renjiao-g11-bixiu-3-grammar",
+      "bookId": "renjiao-g11-bixiu-3",
+      "level": "N3-N2",
+      "title": "高二动词语法题集",
+      "summary": "对应《人教版普通高中日语 必修 第三册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "日本で働く（　）、日本語を勉強しています。",
+          "choices": [
+            "ために",
+            "ように",
+            "おかげで",
+            "せいで"
+          ],
+          "answer": "ために",
+          "explanation": "「～ために」表示目的，前接意志动词辞书形：働くために。",
+          "sentenceRuby": "[日本](にほん)で[働](はたら)く（　）、[日本語](にほんご)を[勉強](べんきょう)しています。",
+          "verbRuby": "",
+          "answerRuby": "ために",
+          "choicesRuby": [
+            "ために",
+            "ように",
+            "おかげで",
+            "せいで"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "忘れない（　）、メモしておきます。",
+          "choices": [
+            "ように",
+            "ために",
+            "おかげで",
+            "せいで"
+          ],
+          "answer": "ように",
+          "explanation": "「～ないように」表示努力避免某事，前接非意志表达。",
+          "sentenceRuby": "[忘](わす)れない（　）、メモしておきます。",
+          "verbRuby": "",
+          "answerRuby": "ように",
+          "choicesRuby": [
+            "ように",
+            "ために",
+            "おかげで",
+            "せいで"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "試験に（　）ために、毎日勉強しています。",
+          "verb": "合格する",
+          "targetForm": "辞书形＋ために",
+          "answer": "合格する",
+          "alternatives": [
+            "ごうかくする"
+          ],
+          "explanation": "「合格する」是意志性动作，接「ために」用辞书形。",
+          "audioText": "試験に合格するために、毎日勉強しています。",
+          "sentenceRuby": "[試験](しけん)に（　）ために、[毎日](まいにち)[勉強](べんきょう)しています。",
+          "verbRuby": "[合格](ごうかく)する",
+          "answerRuby": "[合格](ごうかく)する",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "風邪を（　）ように、気をつけています。",
+          "verb": "ひく",
+          "targetForm": "ない形＋ように",
+          "answer": "ひかない",
+          "alternatives": [
+            "引かない"
+          ],
+          "explanation": "「ひく」的ない形「ひかない」接ように，表示注意不感冒。",
+          "audioText": "風邪をひかないように、気をつけています。",
+          "sentenceRuby": "[風邪](かぜ)を（　）ように、[気](き)をつけています。",
+          "verbRuby": "ひく",
+          "answerRuby": "ひかない",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "先生が教えてくれました。＋ 合格しました。",
+          "targetForm": "～おかげで",
+          "answer": "先生が教えてくれたおかげで、合格しました。",
+          "alternatives": [
+            "せんせいがおしえてくれたおかげで、ごうかくしました。"
+          ],
+          "explanation": "「～おかげで」表示好的原因，前接た形：教えてくれたおかげで。",
+          "audioText": "先生が教えてくれたおかげで、合格しました。",
+          "sentenceRuby": "[先生](せんせい)が[教](おし)えてくれました。＋ [合格](ごうかく)しました。",
+          "verbRuby": "",
+          "answerRuby": "[先生](せんせい)が[教](おし)えてくれたおかげで、[合格](ごうかく)しました。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "先生のせいで、合格しました。",
+          "choices": [
+            "先生の",
+            "せいで",
+            "合格しました",
+            "。"
+          ],
+          "answer": "せいで",
+          "explanation": "「せいで」只用于不好的结果；好结果应用「おかげで」。",
+          "sentenceRuby": "[先生](せんせい)のせいで、[合格](ごうかく)しました。",
+          "verbRuby": "",
+          "answerRuby": "せいで",
+          "choicesRuby": [
+            "[先生](せんせい)の",
+            "せいで",
+            "[合格](ごうかく)しました",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "道が込んでいました。＋ 遅れました。",
+          "targetForm": "～せいで",
+          "answer": "道が込んでいたせいで、遅れました。",
+          "alternatives": [
+            "みちがこんでいたせいで、おくれました。"
+          ],
+          "explanation": "「～せいで」表示造成不好结果的原因：込んでいたせいで。",
+          "audioText": "道が込んでいたせいで、遅れました。",
+          "sentenceRuby": "[道](みち)が[込](こ)んでいました。＋ [遅](おく)れました。",
+          "verbRuby": "",
+          "answerRuby": "[道](みち)が[込](こ)んでいたせいで、[遅](おく)れました。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "上司の命令だから、従う（　）。",
+          "choices": [
+            "ざるを得ない",
+            "かねない",
+            "つつある",
+            "ようがない"
+          ],
+          "answer": "ざるを得ない",
+          "explanation": "「～ざるを得ない」表示别无选择、不得不做：従わざるを得ない。",
+          "sentenceRuby": "[上司](じょうし)の[命令](めいれい)だから、[従](したが)う（　）。",
+          "verbRuby": "",
+          "answerRuby": "ざるを[得](え)ない",
+          "choicesRuby": [
+            "ざるを[得](え)ない",
+            "かねない",
+            "つつある",
+            "ようがない"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "申し訳ありませんが、その質問にはお答え（　）。",
+          "choices": [
+            "かねます",
+            "ざるを得ません",
+            "かねません",
+            "えません"
+          ],
+          "answer": "かねます",
+          "explanation": "「～かねる」表示难以做到，常用于委婉拒绝：お答えしかねます。",
+          "sentenceRuby": "[申し訳](もうしわけ)ありませんが、その[質問](しつもん)にはお[答](こた)え（　）。",
+          "verbRuby": "",
+          "answerRuby": "かねます",
+          "choicesRuby": [
+            "かねます",
+            "ざるを[得](え)ません",
+            "かねません",
+            "えません"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "この条件では、契約を（　）ざるを得ない。",
+          "verb": "する",
+          "targetForm": "ざるを得ない",
+          "answer": "せ",
+          "alternatives": [
+            "し"
+          ],
+          "explanation": "「する」接「ざるを得ない」时变为「せざるを得ない」（不用「しざる」）。",
+          "audioText": "この条件では、契約をせざるを得ない。",
+          "sentenceRuby": "この[条件](じょうけん)では、[契約](けいやく)を（　）ざるを[得](え)ない。",
+          "verbRuby": "する",
+          "answerRuby": "せ",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "町の人口は少しずつ（　）つつある。",
+          "verb": "増える",
+          "targetForm": "つつある（ます形词干＋つつある）",
+          "answer": "増え",
+          "alternatives": [
+            "ふえ"
+          ],
+          "explanation": "「～つつある」接ます形词干：増えます → 増えつつある（正在逐渐增加）。",
+          "audioText": "町の人口は少しずつ増えつつある。",
+          "sentenceRuby": "[町](まち)の[人口](じんこう)は[少](すこ)しずつ（　）つつある。",
+          "verbRuby": "[増](ふ)える",
+          "answerRuby": "[増](ふ)え",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "事実を認める。",
+          "targetForm": "～ざるを得ない",
+          "answer": "事実を認めざるを得ない。",
+          "alternatives": [
+            "じじつをみとめざるをえない。"
+          ],
+          "explanation": "「認める」接「ざるを得ない」：認めざるを得ない（不得不承认）。",
+          "audioText": "事実を認めざるを得ない。",
+          "sentenceRuby": "[事実](じじつ)を[認](みと)める。",
+          "verbRuby": "",
+          "answerRuby": "[事実](じじつ)を[認](みと)めざるを[得](え)ない。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "人口が増える。",
+          "targetForm": "～つつある",
+          "answer": "人口は増えつつある。",
+          "alternatives": [
+            "じんこうはふえつつある。"
+          ],
+          "explanation": "「増える」的词干「増え」接つつある，表示正在持续变化。",
+          "audioText": "人口は増えつつある。",
+          "sentenceRuby": "[人口](じんこう)が[増](ふ)える。",
+          "verbRuby": "",
+          "answerRuby": "[人口](じんこう)は[増](ふ)えつつある。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "行くざるを得ない。",
+          "choices": [
+            "行く",
+            "ざるを",
+            "得ない",
+            "。"
+          ],
+          "answer": "行くざるを",
+          "explanation": "「ざるを得ない」前接ない形词干：「行く」→「行かざるを得ない」。",
+          "sentenceRuby": "[行](い)くざるを[得](え)ない。",
+          "verbRuby": "",
+          "answerRuby": "[行](い)くざるを",
+          "choicesRuby": [
+            "[行](い)く",
+            "ざるを",
+            "[得](え)ない",
+            "。"
+          ]
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "お断りざるを得ません。",
+          "choices": [
+            "お断り",
+            "ざるを",
+            "得ません",
+            "。"
+          ],
+          "answer": "お断りざるを",
+          "explanation": "礼貌体用「～かねます」：お断りかねます；「ざるを得ません」应说「せざるを得ません」。",
+          "sentenceRuby": "お[断](ことわ)りざるを[得](え)ません。",
+          "verbRuby": "",
+          "answerRuby": "お[断](ことわ)りざるを",
+          "choicesRuby": [
+            "お[断](ことわ)り",
+            "ざるを",
+            "[得](え)ません",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "雨が降っています。＋ 試合を中止します。",
+          "targetForm": "～ざるを得ない",
+          "answer": "雨で試合を中止せざるを得ない。",
+          "alternatives": [
+            "あめでしあいをちゅうしせざるをえない。"
+          ],
+          "explanation": "「中止する」接ざるを得ない时为「中止せざるを得ない」。",
+          "audioText": "雨で試合を中止せざるを得ない。",
+          "sentenceRuby": "[雨](あめ)が[降](ふ)っています。＋ [試合](しあい)を[中止](ちゅうし)します。",
+          "verbRuby": "",
+          "answerRuby": "[雨](あめ)で[試合](しあい)を[中止](ちゅうし)せざるを[得](え)ない。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "機械が古くなります。＋ 故障が増えます。",
+          "targetForm": "～つつある",
+          "answer": "機械が古くなり、故障が増えつつある。",
+          "alternatives": [
+            "きかいがふるくなり、こしょうがふえつつある。"
+          ],
+          "explanation": "后项用「増えつつある」表示故障正在逐渐增加。",
+          "audioText": "機械が古くなり、故障が増えつつある。",
+          "sentenceRuby": "[機械](きかい)が[古](ふる)くなります。＋ [故障](こしょう)が[増](ふ)えます。",
+          "verbRuby": "",
+          "answerRuby": "[機械](きかい)が[古](ふる)くなり、[故障](こしょう)が[増](ふ)えつつある。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "電気がついているから、彼はもう（　）。",
+          "choices": [
+            "来ているに違いない",
+            "来るわけがない",
+            "来るはずがない",
+            "来るわけだ"
+          ],
+          "answer": "来ているに違いない",
+          "explanation": "根据灯亮着的证据做出强烈推测，用「～に違いない」。",
+          "sentenceRuby": "[電気](でんき)がついているから、[彼](かれ)はもう（　）。",
+          "verbRuby": "",
+          "answerRuby": "[来](き)ているに[違](ちが)いない",
+          "choicesRuby": [
+            "[来](き)ているに[違](ちが)いない",
+            "[来](く)るわけがない",
+            "[来](く)るはずがない",
+            "[来](く)るわけだ"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "10年も日本に住んでいたら、日本語が上手な（　）。",
+          "choices": [
+            "わけだ",
+            "はずがない",
+            "に違いない",
+            "わけではない"
+          ],
+          "answer": "わけだ",
+          "explanation": "「～わけだ」表示由前项自然得出的结论（怪不得）。",
+          "sentenceRuby": "10[年](ねん)も[日本](にほん)に[住](す)んでいたら、[日本語](にほんご)が[上手](じょうず)な（　）。",
+          "verbRuby": "",
+          "answerRuby": "わけだ",
+          "choicesRuby": [
+            "わけだ",
+            "はずがない",
+            "に[違](ちが)いない",
+            "わけではない"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "彼はまだ会社に（　）はずです。",
+          "verb": "いる",
+          "targetForm": "辞书形＋はず",
+          "answer": "いる",
+          "alternatives": [
+            "居る"
+          ],
+          "explanation": "「はず」前接普通形：いるはずです（按理说应该在公司）。",
+          "audioText": "彼はまだ会社にいるはずです。",
+          "sentenceRuby": "[彼](かれ)はまだ[会社](かいしゃ)に（　）はずです。",
+          "verbRuby": "いる",
+          "answerRuby": "いる",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "renjiao-g11-xuanzhe-1-grammar",
+      "bookId": "renjiao-g11-xuanzhe-1",
+      "level": "N2",
+      "title": "高二动词语法题集",
+      "summary": "对应《人教版普通高中日语 选择性必修 第一册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "彼はもう家に（　）に違いない。",
+          "verb": "帰る",
+          "targetForm": "た形＋に違いない",
+          "answer": "帰った",
+          "alternatives": [
+            "かえった"
+          ],
+          "explanation": "对已发生事实的推测用た形：帰ったに違いない。",
+          "audioText": "彼はもう家に帰ったに違いない。",
+          "sentenceRuby": "[彼](かれ)はもう[家](いえ)に（　）に[違](ちが)いない。",
+          "verbRuby": "[帰](かえ)る",
+          "answerRuby": "[帰](かえ)った",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "彼は知っています。＋ に違いない",
+          "targetForm": "～に違いない",
+          "answer": "彼は知っているに違いない。",
+          "alternatives": [
+            "かれはしっているにちがいない。"
+          ],
+          "explanation": "「知っています」的普通形是「知っている」，接「に違いない」。",
+          "audioText": "彼は知っているに違いない。",
+          "sentenceRuby": "[彼](かれ)は[知](し)っています。＋ に[違](ちが)いない",
+          "verbRuby": "",
+          "answerRuby": "[彼](かれ)は[知](し)っているに[違](ちが)いない。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "彼は来るに違いません。",
+          "choices": [
+            "彼は",
+            "来るに違いません",
+            "。"
+          ],
+          "answer": "来るに違いません",
+          "explanation": "「に違いない」的礼貌形是「に違いありません」，不能直接接「ません」。",
+          "sentenceRuby": "[彼](かれ)は[来](く)るに[違](ちが)いません。",
+          "verbRuby": "",
+          "answerRuby": "[来](く)るに[違](ちが)いません",
+          "choicesRuby": [
+            "[彼](かれ)は",
+            "[来](く)るに[違](ちが)いません",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "電気が消えています。＋ 誰もいない。",
+          "targetForm": "～はずだ",
+          "answer": "電気が消えているから、誰もいないはずだ。",
+          "alternatives": [
+            "でんきがきえているから、だれもいないはずだ。"
+          ],
+          "explanation": "由灯灭的事实推断「誰もいないはずだ」。",
+          "audioText": "電気が消えているから、誰もいないはずだ。",
+          "sentenceRuby": "[電気](でんき)が[消](き)えています。＋ [誰](だれ)もいない。",
+          "verbRuby": "",
+          "answerRuby": "[電気](でんき)が[消](き)えているから、[誰](だれ)もいないはずだ。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "経済の発展（　）、人々の生活も豊かになった。",
+          "choices": [
+            "に伴って",
+            "に応じて",
+            "に基づいて",
+            "に沿って"
+          ],
+          "answer": "に伴って",
+          "explanation": "「～に伴って」表示随着前项变化而同时发生：発展に伴って。",
+          "sentenceRuby": "[経済](けいざい)の[発展](はってん)（　）、[人々](ひとびと)の[生活](せいかつ)も[豊](ゆた)かになった。",
+          "verbRuby": "",
+          "answerRuby": "に[伴](ともな)って",
+          "choicesRuby": [
+            "に[伴](ともな)って",
+            "に[応](おう)じて",
+            "に[基](もと)づいて",
+            "に[沿](そ)って"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "収入（　）、税金の額が決まる。",
+          "choices": [
+            "に応じて",
+            "に伴って",
+            "に基づいて",
+            "にわたって"
+          ],
+          "answer": "に応じて",
+          "explanation": "「～に応じて」表示根据前项的不同而相应变化：収入に応じて。",
+          "sentenceRuby": "[収入](しゅうにゅう)（　）、[税金](ぜいきん)の[額](がく)が[決](き)まる。",
+          "verbRuby": "",
+          "answerRuby": "に[応](おう)じて",
+          "choicesRuby": [
+            "に[応](おう)じて",
+            "に[伴](ともな)って",
+            "に[基](もと)づいて",
+            "にわたって"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "高齢者が（　）に伴って、福祉の需要が高まった。",
+          "verb": "増える",
+          "targetForm": "辞书形＋に伴って",
+          "answer": "増える",
+          "alternatives": [
+            "ふえる"
+          ],
+          "explanation": "「に伴って」前接辞书形或名词：高齢者が増えるに伴って。",
+          "audioText": "高齢者が増えるに伴って、福祉の需要が高まった。",
+          "sentenceRuby": "[高齢](こうれい)[者](しゃ)が（　）に[伴](ともな)って、[福祉](ふくし)の[需要](じゅよう)が[高](たか)まった。",
+          "verbRuby": "[増](ふ)える",
+          "answerRuby": "[増](ふ)える",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "この小説は事実に（　）書かれている。",
+          "verb": "基づく",
+          "targetForm": "に基づいて",
+          "answer": "基づいて",
+          "alternatives": [
+            "もとづいて"
+          ],
+          "explanation": "「～に基づいて」表示以某事物为依据：事実に基づいて。",
+          "audioText": "この小説は事実に基づいて書かれている。",
+          "sentenceRuby": "この[小説](しょうせつ)は[事実](じじつ)に（　）[書](か)かれている。",
+          "verbRuby": "[基](もと)づく",
+          "answerRuby": "[基](もと)づいて",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "年を取ります。＋ 体力が落ちます。",
+          "targetForm": "～に伴って",
+          "answer": "年を取るに伴って、体力が落ちてきた。",
+          "alternatives": [
+            "としをとるにともなって、たいりょくがおちてきた。"
+          ],
+          "explanation": "「年を取る」接「に伴って」，表示随之而来的变化。",
+          "audioText": "年を取るに伴って、体力が落ちてきた。",
+          "sentenceRuby": "[年](とし)を[取](と)ります。＋ [体力](たいりょく)が[落](お)ちます。",
+          "verbRuby": "",
+          "answerRuby": "[年](とし)を[取](と)るに[伴](ともな)って、[体力](たいりょく)が[落](お)ちてきた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "気温の上昇に応じて、海面も上がっている。",
+          "choices": [
+            "気温の上昇",
+            "に応じて",
+            "海面も上がっている",
+            "。"
+          ],
+          "answer": "に応じて",
+          "explanation": "两件事同步变化应用「に伴って」；「に応じて」表示按对象差别对应。",
+          "sentenceRuby": "[気温](きおん)の[上昇](じょうしょう)に[応](おう)じて、[海面](かいめん)も[上](あ)がっている。",
+          "verbRuby": "",
+          "answerRuby": "に[応](おう)じて",
+          "choicesRuby": [
+            "[気温](きおん)の[上昇](じょうしょう)",
+            "に[応](おう)じて",
+            "[海面](かいめん)も[上](あ)がっている",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "お客様の希望があります。＋ 料理を作ります。",
+          "targetForm": "～に応じて",
+          "answer": "お客様の希望に応じて、料理を作ります。",
+          "alternatives": [
+            "おきゃくさまのきぼうにおうじて、りょうりをつくります。"
+          ],
+          "explanation": "把「希望」名词化后接「に応じて」，表示根据希望来做。",
+          "audioText": "お客様の希望に応じて、料理を作ります。",
+          "sentenceRuby": "お[客様](きゃくさま)の[希望](きぼう)があります。＋ [料理](りょうり)を[作](つく)ります。",
+          "verbRuby": "",
+          "answerRuby": "お[客様](きゃくさま)の[希望](きぼう)に[応](おう)じて、[料理](りょうり)を[作](つく)ります。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "漢字が読めない（　）、ひらがなも書けない。",
+          "choices": [
+            "どころか",
+            "ものの",
+            "にもかかわらず",
+            "に応じて"
+          ],
+          "answer": "どころか",
+          "explanation": "「～どころか」表示不仅不……反而更甚：読めないどころか。",
+          "sentenceRuby": "[漢字](かんじ)が[読](よ)めない（　）、ひらがなも[書](か)けない。",
+          "verbRuby": "",
+          "answerRuby": "どころか",
+          "choicesRuby": [
+            "どころか",
+            "ものの",
+            "にもかかわらず",
+            "に[応](おう)じて"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "薬を飲んだ（　）、まだ頭が痛い。",
+          "choices": [
+            "ものの",
+            "どころか",
+            "に伴って",
+            "に基づいて"
+          ],
+          "answer": "ものの",
+          "explanation": "「～ものの」表示让步逆接：飲んだものの、まだ痛い。",
+          "sentenceRuby": "[薬](くすり)を[飲](の)んだ（　）、まだ[頭](あたま)が[痛](いた)い。",
+          "verbRuby": "",
+          "answerRuby": "ものの",
+          "choicesRuby": [
+            "ものの",
+            "どころか",
+            "に[伴](ともな)って",
+            "に[基](もと)づいて"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "大雨が（　）にもかかわらず、試合は行われた。",
+          "verb": "降る",
+          "targetForm": "た形＋にもかかわらず",
+          "answer": "降った",
+          "alternatives": [
+            "ふった"
+          ],
+          "explanation": "「にもかかわらず」前接普通形，已发生的事实用た形：降ったにもかかわらず。",
+          "audioText": "大雨が降ったにもかかわらず、試合は行われた。",
+          "sentenceRuby": "[大雨](おおあめ)が（　）にもかかわらず、[試合](しあい)は[行](おこな)われた。",
+          "verbRuby": "[降](ふ)る",
+          "answerRuby": "[降](ふ)った",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "彼は英語（　）どころか、日本語も話せる。",
+          "verb": "話す",
+          "targetForm": "可能形＋どころか",
+          "answer": "話せる",
+          "alternatives": [
+            "はなせる"
+          ],
+          "explanation": "「どころか」前接可能形，表示不仅英语，连日语也会。",
+          "audioText": "彼は英語どころか、日本語も話せる。",
+          "sentenceRuby": "[彼](かれ)は[英語](えいご)（　）どころか、[日本語](にほんご)も[話](はな)せる。",
+          "verbRuby": "[話](はな)す",
+          "answerRuby": "[話](はな)せる",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "安いと思った。＋ 実際は高かった。",
+          "targetForm": "～どころか",
+          "answer": "安いどころか、とても高かった。",
+          "alternatives": [
+            "やすいどころか、とてもたかかった。"
+          ],
+          "explanation": "「安いどころか」否定前项并强调相反事实。",
+          "sentenceRuby": "[安](やす)いと[思](おも)った。＋ [実際](じっさい)は[高](たか)かった。",
+          "verbRuby": "",
+          "answerRuby": "[安](やす)いどころか、とても[高](たか)かった。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "努力したものの、合格できた。",
+          "choices": [
+            "努力した",
+            "ものの",
+            "合格できた",
+            "。"
+          ],
+          "answer": "ものの",
+          "explanation": "「ものの」表示逆接，后项应为不利结果；此处应改为「おかげで」。",
+          "sentenceRuby": "[努力](どりょく)したものの、[合格](ごうかく)できた。",
+          "verbRuby": "",
+          "answerRuby": "ものの",
+          "choicesRuby": [
+            "[努力](どりょく)した",
+            "ものの",
+            "[合格](ごうかく)できた",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "一生懸命勉強しました。＋ 試験に落ちました。",
+          "targetForm": "～ものの",
+          "answer": "一生懸命勉強したものの、試験に落ちた。",
+          "alternatives": [
+            "いっしょうけんめいべんきょうしたものの、しけんにおちた。"
+          ],
+          "explanation": "「勉強したものの」表示虽然努力了却得到相反结果。",
+          "audioText": "一生懸命勉強したものの、試験に落ちた。",
+          "sentenceRuby": "[一生懸命](いっしょうけんめい)[勉強](べんきょう)しました。＋ [試験](しけん)に[落](お)ちました。",
+          "verbRuby": "",
+          "answerRuby": "[一生懸命](いっしょうけんめい)[勉強](べんきょう)したものの、[試験](しけん)に[落](お)ちた。",
+          "choicesRuby": []
+        }
+      ]
+    },
+    {
+      "id": "renjiao-g12-xuanzhe-2-grammar",
+      "bookId": "renjiao-g12-xuanzhe-2",
+      "level": "N2-N1",
+      "title": "高三动词语法题集",
+      "summary": "对应《人教版普通高中日语 选择性必修 第二册》的动词语法：按人教版教材年级递进整理的动词活用、句型与接续表达。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "その映画を見て、泣く（　）。",
+          "choices": [
+            "ずにはいられなかった",
+            "ざるを得なかった",
+            "かねなかった",
+            "つつあった"
+          ],
+          "answer": "ずにはいられなかった",
+          "explanation": "「～ずにはいられない」表示情感上无法抑制：泣かずにはいられなかった。",
+          "sentenceRuby": "その[映画](えいが)を[見](み)て、[泣](な)く（　）。",
+          "verbRuby": "",
+          "answerRuby": "ずにはいられなかった",
+          "choicesRuby": [
+            "ずにはいられなかった",
+            "ざるを[得](え)なかった",
+            "かねなかった",
+            "つつあった"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "彼は今にも泣き出す（　）顔をしていた。",
+          "choices": [
+            "んばかりの",
+            "まじき",
+            "ずにはいられない",
+            "を余儀なくされる"
+          ],
+          "answer": "んばかりの",
+          "explanation": "「～んばかり」表示几乎要……的样子：泣き出さんばかりの顔。",
+          "sentenceRuby": "[彼](かれ)は[今](いま)にも[泣](な)き[出](だ)す（　）[顔](かお)をしていた。",
+          "verbRuby": "",
+          "answerRuby": "んばかりの",
+          "choicesRuby": [
+            "んばかりの",
+            "まじき",
+            "ずにはいられない",
+            "を[余儀](よぎ)なくされる"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "その話を聞いて、（　）ずにはいられなかった。",
+          "verb": "笑う",
+          "targetForm": "ずにはいられない",
+          "answer": "笑わ",
+          "alternatives": [
+            "わらわ"
+          ],
+          "explanation": "「笑う」接「ずにはいられない」时为「笑わずにはいられない」。",
+          "audioText": "その話を聞いて、笑わずにはいられなかった。",
+          "sentenceRuby": "その[話](はなし)を[聞](き)いて、（　）ずにはいられなかった。",
+          "verbRuby": "[笑](わら)う",
+          "answerRuby": "[笑](わら)わ",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "それは社会人として（　）まじき行為だ。",
+          "verb": "許す",
+          "targetForm": "まじき",
+          "answer": "許す",
+          "alternatives": [
+            "ゆるす"
+          ],
+          "explanation": "「～まじき」前接辞书形：許すまじき行為（不该有的行为）。",
+          "audioText": "それは社会人として許すまじき行為だ。",
+          "sentenceRuby": "それは[社会](しゃかい)[人](じん)として（　）まじき[行為](こうい)だ。",
+          "verbRuby": "[許](ゆる)す",
+          "answerRuby": "[許](ゆる)す",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "彼の話を聞いて笑う。",
+          "targetForm": "～ずにはいられなかった",
+          "answer": "彼の話を聞いて笑わずにはいられなかった。",
+          "alternatives": [
+            "かれのはなしをきいてわらわずにはいられなかった。"
+          ],
+          "explanation": "「笑う」的ない形词干「笑わ」接ずにはいられなかった。",
+          "audioText": "彼の話を聞いて笑わずにはいられなかった。",
+          "sentenceRuby": "[彼](かれ)の[話](はなし)を[聞](き)いて[笑](わら)う。",
+          "verbRuby": "",
+          "answerRuby": "[彼](かれ)の[話](はなし)を[聞](き)いて[笑](わら)わずにはいられなかった。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "台風で工事を中止する。",
+          "targetForm": "～を余儀なくされる",
+          "answer": "台風で工事の中止を余儀なくされた。",
+          "alternatives": [
+            "たいふうでこうじのちゅうしをよぎなくされた。"
+          ],
+          "explanation": "「～を余儀なくされる」表示被迫接受某种结果，前接名词：中止を余儀なくされた。",
+          "audioText": "台風で工事の中止を余儀なくされた。",
+          "sentenceRuby": "[台風](たいふう)で[工事](こうじ)を[中止](ちゅうし)する。",
+          "verbRuby": "",
+          "answerRuby": "[台風](たいふう)で[工事](こうじ)の[中止](ちゅうし)を[余儀](よぎ)なくされた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "学生にありまじき行動だ。",
+          "choices": [
+            "学生に",
+            "ありまじき",
+            "行動だ",
+            "。"
+          ],
+          "answer": "ありまじき",
+          "explanation": "「まじき」前接辞书形，应为「あるまじき行動」（不该有的行为）。",
+          "sentenceRuby": "[学生](がくせい)にありまじき[行動](こうどう)だ。",
+          "verbRuby": "",
+          "answerRuby": "ありまじき",
+          "choicesRuby": [
+            "[学生](がくせい)に",
+            "ありまじき",
+            "[行動](こうどう)だ",
+            "。"
+          ]
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "感動しないずにはいられなかった。",
+          "choices": [
+            "感動",
+            "しないずには",
+            "いられなかった",
+            "。"
+          ],
+          "answer": "しないずには",
+          "explanation": "「ずにはいられない」接ない形词干：「しない」→「せずにはいられない」。",
+          "sentenceRuby": "[感動](かんどう)しないずにはいられなかった。",
+          "verbRuby": "",
+          "answerRuby": "しないずには",
+          "choicesRuby": [
+            "[感動](かんどう)",
+            "しないずには",
+            "いられなかった",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "彼が転びます。＋ 笑います。",
+          "targetForm": "～ずにはいられない",
+          "answer": "彼が転ぶのを見て、笑わずにはいられなかった。",
+          "alternatives": [
+            "かれがころぶのをみて、わらわずにはいられなかった。"
+          ],
+          "explanation": "用「転ぶのを見て」说明原因，后项用「笑わずにはいられなかった」。",
+          "audioText": "彼が転ぶのを見て、笑わずにはいられなかった。",
+          "sentenceRuby": "[彼](かれ)が[転](ころ)びます。＋ [笑](わら)います。",
+          "verbRuby": "",
+          "answerRuby": "[彼](かれ)が[転](ころ)ぶのを[見](み)て、[笑](わら)わずにはいられなかった。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "台風が来ます。＋ 工事を中止します。",
+          "targetForm": "～を余儀なくされる",
+          "answer": "台風のため工事の中止を余儀なくされた。",
+          "alternatives": [
+            "たいふうのためこうじのちゅうしをよぎなくされた。"
+          ],
+          "explanation": "把动作名词化「中止」，用「～を余儀なくされた」表示被迫中止。",
+          "audioText": "台風のため工事の中止を余儀なくされた。",
+          "sentenceRuby": "[台風](たいふう)が[来](き)ます。＋ [工事](こうじ)を[中止](ちゅうし)します。",
+          "verbRuby": "",
+          "answerRuby": "[台風](たいふう)のため[工事](こうじ)の[中止](ちゅうし)を[余儀](よぎ)なくされた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "長い話し合いの末、ようやく合意（　）。",
+          "choices": [
+            "に至った",
+            "をめぐった",
+            "にわたった",
+            "に応じた"
+          ],
+          "answer": "に至った",
+          "explanation": "「～に至る」表示经过过程最终到达某种结果：合意に至った。",
+          "sentenceRuby": "[長](なが)い[話し合](はなしあ)いの[末](すえ)、ようやく[合意](ごうい)（　）。",
+          "verbRuby": "",
+          "answerRuby": "に[至](いた)った",
+          "choicesRuby": [
+            "に[至](いた)った",
+            "をめぐった",
+            "にわたった",
+            "に[応](おう)じた"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "新しい法律（　）、さまざまな意見が出ている。",
+          "choices": [
+            "をめぐって",
+            "にわたって",
+            "に至って",
+            "に伴って"
+          ],
+          "answer": "をめぐって",
+          "explanation": "「～をめぐって」表示围绕某议题展开争论或讨论。",
+          "sentenceRuby": "[新](あたら)しい[法律](ほうりつ)（　）、さまざまな[意見](いけん)が[出](で)ている。",
+          "verbRuby": "",
+          "answerRuby": "をめぐって",
+          "choicesRuby": [
+            "をめぐって",
+            "にわたって",
+            "に[至](いた)って",
+            "に[伴](ともな)って"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "工事は10年に（　）行われた。",
+          "verb": "わたる",
+          "targetForm": "にわたって",
+          "answer": "わたって",
+          "alternatives": [
+            "亘って"
+          ],
+          "explanation": "「～にわたって」表示跨越某时间或范围：10年にわたって。",
+          "audioText": "工事は10年にわたって行われた。",
+          "sentenceRuby": "[工事](こうじ)は10[年](ねん)に（　）[行](おこな)われた。",
+          "verbRuby": "わたる",
+          "answerRuby": "わたって",
+          "choicesRuby": []
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "調査は3年に（　）及んだ。",
+          "verb": "及ぶ",
+          "targetForm": "に及ぶ",
+          "answer": "及んだ",
+          "alternatives": [
+            "およんだ"
+          ],
+          "explanation": "「～に及ぶ」表示达到某范围或程度：3年に及んだ。",
+          "audioText": "調査は3年に及んだ。",
+          "sentenceRuby": "[調査](ちょうさ)は3[年](ねん)に（　）[及](およ)んだ。",
+          "verbRuby": "[及](およ)ぶ",
+          "answerRuby": "[及](およ)んだ",
+          "choicesRuby": []
+        },
+        {
+          "kind": "sentence_rewrite",
+          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "sentence": "長い討論の末、合意しました。",
+          "targetForm": "～に至る",
+          "answer": "長い討論の末、合意に至った。",
+          "alternatives": [
+            "ながいとうろんのすえ、ごういにいたった。"
+          ],
+          "explanation": "把「合意しました」改成「合意に至った」，强调最终达成的过程。",
+          "sentenceRuby": "[長](なが)い[討論](とうろん)の[末](すえ)、[合意](ごうい)しました。",
+          "verbRuby": "",
+          "answerRuby": "[長](なが)い[討論](とうろん)の[末](すえ)、[合意](ごうい)に[至](いた)った。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "error_find",
+          "prompt": "找出句子中的动词活用或接续错误。",
+          "sentence": "新しい制度にわたって、意見を求めた。",
+          "choices": [
+            "新しい制度",
+            "にわたって",
+            "意見を求めた",
+            "。"
+          ],
+          "answer": "にわたって",
+          "explanation": "围绕某议题应用「をめぐって」；「にわたって」表示时间或范围跨度。",
+          "sentenceRuby": "[新](あたら)しい[制度](せいど)にわたって、[意見](いけん)を[求](もと)めた。",
+          "verbRuby": "",
+          "answerRuby": "にわたって",
+          "choicesRuby": [
+            "[新](あたら)しい[制度](せいど)",
+            "にわたって",
+            "[意見](いけん)を[求](もと)めた",
+            "。"
+          ]
+        },
+        {
+          "kind": "sentence_combine",
+          "prompt": "使用指定语法组合多个动作。",
+          "sentence": "新しい計画があります。＋ 住民の意見が分かれました。",
+          "targetForm": "～をめぐって",
+          "answer": "新しい計画をめぐって、住民の意見が分かれた。",
+          "alternatives": [
+            "あたらしいけいかくをめぐって、じゅうみんのいけんがわかれた。"
+          ],
+          "explanation": "「計画をめぐって」表示围绕计划产生分歧。",
+          "audioText": "新しい計画をめぐって、住民の意見が分かれた。",
+          "sentenceRuby": "[新](あたら)しい[計画](けいかく)があります。＋ [住民](じゅうみん)の[意見](いけん)が[分](わ)かれました。",
+          "verbRuby": "",
+          "answerRuby": "[新](あたら)しい[計画](けいかく)をめぐって、[住民](じゅうみん)の[意見](いけん)が[分](わ)かれた。",
+          "choicesRuby": []
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "留学する（　）、毎日貯金している。",
+          "choices": [
+            "べく",
+            "にあたって",
+            "んがため",
+            "にわたって"
+          ],
+          "answer": "べく",
+          "explanation": "「～べく」表示明确目的，前接辞书形：留学するべく。",
+          "sentenceRuby": "[留学](りゅうがく)する（　）、[毎日](まいにち)[貯金](ちょきん)している。",
+          "verbRuby": "",
+          "answerRuby": "べく",
+          "choicesRuby": [
+            "べく",
+            "にあたって",
+            "んがため",
+            "にわたって"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "根据句子语境选择正确的动词形式。",
+          "sentence": "新製品の開発（　）、市場調査を行った。",
+          "choices": [
+            "にあたって",
+            "べく",
+            "をめぐって",
+            "に至って"
+          ],
+          "answer": "にあたって",
+          "explanation": "「～にあたって」表示在某个重要时刻或场合：開発にあたって。",
+          "sentenceRuby": "[新](しん)[製品](せいひん)の[開発](かいはつ)（　）、[市場](しじょう)[調査](ちょうさ)を[行](おこな)った。",
+          "verbRuby": "",
+          "answerRuby": "にあたって",
+          "choicesRuby": [
+            "にあたって",
+            "べく",
+            "をめぐって",
+            "に[至](いた)って"
+          ]
+        },
+        {
+          "kind": "conjugation_fill",
+          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "sentence": "自分の夢を（　）べく、上京した。",
+          "verb": "実現する",
+          "targetForm": "辞书形＋べく",
+          "answer": "実現する",
+          "alternatives": [
+            "じつげんする"
+          ],
+          "explanation": "「べく」前接辞书形：実現するべく。",
+          "audioText": "自分の夢を実現するべく、上京した。",
+          "sentenceRuby": "[自分](じぶん)の[夢](ゆめ)を（　）べく、[上京](じょうきょう)した。",
+          "verbRuby": "[実現](じつげん)する",
+          "answerRuby": "[実現](じつげん)する",
+          "choicesRuby": []
+        }
+      ]
+    }
+  ]
+}

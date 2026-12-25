@@ -4,10 +4,20 @@ import { mergeRecent, mergeStreak, mergeWrongBook } from "./merge";
 import {
   defaultSettings,
   emptySnapshot,
+  MAX_CLASSIFY_RECENT_RESULTS,
+  MAX_CLASSIFY_WRONG_BOOK,
+  MAX_DELETED_KEYS,
+  MAX_GRAMMAR_RECENT_RESULTS,
+  MAX_GRAMMAR_WRONG_BOOK,
   MAX_RECENT_RESULTS,
   MAX_WRONG_BOOK,
   parseSettings,
+  type ClassifyRecentResultWithId,
+  type ClassifyWrongEntry,
   type Counter,
+  type GrammarRecentResultWithId,
+  type GrammarWrongEntry,
+  type ModeTotals,
   type RecentResultQuestion,
   type SyncSnapshot,
 } from "./types";
@@ -73,18 +83,270 @@ interface WrongDeletedRow {
   deleted_at: number;
 }
 
+interface ExtraDeviceTotals {
+  classify: ModeTotals;
+  grammar: ModeTotals;
+}
+
+interface ExtraState {
+  version: 1;
+  devices: Record<string, ExtraDeviceTotals>;
+  totals: ExtraDeviceTotals;
+  classifyRecent: ClassifyRecentResultWithId[];
+  grammarRecent: GrammarRecentResultWithId[];
+  classifyWrongBook: ClassifyWrongEntry[];
+  classifyWrongBookDeleted: Record<string, number>;
+  grammarWrongBook: GrammarWrongEntry[];
+  grammarWrongBookDeleted: Record<string, number>;
+}
+
+function emptyTotals(): ModeTotals {
+  return { totalQuestions: 0, correctAnswers: 0, totalSessions: 0, totalElapsedMs: 0 };
+}
+
+function emptyExtraState(): ExtraState {
+  return {
+    version: 1,
+    devices: {},
+    totals: { classify: emptyTotals(), grammar: emptyTotals() },
+    classifyRecent: [],
+    grammarRecent: [],
+    classifyWrongBook: [],
+    classifyWrongBookDeleted: {},
+    grammarWrongBook: [],
+    grammarWrongBookDeleted: {},
+  };
+}
+
+function parseExtraState(raw: string | null): ExtraState {
+  const empty = emptyExtraState();
+  if (!raw) return empty;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return empty;
+    const o = parsed as Partial<ExtraState>;
+    const devices: Record<string, ExtraDeviceTotals> = {};
+    if (o.devices && typeof o.devices === "object") {
+      for (const [id, value] of Object.entries(o.devices)) {
+        if (!value || typeof value !== "object") continue;
+        devices[id] = {
+          classify: { ...emptyTotals(), ...value.classify },
+          grammar: { ...emptyTotals(), ...value.grammar },
+        };
+      }
+    }
+    return {
+      version: 1,
+      devices,
+      totals: {
+        classify: { ...emptyTotals(), ...o.totals?.classify },
+        grammar: { ...emptyTotals(), ...o.totals?.grammar },
+      },
+      classifyRecent: Array.isArray(o.classifyRecent) ? o.classifyRecent : [],
+      grammarRecent: Array.isArray(o.grammarRecent) ? o.grammarRecent : [],
+      classifyWrongBook: Array.isArray(o.classifyWrongBook) ? o.classifyWrongBook : [],
+      classifyWrongBookDeleted: o.classifyWrongBookDeleted ?? {},
+      grammarWrongBook: Array.isArray(o.grammarWrongBook) ? o.grammarWrongBook : [],
+      grammarWrongBookDeleted: o.grammarWrongBookDeleted ?? {},
+    };
+  } catch {
+    return empty;
+  }
+}
+
+function deltaTotals(
+  incoming: ModeTotals,
+  baseline: ModeTotals,
+): { delta: ModeTotals; nextBaseline: ModeTotals } {
+  const delta = {
+    totalQuestions: Math.max(0, incoming.totalQuestions - baseline.totalQuestions),
+    correctAnswers: Math.max(0, incoming.correctAnswers - baseline.correctAnswers),
+    totalSessions: Math.max(0, incoming.totalSessions - baseline.totalSessions),
+    totalElapsedMs: Math.max(0, incoming.totalElapsedMs - baseline.totalElapsedMs),
+  };
+  delta.correctAnswers = Math.min(delta.correctAnswers, delta.totalQuestions);
+  return {
+    delta,
+    nextBaseline: {
+      totalQuestions: Math.max(baseline.totalQuestions, incoming.totalQuestions),
+      correctAnswers: Math.max(baseline.correctAnswers, incoming.correctAnswers),
+      totalSessions: Math.max(baseline.totalSessions, incoming.totalSessions),
+      totalElapsedMs: Math.max(baseline.totalElapsedMs, incoming.totalElapsedMs),
+    },
+  };
+}
+
+function addTotals(a: ModeTotals, b: ModeTotals): ModeTotals {
+  return {
+    totalQuestions: a.totalQuestions + b.totalQuestions,
+    correctAnswers: a.correctAnswers + b.correctAnswers,
+    totalSessions: a.totalSessions + b.totalSessions,
+    totalElapsedMs: a.totalElapsedMs + b.totalElapsedMs,
+  };
+}
+
+function mergeRecentWithId<T extends { id: string; date: string }>(
+  current: T[],
+  incoming: T[],
+  limit: number,
+): T[] {
+  const byId = new Map<string, T>();
+  for (const item of [...current, ...incoming]) byId.set(item.id, item);
+  return [...byId.values()]
+    .sort((a, b) => (a.date === b.date ? (a.id < b.id ? 1 : -1) : a.date < b.date ? 1 : -1))
+    .slice(0, limit);
+}
+
+function mergeWrongWithTombstones<T extends { lastWrongAt: number }>(
+  currentEntries: T[],
+  currentDeleted: Record<string, number>,
+  incomingEntries: T[],
+  incomingDeleted: Record<string, number>,
+  getKey: (entry: T) => string,
+  mergeEntry: (prev: T, incoming: T) => T,
+  limit: number,
+): { entries: T[]; deleted: Record<string, number> } {
+  const entries = new Map(currentEntries.map((e) => [getKey(e), e]));
+  const deleted: Record<string, number> = { ...currentDeleted };
+  for (const incoming of incomingEntries) {
+    const key = getKey(incoming);
+    const removedAt = deleted[key];
+    if (removedAt !== undefined && removedAt >= incoming.lastWrongAt) continue;
+    delete deleted[key];
+    const prev = entries.get(key);
+    entries.set(key, prev ? mergeEntry(prev, incoming) : incoming);
+  }
+  for (const [key, removedAt] of Object.entries(incomingDeleted)) {
+    const current = entries.get(key);
+    if (current && current.lastWrongAt > removedAt) continue;
+    entries.delete(key);
+    deleted[key] = Math.max(deleted[key] ?? 0, removedAt);
+  }
+  const entryList = [...entries.values()]
+    .sort((a, b) => b.lastWrongAt - a.lastWrongAt)
+    .slice(0, limit);
+  const deletedList = Object.entries(deleted)
+    .sort((a, b) => a[1] - b[1])
+    .slice(-MAX_DELETED_KEYS);
+  return { entries: entryList, deleted: Object.fromEntries(deletedList) };
+}
+
+async function loadExtraState(env: Env, userId: string): Promise<ExtraState> {
+  const row = await env.DB.prepare("SELECT payload FROM user_extra_sync WHERE user_id = ?")
+    .bind(userId)
+    .first<{ payload: string }>();
+  return parseExtraState(row?.payload ?? null);
+}
+
+function mergeExtraState(
+  state: ExtraState,
+  deviceId: string,
+  incoming: SyncSnapshot,
+): ExtraState {
+  const device = state.devices[deviceId] ?? { classify: emptyTotals(), grammar: emptyTotals() };
+  const classifyDelta = deltaTotals(
+    incoming.classifyProgress ?? emptyTotals(),
+    device.classify,
+  );
+  const grammarDelta = deltaTotals(
+    incoming.grammarProgress ?? emptyTotals(),
+    device.grammar,
+  );
+  const classifyRecent = mergeRecentWithId(
+    state.classifyRecent,
+    incoming.classifyProgress?.recentResults ?? [],
+    MAX_CLASSIFY_RECENT_RESULTS,
+  );
+  const grammarRecent = mergeRecentWithId(
+    state.grammarRecent,
+    incoming.grammarProgress?.recentResults ?? [],
+    MAX_GRAMMAR_RECENT_RESULTS,
+  );
+  const classifyWrong = mergeWrongWithTombstones(
+    state.classifyWrongBook,
+    state.classifyWrongBookDeleted,
+    incoming.classifyWrongBook ?? [],
+    incoming.classifyWrongBookDeleted ?? {},
+    (e) => e.verbId,
+    (prev, next) => ({
+      ...next,
+      wrongCount: Math.max(prev.wrongCount, next.wrongCount),
+      lastWrongAt: Math.max(prev.lastWrongAt, next.lastWrongAt),
+    }),
+    MAX_CLASSIFY_WRONG_BOOK,
+  );
+  const grammarWrong = mergeWrongWithTombstones(
+    state.grammarWrongBook,
+    state.grammarWrongBookDeleted,
+    incoming.grammarWrongBook ?? [],
+    incoming.grammarWrongBookDeleted ?? {},
+    (e) => e.question.id,
+    (prev, next) => ({
+      ...next,
+      wrongCount: Math.max(prev.wrongCount, next.wrongCount),
+      lastWrongAt: Math.max(prev.lastWrongAt, next.lastWrongAt),
+    }),
+    MAX_GRAMMAR_WRONG_BOOK,
+  );
+  return {
+    version: 1,
+    devices: {
+      ...state.devices,
+      [deviceId]: {
+        classify: classifyDelta.nextBaseline,
+        grammar: grammarDelta.nextBaseline,
+      },
+    },
+    totals: {
+      classify: addTotals(state.totals.classify, classifyDelta.delta),
+      grammar: addTotals(state.totals.grammar, grammarDelta.delta),
+    },
+    classifyRecent,
+    grammarRecent,
+    classifyWrongBook: classifyWrong.entries,
+    classifyWrongBookDeleted: classifyWrong.deleted,
+    grammarWrongBook: grammarWrong.entries,
+    grammarWrongBookDeleted: grammarWrong.deleted,
+  };
+}
+
+function replaceExtraState(
+  state: ExtraState,
+  deviceId: string,
+  incoming: SyncSnapshot,
+): ExtraState {
+  const classify: ModeTotals = incoming.classifyProgress ?? emptyTotals();
+  const grammar: ModeTotals = incoming.grammarProgress ?? emptyTotals();
+  return {
+    version: 1,
+    devices: {
+      ...state.devices,
+      [deviceId]: {
+        classify: { ...classify },
+        grammar: { ...grammar },
+      },
+    },
+    totals: {
+      classify: { ...classify },
+      grammar: { ...grammar },
+    },
+    classifyRecent: incoming.classifyProgress?.recentResults ?? [],
+    grammarRecent: incoming.grammarProgress?.recentResults ?? [],
+    classifyWrongBook: incoming.classifyWrongBook ?? [],
+    classifyWrongBookDeleted: incoming.classifyWrongBookDeleted ?? {},
+    grammarWrongBook: incoming.grammarWrongBook ?? [],
+    grammarWrongBookDeleted: incoming.grammarWrongBookDeleted ?? {},
+  };
+}
+
 /** 读取某用户的云端完整快照；无数据时返回空快照 */
-export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapshot> {
-  const [
-    settingsResult,
-    statsResult,
-    formsResult,
-    verbsResult,
-    checkinsResult,
-    recentResult,
-    wrongBookResult,
-    wrongDeletedResult,
-  ] = await env.DB.batch([
+export async function loadSnapshot(
+  env: Env,
+  userId: string,
+  extraState?: ExtraState,
+): Promise<SyncSnapshot> {
+  const [batchResults, extraData] = await Promise.all([
+    env.DB.batch([
       env.DB.prepare("SELECT data, updated_at FROM user_settings WHERE user_id = ?").bind(userId),
       env.DB.prepare(
         `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms, xp,
@@ -113,7 +375,19 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
       env.DB.prepare(
         "SELECT wrong_key, deleted_at FROM wrong_book_deleted WHERE user_id = ?",
       ).bind(userId),
-    ]);
+    ]),
+    extraState ? Promise.resolve(extraState) : loadExtraState(env, userId),
+  ]);
+  const [
+    settingsResult,
+    statsResult,
+    formsResult,
+    verbsResult,
+    checkinsResult,
+    recentResult,
+    wrongBookResult,
+    wrongDeletedResult,
+  ] = batchResults;
 
   const snapshot = emptySnapshot();
 
@@ -190,6 +464,18 @@ export async function loadSnapshot(env: Env, userId: string): Promise<SyncSnapsh
       r.deleted_at,
     ]),
   );
+  snapshot.classifyProgress = {
+    ...extraData.totals.classify,
+    recentResults: extraData.classifyRecent,
+  };
+  snapshot.classifyWrongBook = extraData.classifyWrongBook;
+  snapshot.classifyWrongBookDeleted = extraData.classifyWrongBookDeleted;
+  snapshot.grammarProgress = {
+    ...extraData.totals.grammar,
+    recentResults: extraData.grammarRecent,
+  };
+  snapshot.grammarWrongBook = extraData.grammarWrongBook;
+  snapshot.grammarWrongBookDeleted = extraData.grammarWrongBookDeleted;
   return snapshot;
 }
 
@@ -198,6 +484,18 @@ async function runBatched(env: Env, statements: D1PreparedStatement[]): Promise<
   for (let i = 0; i < statements.length; i += CHUNK) {
     await env.DB.batch(statements.slice(i, i + CHUNK));
   }
+}
+
+function upsertExtraStatement(
+  env: Env,
+  userId: string,
+  state: ExtraState,
+  now: number,
+): D1PreparedStatement {
+  return env.DB.prepare(
+    `INSERT INTO user_extra_sync (user_id, payload, updated_at) VALUES (?, ?, ?)
+     ON CONFLICT(user_id) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at`,
+  ).bind(userId, JSON.stringify(state), now);
 }
 
 /**
@@ -240,6 +538,8 @@ interface DeviceBaseline {
   verbs: Record<string, Counter>;
   /** 该设备按本地日期累计的 XP（YYYY-MM-DD → XP） */
   xpDaily: Record<string, number>;
+  classify: ModeTotals;
+  grammar: ModeTotals;
 }
 
 /** 读取某台设备上次上报的累计值（用于计算增量） */
@@ -248,21 +548,25 @@ export async function loadDeviceBaseline(
   userId: string,
   deviceId: string,
 ): Promise<DeviceBaseline> {
-  const [statsResult, formsResult, verbsResult, xpDailyResult] = await env.DB.batch([
-    env.DB.prepare(
-      `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms, xp
-       FROM sync_devices WHERE user_id = ? AND device_id = ?`,
-    ).bind(userId, deviceId),
-    env.DB.prepare(
-      "SELECT form_id AS key, attempts, correct FROM device_form_stats WHERE user_id = ? AND device_id = ?",
-    ).bind(userId, deviceId),
-    env.DB.prepare(
-      "SELECT verb_id AS key, attempts, correct FROM device_verb_stats WHERE user_id = ? AND device_id = ?",
-    ).bind(userId, deviceId),
-    env.DB.prepare(
-      "SELECT stat_date, xp FROM device_xp_daily WHERE user_id = ? AND device_id = ?",
-    ).bind(userId, deviceId),
+  const [batchResults, extraData] = await Promise.all([
+    env.DB.batch([
+      env.DB.prepare(
+        `SELECT total_questions, correct_answers, total_sessions, total_elapsed_ms, xp
+         FROM sync_devices WHERE user_id = ? AND device_id = ?`,
+      ).bind(userId, deviceId),
+      env.DB.prepare(
+        "SELECT form_id AS key, attempts, correct FROM device_form_stats WHERE user_id = ? AND device_id = ?",
+      ).bind(userId, deviceId),
+      env.DB.prepare(
+        "SELECT verb_id AS key, attempts, correct FROM device_verb_stats WHERE user_id = ? AND device_id = ?",
+      ).bind(userId, deviceId),
+      env.DB.prepare(
+        "SELECT stat_date, xp FROM device_xp_daily WHERE user_id = ? AND device_id = ?",
+      ).bind(userId, deviceId),
+    ]),
+    loadExtraState(env, userId),
   ]);
+  const [statsResult, formsResult, verbsResult, xpDailyResult] = batchResults;
 
   const toMap = (rows: unknown): Record<string, Counter> => {
     const map: Record<string, Counter> = {};
@@ -293,6 +597,8 @@ export async function loadDeviceBaseline(
     forms: toMap(formsResult.results),
     verbs: toMap(verbsResult.results),
     xpDaily,
+    classify: extraData.devices[deviceId]?.classify ?? emptyTotals(),
+    grammar: extraData.devices[deviceId]?.grammar ?? emptyTotals(),
   };
 }
 
@@ -336,11 +642,13 @@ export async function mergeAndSave(
   deviceId: string,
   incoming: SyncSnapshot,
 ): Promise<SyncSnapshot> {
+  const currentExtra = await loadExtraState(env, userId);
   const [current, baseline] = await Promise.all([
-    loadSnapshot(env, userId),
+    loadSnapshot(env, userId, currentExtra),
     loadDeviceBaseline(env, userId, deviceId),
   ]);
   const now = Date.now();
+  const extra = mergeExtraState(currentExtra, deviceId, incoming);
   const statements: D1PreparedStatement[] = [];
 
   // 设置：按 updatedAt 后写优先；时间相同保留上传方
@@ -608,6 +916,7 @@ export async function mergeAndSave(
     );
   }
 
+  statements.push(upsertExtraStatement(env, userId, extra, now));
   await runBatched(env, statements);
   return {
     version: 1,
@@ -619,6 +928,18 @@ export async function mergeAndSave(
     recentResults,
     wrongBook: wrongBook.entries,
     wrongBookDeleted: wrongBook.deleted,
+    classifyProgress: {
+      ...extra.totals.classify,
+      recentResults: extra.classifyRecent,
+    },
+    classifyWrongBook: extra.classifyWrongBook,
+    classifyWrongBookDeleted: extra.classifyWrongBookDeleted,
+    grammarProgress: {
+      ...extra.totals.grammar,
+      recentResults: extra.grammarRecent,
+    },
+    grammarWrongBook: extra.grammarWrongBook,
+    grammarWrongBookDeleted: extra.grammarWrongBookDeleted,
   };
 }
 
@@ -635,6 +956,8 @@ export async function replaceAndSave(
   incoming: SyncSnapshot,
 ): Promise<SyncSnapshot> {
   const now = Date.now();
+  const currentExtra = await loadExtraState(env, userId);
+  const extra = replaceExtraState(currentExtra, deviceId, incoming);
   const statements: D1PreparedStatement[] = [];
 
   // 设置：直接覆盖
@@ -811,6 +1134,7 @@ export async function replaceAndSave(
 
   // 每日 XP：保留云端已有历史，仅按设备 + 日期取较大值补写（每日贡献是单调累计值）
   pushXpDaily(env, statements, userId, deviceId, incoming.xpDaily ?? {}, now);
+  statements.push(upsertExtraStatement(env, userId, extra, now));
 
   await runBatched(env, statements);
   return {
@@ -823,5 +1147,17 @@ export async function replaceAndSave(
     recentResults: incoming.recentResults,
     wrongBook: incoming.wrongBook,
     wrongBookDeleted: incoming.wrongBookDeleted,
+    classifyProgress: {
+      ...extra.totals.classify,
+      recentResults: extra.classifyRecent,
+    },
+    classifyWrongBook: extra.classifyWrongBook,
+    classifyWrongBookDeleted: extra.classifyWrongBookDeleted,
+    grammarProgress: {
+      ...extra.totals.grammar,
+      recentResults: extra.grammarRecent,
+    },
+    grammarWrongBook: extra.grammarWrongBook,
+    grammarWrongBookDeleted: extra.grammarWrongBookDeleted,
   };
 }

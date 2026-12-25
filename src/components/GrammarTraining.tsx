@@ -7,7 +7,7 @@ import {
   type GrammarQuestionKind,
 } from "../grammar/types";
 import { recordCheckin } from "../storage/checkins";
-import { recordExtraXp } from "../storage/deviceStats";
+import { recordExtraXp, recordModeContribution } from "../storage/deviceStats";
 import {
   loadGrammarProgress,
   saveGrammarProgress,
@@ -105,6 +105,7 @@ export default function GrammarTraining({
     saveProgress(applyGrammarToProgress(progress, summary));
     // XP 计入设备贡献值，随同步进入排行榜（满额，同变形训练）
     recordExtraXp(xpForGrammarSession(summary));
+    recordModeContribution("grammar", summary);
     recordCheckin(toLocalDate(endedAt));
     playSound("complete", progress.soundVolume);
     setRefreshKey((v) => v + 1);

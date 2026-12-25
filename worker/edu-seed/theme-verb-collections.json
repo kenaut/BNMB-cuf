@@ -1,0 +1,1804 @@
+{
+  "sets": [
+    {
+      "id": "theme-daily-grammar",
+      "bookId": "theme-daily",
+      "level": "N5-N4",
+      "title": "日常生活动词语法集题集",
+      "summary": "起床、饮食、家务、购物、提醒等日常场景中的动词活用与句型。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "毎朝六時に（　）。",
+          "choices": [
+            "起きます",
+            "起きる",
+            "起きて",
+            "起きた"
+          ],
+          "answer": "起きます",
+          "alternatives": [],
+          "explanation": "「毎朝」表示习惯，句末用礼貌体ます形。",
+          "audioText": "毎朝六時に起きます。",
+          "sentenceRuby": "[毎朝](まいあさ)[六時](ろくじ)に（　）。",
+          "verbRuby": "",
+          "answerRuby": "[起](お)きます",
+          "choicesRuby": [
+            "[起](お)きます",
+            "[起](お)きる",
+            "[起](お)きて",
+            "[起](お)きた"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "朝ご飯を（　）、学校へ行きます。",
+          "choices": [
+            "食べて",
+            "食べる",
+            "食べた",
+            "食べます"
+          ],
+          "answer": "食べて",
+          "alternatives": [],
+          "explanation": "「〜て」连接先后动作。",
+          "audioText": "朝ご飯を食べて、学校へ行きます。",
+          "sentenceRuby": "[朝ご飯](あさごはん)を（　）、[学校](がっこう)へ[行](い)きます。",
+          "verbRuby": "",
+          "answerRuby": "[食](た)べて",
+          "choicesRuby": [
+            "[食](た)べて",
+            "[食](た)べる",
+            "[食](た)べた",
+            "[食](た)べます"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "洗濯物がもう干して（　）。",
+          "choices": [
+            "あります",
+            "います",
+            "しました",
+            "ください"
+          ],
+          "answer": "あります",
+          "alternatives": [],
+          "explanation": "他动词て形＋ある表示人为动作结果的状态存续。",
+          "audioText": "洗濯物がもう干してあります。",
+          "sentenceRuby": "[洗濯物](せんたくもの)がもう[干](ほ)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "あります",
+          "choicesRuby": [
+            "あります",
+            "います",
+            "しました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "宿題を全部（　）。",
+          "choices": [
+            "してしまいました",
+            "しています",
+            "します",
+            "していました"
+          ],
+          "answer": "してしまいました",
+          "alternatives": [],
+          "explanation": "「〜てしまう」表示动作完成，常带遗憾或结束语气。",
+          "audioText": "宿題を全部してしまいました。",
+          "sentenceRuby": "[宿題](しゅくだい)を全部（　）。",
+          "verbRuby": "",
+          "answerRuby": "してしまいました",
+          "choicesRuby": [
+            "してしまいました",
+            "しています",
+            "します",
+            "していました"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "牛乳を買って（　）。",
+          "choices": [
+            "おきます",
+            "います",
+            "あります",
+            "ください"
+          ],
+          "answer": "おきます",
+          "alternatives": [],
+          "explanation": "「〜ておく」表示为将来做准备。",
+          "audioText": "牛乳を買っておきます。",
+          "sentenceRuby": "[牛乳](ぎゅうにゅう)を[買](か)って（　）。",
+          "verbRuby": "",
+          "answerRuby": "おきます",
+          "choicesRuby": [
+            "おきます",
+            "います",
+            "あります",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "テレビを見（　）、ご飯を食べます。",
+          "choices": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ],
+          "answer": "ながら",
+          "alternatives": [],
+          "explanation": "「〜ながら」表示两个动作同时进行。",
+          "audioText": "テレビを見ながら、ご飯を食べます。",
+          "sentenceRuby": "テレビを[見](み)（　）、ご飯を[食](た)べます。",
+          "verbRuby": "",
+          "answerRuby": "ながら",
+          "choicesRuby": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "週末は部屋を掃除したり、料理を（　）。",
+          "choices": [
+            "作ったりします",
+            "作ります",
+            "作った",
+            "作って"
+          ],
+          "answer": "作ったりします",
+          "alternatives": [],
+          "explanation": "「〜たり〜たりする」列举动作。",
+          "audioText": "週末は部屋を掃除したり、料理を作ったりします。",
+          "sentenceRuby": "[週末](しゅうまつ)は[部屋](へや)を[掃除](そうじ)したり、[料理](りょうり)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[作](つく)ったりします",
+          "choicesRuby": [
+            "[作](つく)ったりします",
+            "[作](つく)ります",
+            "[作](つく)った",
+            "[作](つく)って"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "明日は雨が降る（　）。",
+          "choices": [
+            "でしょう",
+            "だろうです",
+            "でしょうだ",
+            "でした"
+          ],
+          "answer": "でしょう",
+          "alternatives": [],
+          "explanation": "「〜でしょう」接动词普通形，表示推测。",
+          "audioText": "明日は雨が降るでしょう。",
+          "sentenceRuby": "[明日](あした)は雨が[降](ふ)る（　）。",
+          "verbRuby": "",
+          "answerRuby": "でしょう",
+          "choicesRuby": [
+            "でしょう",
+            "だろうです",
+            "でしょうだ",
+            "でした"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "窓を（　）。",
+          "choices": [
+            "開けてください",
+            "開けます",
+            "開けた",
+            "開けて"
+          ],
+          "answer": "開けてください",
+          "alternatives": [],
+          "explanation": "「〜てください」表示请求对方做某事。",
+          "audioText": "窓を開けてください。",
+          "sentenceRuby": "[窓](まど)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[開](あ)けてください",
+          "choicesRuby": [
+            "[開](あ)けてください",
+            "[開](あ)けます",
+            "[開](あ)けた",
+            "[開](あ)けて"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "ここでタバコを吸っては（　）。",
+          "choices": [
+            "いけません",
+            "いいです",
+            "あります",
+            "ください"
+          ],
+          "answer": "いけません",
+          "alternatives": [],
+          "explanation": "「〜てはいけない」表示禁止。",
+          "audioText": "ここでタバコを吸ってはいけません。",
+          "sentenceRuby": "ここでタバコを吸っては（　）。",
+          "verbRuby": "",
+          "answerRuby": "いけません",
+          "choicesRuby": [
+            "いけません",
+            "いいです",
+            "あります",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "早く（　）ほうがいいです。",
+          "choices": [
+            "寝た",
+            "寝る",
+            "寝て",
+            "寝ます"
+          ],
+          "answer": "寝た",
+          "alternatives": [],
+          "explanation": "「〜たほうがいい」表示建议，前项用た形。",
+          "audioText": "早く寝たほうがいいです。",
+          "sentenceRuby": "[早](はや)く（　）ほうがいいです。",
+          "verbRuby": "",
+          "answerRuby": "[寝](ね)た",
+          "choicesRuby": [
+            "[寝](ね)た",
+            "[寝](ね)る",
+            "[寝](ね)て",
+            "[寝](ね)ます"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "母がおいしい料理を作って（　）。",
+          "choices": [
+            "くれました",
+            "あげました",
+            "もらいました",
+            "くださいました"
+          ],
+          "answer": "くれました",
+          "alternatives": [],
+          "explanation": "他人为我方做某事用「〜てくれる」。",
+          "audioText": "母がおいしい料理を作ってくれました。",
+          "sentenceRuby": "[母](はは)がおいしい[料理](りょうり)を[作](つく)って（　）。",
+          "verbRuby": "",
+          "answerRuby": "くれました",
+          "choicesRuby": [
+            "くれました",
+            "あげました",
+            "もらいました",
+            "くださいました"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theme-campus-grammar",
+      "bookId": "theme-campus",
+      "level": "N4-N3",
+      "title": "校园动词语法集题集",
+      "summary": "上课、图书馆、考试、社团和毕业典礼等校园场景中的动词语法。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "授業に間に合う（　）、早く家を出ます。",
+          "choices": [
+            "ために",
+            "ように",
+            "ので",
+            "から"
+          ],
+          "answer": "ために",
+          "alternatives": [],
+          "explanation": "「〜ために」表示目的，前接动词普通形。",
+          "audioText": "授業に間に合うために、早く家を出ます。",
+          "sentenceRuby": "[授業](じゅぎょう)に[間に[合](あ)う](まにあう)（　）、[早](はや)く[家](いえ)を[出](で)ます。",
+          "verbRuby": "",
+          "answerRuby": "ために",
+          "choicesRuby": [
+            "ために",
+            "ように",
+            "ので",
+            "から"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "分からないところを先生に（　）。",
+          "choices": [
+            "聞きます",
+            "聞く",
+            "聞いて",
+            "聞いた"
+          ],
+          "answer": "聞きます",
+          "alternatives": [],
+          "explanation": "句子陈述习惯性行为，用礼貌体ます形结句。",
+          "audioText": "分からないところを先生に聞きます。",
+          "sentenceRuby": "分からないところを[先生](せんせい)に（　）。",
+          "verbRuby": "",
+          "answerRuby": "[聞](き)きます",
+          "choicesRuby": [
+            "[聞](き)きます",
+            "[聞](き)く",
+            "[聞](き)いて",
+            "[聞](き)いた"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "図書館で勉強して（　）。",
+          "choices": [
+            "います",
+            "あります",
+            "しました",
+            "ください"
+          ],
+          "answer": "います",
+          "alternatives": [],
+          "explanation": "「〜ている」表示动作正在进行。",
+          "audioText": "図書館で勉強しています。",
+          "sentenceRuby": "[図[書](か)館](としょかん)で[勉強](べんきょう)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "います",
+          "choicesRuby": [
+            "います",
+            "あります",
+            "しました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "レポートを書かなければ（　）。",
+          "choices": [
+            "なりません",
+            "なりました",
+            "ないです",
+            "いけません"
+          ],
+          "answer": "なりません",
+          "alternatives": [],
+          "explanation": "「〜なければならない」表示必须。",
+          "audioText": "レポートを書かなければなりません。",
+          "sentenceRuby": "[レポート](レポート)を[書](か)かなければ（　）。",
+          "verbRuby": "",
+          "answerRuby": "なりません",
+          "choicesRuby": [
+            "なりません",
+            "なりました",
+            "ないです",
+            "いけません"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "宿題を（　）。",
+          "choices": [
+            "出しました",
+            "出す",
+            "出して",
+            "出ます"
+          ],
+          "answer": "出しました",
+          "alternatives": [],
+          "explanation": "过去完成的动作用た形礼貌体。",
+          "audioText": "宿題を出しました。",
+          "sentenceRuby": "[宿題](しゅくだい)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[出](で)しました",
+          "choicesRuby": [
+            "[出](で)しました",
+            "[出](で)す",
+            "[出](で)して",
+            "[出](で)ます"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "クラスで発表することに（　）。",
+          "choices": [
+            "なりました",
+            "しました",
+            "いました",
+            "あります"
+          ],
+          "answer": "なりました",
+          "alternatives": [],
+          "explanation": "「〜ことになる」表示决定或安排。",
+          "audioText": "クラスで発表することになりました。",
+          "sentenceRuby": "クラスで[発表](はっぴょう)することに（　）。",
+          "verbRuby": "",
+          "answerRuby": "なりました",
+          "choicesRuby": [
+            "なりました",
+            "しました",
+            "いました",
+            "あります"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "友達にノートを見せて（　）。",
+          "choices": [
+            "もらいました",
+            "あげました",
+            "くれました",
+            "ください"
+          ],
+          "answer": "もらいました",
+          "alternatives": [],
+          "explanation": "请别人为自己做某事用「〜てもらう」。",
+          "audioText": "友達にノートを見せてもらいました。",
+          "sentenceRuby": "[友達](ともだち)にノートを[見](み)せて（　）。",
+          "verbRuby": "",
+          "answerRuby": "もらいました",
+          "choicesRuby": [
+            "もらいました",
+            "あげました",
+            "くれました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "試験に合格する（　）毎日勉強します。",
+          "choices": [
+            "ように",
+            "ために",
+            "ので",
+            "から"
+          ],
+          "answer": "ように",
+          "alternatives": [],
+          "explanation": "「〜ように」表示愿望或目标。",
+          "audioText": "試験に合格するように毎日勉強します。",
+          "sentenceRuby": "[試験](しけん)に[[合](あ)格](ごうかく)する（　）毎日[勉強](べんきょう)します。",
+          "verbRuby": "",
+          "answerRuby": "ように",
+          "choicesRuby": [
+            "ように",
+            "ために",
+            "ので",
+            "から"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "先生が説明して（　）。",
+          "choices": [
+            "くれました",
+            "もらいました",
+            "あげました",
+            "ください"
+          ],
+          "answer": "くれました",
+          "alternatives": [],
+          "explanation": "老师为我方解释，用「〜てくれる」。",
+          "audioText": "先生が説明してくれました。",
+          "sentenceRuby": "[先生](せんせい)が[説明](せつめい)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "くれました",
+          "choicesRuby": [
+            "くれました",
+            "もらいました",
+            "あげました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "遅刻しないで（　）。",
+          "choices": [
+            "ください",
+            "します",
+            "いただけます",
+            "くださいました"
+          ],
+          "answer": "ください",
+          "alternatives": [],
+          "explanation": "「〜ないでください」表示请不要做某事。",
+          "audioText": "遅刻しないでください。",
+          "sentenceRuby": "[遅刻](ちこく)しないで（　）。",
+          "verbRuby": "",
+          "answerRuby": "ください",
+          "choicesRuby": [
+            "ください",
+            "します",
+            "いただけます",
+            "くださいました"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "休みの日は映画を見たり本を（　）。",
+          "choices": [
+            "読んだりします",
+            "読みます",
+            "読んだ",
+            "読んで"
+          ],
+          "answer": "読んだりします",
+          "alternatives": [],
+          "explanation": "「〜たり〜たりする」列举休息日的活动。",
+          "audioText": "休みの日は映画を見たり本を読んだりします。",
+          "sentenceRuby": "休みの日は[映画](えいが)を[見](み)たり[本](ほん)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[読](よ)んだりします",
+          "choicesRuby": [
+            "[読](よ)んだりします",
+            "[読](よ)みます",
+            "[読](よ)んだ",
+            "[読](よ)んで"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "卒業式に参加する（　）です。",
+          "choices": [
+            "つもり",
+            "つもりだ",
+            "つもりに",
+            "つもりで"
+          ],
+          "answer": "つもり",
+          "alternatives": [],
+          "explanation": "「〜つもりだ」表示打算。",
+          "audioText": "卒業式に参加するつもりです。",
+          "sentenceRuby": "[卒業式](そつぎょうしき)に[参加](さんか)する（　）です。",
+          "verbRuby": "",
+          "answerRuby": "つもり",
+          "choicesRuby": [
+            "つもり",
+            "つもりだ",
+            "つもりに",
+            "つもりで"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theme-workplace-grammar",
+      "bookId": "theme-workplace",
+      "level": "N3-N2",
+      "title": "职场动词语法集题集",
+      "summary": "会议、报告、接待、邮件和敬语等职场场景中的动词语法。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "会議を（　）。",
+          "choices": [
+            "始めましょう",
+            "始めます",
+            "始めた",
+            "始めて"
+          ],
+          "answer": "始めましょう",
+          "alternatives": [],
+          "explanation": "「〜ましょう」表示提议或号召。",
+          "audioText": "会議を始めましょう。",
+          "sentenceRuby": "[[会](あ)議](かいぎ)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[始](はじ)めましょう",
+          "choicesRuby": [
+            "[始](はじ)めましょう",
+            "[始](はじ)めます",
+            "[始](はじ)めた",
+            "[始](はじ)めて"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "資料をコピーして（　）。",
+          "choices": [
+            "おきました",
+            "いました",
+            "ありました",
+            "ください"
+          ],
+          "answer": "おきました",
+          "alternatives": [],
+          "explanation": "「〜ておく」表示为会议事先准备。",
+          "audioText": "資料をコピーしておきました。",
+          "sentenceRuby": "[資料](しりょう)をコピーして（　）。",
+          "verbRuby": "",
+          "answerRuby": "おきました",
+          "choicesRuby": [
+            "おきました",
+            "いました",
+            "ありました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "社長に報告を（　）。",
+          "choices": [
+            "しました",
+            "する",
+            "して",
+            "します"
+          ],
+          "answer": "しました",
+          "alternatives": [],
+          "explanation": "已完成的正式汇报，用礼貌体过去形。",
+          "audioText": "社長に報告をしました。",
+          "sentenceRuby": "[社長](しゃちょう)に[報告](ほうこく)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "しました",
+          "choicesRuby": [
+            "しました",
+            "する",
+            "して",
+            "します"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "お客様を（　）。",
+          "choices": [
+            "案内します",
+            "案内する",
+            "案内して",
+            "案内した"
+          ],
+          "answer": "案内します",
+          "alternatives": [],
+          "explanation": "职场礼貌表达用ます形。",
+          "audioText": "お客様を案内します。",
+          "sentenceRuby": "お[客様](きゃくさま)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[案内](あんない)します",
+          "choicesRuby": [
+            "[案内](あんない)します",
+            "[案内](あんない)する",
+            "[案内](あんない)して",
+            "[案内](あんない)した"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "明日までに提出して（　）。",
+          "choices": [
+            "ください",
+            "おきます",
+            "あります",
+            "します"
+          ],
+          "answer": "ください",
+          "alternatives": [],
+          "explanation": "「〜てください」表示指示或请求。",
+          "audioText": "明日までに提出してください。",
+          "sentenceRuby": "[明日](あした)までに[提[出](で)](ていしゅつ)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "ください",
+          "choicesRuby": [
+            "ください",
+            "おきます",
+            "あります",
+            "します"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "この書類に（　）。",
+          "choices": [
+            "署名してください",
+            "署名します",
+            "署名した",
+            "署名して"
+          ],
+          "answer": "署名してください",
+          "alternatives": [],
+          "explanation": "请求对方签字用「〜てください」。",
+          "audioText": "この書類に署名してください。",
+          "sentenceRuby": "この[[書](か)類](しょるい)に（　）。",
+          "verbRuby": "",
+          "answerRuby": "[署名](しょめい)してください",
+          "choicesRuby": [
+            "[署名](しょめい)してください",
+            "[署名](しょめい)します",
+            "[署名](しょめい)した",
+            "[署名](しょめい)して"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "先輩に手伝って（　）。",
+          "choices": [
+            "もらいました",
+            "あげました",
+            "くれました",
+            "ください"
+          ],
+          "answer": "もらいました",
+          "alternatives": [],
+          "explanation": "请前辈帮忙用「〜てもらう」。",
+          "audioText": "先輩に手伝ってもらいました。",
+          "sentenceRuby": "[先輩](せんぱい)に[手伝](てつだ)って（　）。",
+          "verbRuby": "",
+          "answerRuby": "もらいました",
+          "choicesRuby": [
+            "もらいました",
+            "あげました",
+            "くれました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "私が荷物を（　）。",
+          "choices": [
+            "お持ちします",
+            "持っていただきます",
+            "持ちます",
+            "持たせます"
+          ],
+          "answer": "お持ちします",
+          "alternatives": [],
+          "explanation": "「お＋ます形去ます＋します」是自谦语。",
+          "audioText": "私が荷物をお持ちします。",
+          "sentenceRuby": "私が[荷物](にもつ)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "お[持](も)ちします",
+          "choicesRuby": [
+            "お[持](も)ちします",
+            "[持](も)っていただきます",
+            "[持](も)ちます",
+            "[持](も)たせます"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "部長はもう（　）。",
+          "choices": [
+            "帰られました",
+            "帰りました",
+            "帰らせました",
+            "帰ってください"
+          ],
+          "answer": "帰られました",
+          "alternatives": [],
+          "explanation": "尊他语「帰られる」用于上级动作。",
+          "audioText": "部長はもう帰られました。",
+          "sentenceRuby": "[部長](ぶちょう)はもう（　）。",
+          "verbRuby": "",
+          "answerRuby": "[帰](かえ)られました",
+          "choicesRuby": [
+            "[帰](かえ)られました",
+            "[帰](かえ)りました",
+            "[帰](かえ)らせました",
+            "[帰](かえ)ってください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "会議中ですので、後で（　）。",
+          "choices": [
+            "折り返します",
+            "折り返す",
+            "折り返して",
+            "折り返した"
+          ],
+          "answer": "折り返します",
+          "alternatives": [],
+          "explanation": "职场固定表达「折り返します」用ます形。",
+          "audioText": "会議中ですので、後で折り返します。",
+          "sentenceRuby": "[[会](あ)議](かいぎ)中ですので、[後](あと)で（　）。",
+          "verbRuby": "",
+          "answerRuby": "[折り返](おりかえ)します",
+          "choicesRuby": [
+            "[折り返](おりかえ)します",
+            "[折り返](おりかえ)す",
+            "[折り返](おりかえ)して",
+            "[折り返](おりかえ)した"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "失敗して（　）。",
+          "choices": [
+            "しまいました",
+            "いました",
+            "します",
+            "ください"
+          ],
+          "answer": "しまいました",
+          "alternatives": [],
+          "explanation": "「〜てしまう」表示遗憾地完成了某事。",
+          "audioText": "失敗してしまいました。",
+          "sentenceRuby": "[[失](なく)敗](しっぱい)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "しまいました",
+          "choicesRuby": [
+            "しまいました",
+            "いました",
+            "します",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "現場を視察する（　）です。",
+          "choices": [
+            "予定",
+            "予定だ",
+            "予定に",
+            "予定で"
+          ],
+          "answer": "予定",
+          "alternatives": [],
+          "explanation": "「〜予定だ」表示计划安排。",
+          "audioText": "現場を視察する予定です。",
+          "sentenceRuby": "[現場](げんば)を[視察](しさつ)する（　）です。",
+          "verbRuby": "",
+          "answerRuby": "[予定](よてい)",
+          "choicesRuby": [
+            "[予定](よてい)",
+            "[予定](よてい)だ",
+            "[予定](よてい)に",
+            "[予定](よてい)で"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theme-comic-grammar",
+      "bookId": "theme-comic",
+      "level": "N4-N3",
+      "title": "漫展动词语法集题集",
+      "summary": "漫展、同人、Cosplay、排队、拍摄和购买周边场景中的动词语法。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "コスプレをして写真を（　）。",
+          "choices": [
+            "撮ります",
+            "撮る",
+            "撮って",
+            "撮った"
+          ],
+          "answer": "撮ります",
+          "alternatives": [],
+          "explanation": "「〜て」连接动作，句末用ます形。",
+          "audioText": "コスプレをして写真を撮ります。",
+          "sentenceRuby": "コスプレをして[写真](しゃしん)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[撮](と)ります",
+          "choicesRuby": [
+            "[撮](と)ります",
+            "[撮](と)る",
+            "[撮](と)って",
+            "[撮](と)った"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "イベントに行ったことが（　）。",
+          "choices": [
+            "あります",
+            "います",
+            "しました",
+            "ください"
+          ],
+          "answer": "あります",
+          "alternatives": [],
+          "explanation": "「〜たことがある」表示经历。",
+          "audioText": "イベントに行ったことがあります。",
+          "sentenceRuby": "イベントに[行](い)ったことが（　）。",
+          "verbRuby": "",
+          "answerRuby": "あります",
+          "choicesRuby": [
+            "あります",
+            "います",
+            "しました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "同人誌を買って（　）。",
+          "choices": [
+            "きました",
+            "いきました",
+            "ありました",
+            "おきました"
+          ],
+          "answer": "きました",
+          "alternatives": [],
+          "explanation": "「〜てくる」表示动作朝说话人方向发生。",
+          "audioText": "同人誌を買ってきました。",
+          "sentenceRuby": "[同人誌](どうじんし)を[買](か)って（　）。",
+          "verbRuby": "",
+          "answerRuby": "きました",
+          "choicesRuby": [
+            "きました",
+            "いきました",
+            "ありました",
+            "おきました"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "友達に（　）うれしかったです。",
+          "choices": [
+            "会えて",
+            "会って",
+            "会う",
+            "会った"
+          ],
+          "answer": "会えて",
+          "alternatives": [],
+          "explanation": "可能形「会える」的て形表示能够见面而高兴。",
+          "audioText": "友達に会えてうれしかったです。",
+          "sentenceRuby": "[友達](ともだち)に（　）うれしかったです。",
+          "verbRuby": "",
+          "answerRuby": "[会](あ)えて",
+          "choicesRuby": [
+            "[会](あ)えて",
+            "[会](あ)って",
+            "[会](あ)う",
+            "[会](あ)った"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "並んで（　）います。",
+          "choices": [
+            "待って",
+            "待ち",
+            "待つ",
+            "待た"
+          ],
+          "answer": "待って",
+          "alternatives": [],
+          "explanation": "「〜ている」表示正在持续等待。",
+          "audioText": "並んで待っています。",
+          "sentenceRuby": "[並](なら)んで（　）います。",
+          "verbRuby": "",
+          "answerRuby": "[待](ま)って",
+          "choicesRuby": [
+            "[待](ま)って",
+            "[待](ま)ち",
+            "[待](ま)つ",
+            "[待](ま)た"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "サインを（　）。",
+          "choices": [
+            "もらいました",
+            "あげました",
+            "くれました",
+            "くださいました"
+          ],
+          "answer": "もらいました",
+          "alternatives": [],
+          "explanation": "从他人处获得签名用「〜もらう」。",
+          "audioText": "サインをもらいました。",
+          "sentenceRuby": "サインを（　）。",
+          "verbRuby": "",
+          "answerRuby": "もらいました",
+          "choicesRuby": [
+            "もらいました",
+            "あげました",
+            "くれました",
+            "くださいました"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "衣装を貸して（　）ませんか。",
+          "choices": [
+            "もらえ",
+            "あげ",
+            "くれ",
+            "ください"
+          ],
+          "answer": "もらえ",
+          "alternatives": [],
+          "explanation": "「〜てもらえませんか」是委婉请求。",
+          "audioText": "衣装を貸してもらえませんか。",
+          "sentenceRuby": "[衣装](いしょう)を[貸](か)して（　）ませんか。",
+          "verbRuby": "",
+          "answerRuby": "もらえ",
+          "choicesRuby": [
+            "もらえ",
+            "あげ",
+            "くれ",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "写真を撮らせて（　）。",
+          "choices": [
+            "ください",
+            "お願いします",
+            "します",
+            "くださいました"
+          ],
+          "answer": "ください",
+          "alternatives": [],
+          "explanation": "使役＋てください表示请允许做某事。",
+          "audioText": "写真を撮らせてください。",
+          "sentenceRuby": "[写真](しゃしん)を[撮](と)らせて（　）。",
+          "verbRuby": "",
+          "answerRuby": "ください",
+          "choicesRuby": [
+            "ください",
+            "お願いします",
+            "します",
+            "くださいました"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "人混みで財布を（　）。",
+          "choices": [
+            "なくしてしまいました",
+            "なくしました",
+            "なくしていました",
+            "なくす"
+          ],
+          "answer": "なくしてしまいました",
+          "alternatives": [],
+          "explanation": "「〜てしまう」表示遗憾地弄丢。",
+          "audioText": "人混みで財布をなくしてしまいました。",
+          "sentenceRuby": "[人混み](ひとごみ)で[財布](さいふ)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "なくしてしまいました",
+          "choicesRuby": [
+            "なくしてしまいました",
+            "なくしました",
+            "なくしていました",
+            "なくす"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "次回も参加する（　）です。",
+          "choices": [
+            "つもり",
+            "つもりだ",
+            "つもりに",
+            "つもりで"
+          ],
+          "answer": "つもり",
+          "alternatives": [],
+          "explanation": "「〜つもりだ」表示打算。",
+          "audioText": "次回も参加するつもりです。",
+          "sentenceRuby": "[[次](つぎ)回](じかい)も[参加](さんか)する（　）です。",
+          "verbRuby": "",
+          "answerRuby": "つもり",
+          "choicesRuby": [
+            "つもり",
+            "つもりだ",
+            "つもりに",
+            "つもりで"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "ステージを見（　）応援します。",
+          "choices": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ],
+          "answer": "ながら",
+          "alternatives": [],
+          "explanation": "「〜ながら」表示一边看一边应援。",
+          "audioText": "ステージを見ながら応援します。",
+          "sentenceRuby": "[ステージ](ステージ)を[見](み)（　）[応援](おうえん)します。",
+          "verbRuby": "",
+          "answerRuby": "ながら",
+          "choicesRuby": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "チケットを予約して（　）。",
+          "choices": [
+            "おきました",
+            "いました",
+            "ありました",
+            "ください"
+          ],
+          "answer": "おきました",
+          "alternatives": [],
+          "explanation": "「〜ておく」表示提前订票。",
+          "audioText": "チケットを予約しておきました。",
+          "sentenceRuby": "[チケット](チケット)を[予約](よやく)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "おきました",
+          "choicesRuby": [
+            "おきました",
+            "いました",
+            "ありました",
+            "ください"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theme-concert-grammar",
+      "bookId": "theme-concert",
+      "level": "N4-N3",
+      "title": "演唱会动词语法集题集",
+      "summary": "购票、入场、观演、应援、周边和散场场景中的动词语法。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "ライブに行き（　）。",
+          "choices": [
+            "ました",
+            "ます",
+            "て",
+            "た"
+          ],
+          "answer": "ました",
+          "alternatives": [],
+          "explanation": "ます形去ます接ました构成礼貌过去。",
+          "audioText": "ライブに行きました。",
+          "sentenceRuby": "ライブに[行](い)き（　）。",
+          "verbRuby": "",
+          "answerRuby": "ました",
+          "choicesRuby": [
+            "ました",
+            "ます",
+            "て",
+            "た"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "歌手が歌を（　）。",
+          "choices": [
+            "歌っています",
+            "歌ります",
+            "歌った",
+            "歌う"
+          ],
+          "answer": "歌っています",
+          "alternatives": [],
+          "explanation": "「〜ている」表示正在唱歌。",
+          "audioText": "歌手が歌を歌っています。",
+          "sentenceRuby": "[[歌](うた)手](かしゅ)が[歌](うた)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[歌](うた)っています",
+          "choicesRuby": [
+            "[歌](うた)っています",
+            "[歌](うた)ります",
+            "[歌](うた)った",
+            "[歌](うた)う"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "チケットが（　）よかった。",
+          "choices": [
+            "取れて",
+            "取って",
+            "取る",
+            "取った"
+          ],
+          "answer": "取れて",
+          "alternatives": [],
+          "explanation": "可能形「取れる」的て形表示顺利买到。",
+          "audioText": "チケットが取れてよかった。",
+          "sentenceRuby": "[チケット](チケット)が（　）よかった。",
+          "verbRuby": "",
+          "answerRuby": "取れて",
+          "choicesRuby": [
+            "取れて",
+            "取って",
+            "取る",
+            "取った"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "声が出なく（　）。",
+          "choices": [
+            "なりました",
+            "なりません",
+            "なる",
+            "なります"
+          ],
+          "answer": "なりました",
+          "alternatives": [],
+          "explanation": "「〜なくなる」表示变成不能的状态。",
+          "audioText": "声が出なくなりました。",
+          "sentenceRuby": "[声](こえ)が[出](で)なく（　）。",
+          "verbRuby": "",
+          "answerRuby": "なりました",
+          "choicesRuby": [
+            "なりました",
+            "なりません",
+            "なる",
+            "なります"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "写真を撮らないで（　）。",
+          "choices": [
+            "ください",
+            "します",
+            "くださいました",
+            "お願い"
+          ],
+          "answer": "ください",
+          "alternatives": [],
+          "explanation": "「〜ないでください」表示禁止拍照。",
+          "audioText": "写真を撮らないでください。",
+          "sentenceRuby": "[写真](しゃしん)を[撮](と)らないで（　）。",
+          "verbRuby": "",
+          "answerRuby": "ください",
+          "choicesRuby": [
+            "ください",
+            "します",
+            "くださいました",
+            "お願い"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "グッズを買って（　）。",
+          "choices": [
+            "おきました",
+            "いました",
+            "ありました",
+            "ください"
+          ],
+          "answer": "おきました",
+          "alternatives": [],
+          "explanation": "「〜ておく」表示为观演提前买好周边。",
+          "audioText": "グッズを買っておきました。",
+          "sentenceRuby": "グッズを[買](か)って（　）。",
+          "verbRuby": "",
+          "answerRuby": "おきました",
+          "choicesRuby": [
+            "おきました",
+            "いました",
+            "ありました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "最初から最後まで（　）。",
+          "choices": [
+            "見ました",
+            "見る",
+            "見て",
+            "見ます"
+          ],
+          "answer": "見ました",
+          "alternatives": [],
+          "explanation": "完整看完，用礼貌体过去形。",
+          "audioText": "最初から最後まで見ました。",
+          "sentenceRuby": "[最初](さいしょ)から[最[後](あと)](さいご)まで（　）。",
+          "verbRuby": "",
+          "answerRuby": "[見](み)ました",
+          "choicesRuby": [
+            "[見](み)ました",
+            "[見](み)る",
+            "[見](み)て",
+            "[見](み)ます"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "感動して（　）。",
+          "choices": [
+            "泣きました",
+            "泣きます",
+            "泣いて",
+            "泣く"
+          ],
+          "answer": "泣きました",
+          "alternatives": [],
+          "explanation": "「〜て」连接原因动作，后项用过去形。",
+          "audioText": "感動して泣きました。",
+          "sentenceRuby": "[感動](かんどう)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "[泣](な)きました",
+          "choicesRuby": [
+            "[泣](な)きました",
+            "[泣](な)きます",
+            "[泣](な)いて",
+            "[泣](な)く"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "また（　）です。",
+          "choices": [
+            "行きたい",
+            "行きたいだ",
+            "行きたがる",
+            "行きたいます"
+          ],
+          "answer": "行きたい",
+          "alternatives": [],
+          "explanation": "「〜たい」表示第一人称愿望。",
+          "audioText": "また行きたいです。",
+          "sentenceRuby": "また（　）です。",
+          "verbRuby": "",
+          "answerRuby": "[行](い)きたい",
+          "choicesRuby": [
+            "[行](い)きたい",
+            "[行](い)きたいだ",
+            "[行](い)きたがる",
+            "[行](い)きたいます"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "友達と一緒に行き（　）。",
+          "choices": [
+            "ましょう",
+            "ます",
+            "て",
+            "た"
+          ],
+          "answer": "ましょう",
+          "alternatives": [],
+          "explanation": "「〜ましょう」表示邀请。",
+          "audioText": "友達と一緒に行きましょう。",
+          "sentenceRuby": "[友達](ともだち)と一緒に[行](い)き（　）。",
+          "verbRuby": "",
+          "answerRuby": "ましょう",
+          "choicesRuby": [
+            "ましょう",
+            "ます",
+            "て",
+            "た"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "音楽を聞き（　）待ちます。",
+          "choices": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ],
+          "answer": "ながら",
+          "alternatives": [],
+          "explanation": "「〜ながら」表示一边听音乐一边等待。",
+          "audioText": "音楽を聞きながら待ちます。",
+          "sentenceRuby": "音楽を[聞](き)き（　）[待](ま)ちます。",
+          "verbRuby": "",
+          "answerRuby": "ながら",
+          "choicesRuby": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "ライブが終わって（　）。",
+          "choices": [
+            "しまいました",
+            "います",
+            "します",
+            "ください"
+          ],
+          "answer": "しまいました",
+          "alternatives": [],
+          "explanation": "「〜てしまう」表示活动已经结束。",
+          "audioText": "ライブが終わってしまいました。",
+          "sentenceRuby": "ライブが[終](お)わって（　）。",
+          "verbRuby": "",
+          "answerRuby": "しまいました",
+          "choicesRuby": [
+            "しまいました",
+            "います",
+            "します",
+            "ください"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theme-travel-grammar",
+      "bookId": "theme-travel",
+      "level": "N4-N3",
+      "title": "旅游实用动词语法集题集",
+      "summary": "交通、住宿、问路、拍照、购物和突发情况中的实用动词语法。",
+      "sortOrder": 1,
+      "free": 1,
+      "version": 1,
+      "questions": [
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "切符を（　）。",
+          "choices": [
+            "買います",
+            "買う",
+            "買って",
+            "買った"
+          ],
+          "answer": "買います",
+          "alternatives": [],
+          "explanation": "一般陈述用礼貌体ます形。",
+          "audioText": "切符を買います。",
+          "sentenceRuby": "[切符](きっぷ)を（　）。",
+          "verbRuby": "",
+          "answerRuby": "[買](か)います",
+          "choicesRuby": [
+            "[買](か)います",
+            "[買](か)う",
+            "[買](か)って",
+            "[買](か)った"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "ホテルを予約して（　）。",
+          "choices": [
+            "おきました",
+            "います",
+            "ありました",
+            "ください"
+          ],
+          "answer": "おきました",
+          "alternatives": [],
+          "explanation": "「〜ておく」表示提前预约。",
+          "audioText": "ホテルを予約しておきました。",
+          "sentenceRuby": "ホテルを[予約](よやく)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "おきました",
+          "choicesRuby": [
+            "おきました",
+            "います",
+            "ありました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "電車に（　）、駅で降ります。",
+          "choices": [
+            "乗って",
+            "乗る",
+            "乗った",
+            "乗ります"
+          ],
+          "answer": "乗って",
+          "alternatives": [],
+          "explanation": "「〜て」连接先后动作。",
+          "audioText": "電車に乗って、駅で降ります。",
+          "sentenceRuby": "[電車](でんしゃ)に（　）、[駅](えき)で[降](ふ)ります。",
+          "verbRuby": "",
+          "answerRuby": "[乗](の)って",
+          "choicesRuby": [
+            "[乗](の)って",
+            "[乗](の)る",
+            "[乗](の)った",
+            "[乗](の)ります"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "地図を見（　）歩きます。",
+          "choices": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ],
+          "answer": "ながら",
+          "alternatives": [],
+          "explanation": "「〜ながら」表示一边看地图一边走。",
+          "audioText": "地図を見ながら歩きます。",
+          "sentenceRuby": "[地図](ちず)を[見](み)（　）[歩](ある)きます。",
+          "verbRuby": "",
+          "answerRuby": "ながら",
+          "choicesRuby": [
+            "ながら",
+            "たり",
+            "て",
+            "から"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "写真を撮って（　）。",
+          "choices": [
+            "ください",
+            "おきます",
+            "います",
+            "します"
+          ],
+          "answer": "ください",
+          "alternatives": [],
+          "explanation": "请别人拍照用「〜てください」。",
+          "audioText": "写真を撮ってください。",
+          "sentenceRuby": "[写真](しゃしん)を[撮](と)って（　）。",
+          "verbRuby": "",
+          "answerRuby": "ください",
+          "choicesRuby": [
+            "ください",
+            "おきます",
+            "います",
+            "します"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "荷物を忘れて（　）。",
+          "choices": [
+            "しまいました",
+            "います",
+            "しました",
+            "ください"
+          ],
+          "answer": "しまいました",
+          "alternatives": [],
+          "explanation": "「〜てしまう」表示不小心忘了。",
+          "audioText": "荷物を忘れてしまいました。",
+          "sentenceRuby": "[荷物](にもつ)を[忘](わす)れて（　）。",
+          "verbRuby": "",
+          "answerRuby": "しまいました",
+          "choicesRuby": [
+            "しまいました",
+            "います",
+            "しました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "道に（　）。",
+          "choices": [
+            "迷いました",
+            "迷います",
+            "迷って",
+            "迷う"
+          ],
+          "answer": "迷いました",
+          "alternatives": [],
+          "explanation": "迷路，用礼貌体过去形。",
+          "audioText": "道に迷いました。",
+          "sentenceRuby": "[道](みち)に（　）。",
+          "verbRuby": "",
+          "answerRuby": "[迷](まよ)いました",
+          "choicesRuby": [
+            "[迷](まよ)いました",
+            "[迷](まよ)います",
+            "[迷](まよ)って",
+            "[迷](まよ)う"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "お土産を買う（　）です。",
+          "choices": [
+            "つもり",
+            "つもりだ",
+            "つもりに",
+            "つもりで"
+          ],
+          "answer": "つもり",
+          "alternatives": [],
+          "explanation": "「〜つもりだ」表示打算。",
+          "audioText": "お土産を買うつもりです。",
+          "sentenceRuby": "[お土産](おみやげ)を[買](か)う（　）です。",
+          "verbRuby": "",
+          "answerRuby": "つもり",
+          "choicesRuby": [
+            "つもり",
+            "つもりだ",
+            "つもりに",
+            "つもりで"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "早く（　）ほうがいいです。",
+          "choices": [
+            "行った",
+            "行く",
+            "行って",
+            "行きます"
+          ],
+          "answer": "行った",
+          "alternatives": [],
+          "explanation": "「〜たほうがいい」表示建议。",
+          "audioText": "早く行ったほうがいいです。",
+          "sentenceRuby": "[早](はや)く（　）ほうがいいです。",
+          "verbRuby": "",
+          "answerRuby": "[行](い)った",
+          "choicesRuby": [
+            "[行](い)った",
+            "[行](い)く",
+            "[行](い)って",
+            "[行](い)きます"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "予約をキャンセルしなければ（　）。",
+          "choices": [
+            "なりません",
+            "なりました",
+            "ないです",
+            "いけません"
+          ],
+          "answer": "なりません",
+          "alternatives": [],
+          "explanation": "「〜なければならない」表示必须。",
+          "audioText": "予約をキャンセルしなければなりません。",
+          "sentenceRuby": "[予約](よやく)をキャンセルしなければ（　）。",
+          "verbRuby": "",
+          "answerRuby": "なりません",
+          "choicesRuby": [
+            "なりません",
+            "なりました",
+            "ないです",
+            "いけません"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "ガイドさんが案内して（　）。",
+          "choices": [
+            "くれました",
+            "もらいました",
+            "あげました",
+            "ください"
+          ],
+          "answer": "くれました",
+          "alternatives": [],
+          "explanation": "导游为我方带路，用「〜てくれる」。",
+          "audioText": "ガイドさんが案内してくれました。",
+          "sentenceRuby": "ガイドさんが[案内](あんない)して（　）。",
+          "verbRuby": "",
+          "answerRuby": "くれました",
+          "choicesRuby": [
+            "くれました",
+            "もらいました",
+            "あげました",
+            "ください"
+          ]
+        },
+        {
+          "kind": "context_choice",
+          "prompt": "选择符合主题语境和动词语法的正确表达。",
+          "sentence": "次のバスに（　）でしょう。",
+          "choices": [
+            "乗れる",
+            "乗って",
+            "乗った",
+            "乗ります"
+          ],
+          "answer": "乗れる",
+          "alternatives": [],
+          "explanation": "可能形＋でしょう表示推测。",
+          "audioText": "次のバスに乗れるでしょう。",
+          "sentenceRuby": "[次](つぎ)のバスに（　）でしょう。",
+          "verbRuby": "",
+          "answerRuby": "[乗](の)れる",
+          "choicesRuby": [
+            "[乗](の)れる",
+            "[乗](の)って",
+            "[乗](の)った",
+            "[乗](の)ります"
+          ]
+        }
+      ]
+    }
+  ]
+}

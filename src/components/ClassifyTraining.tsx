@@ -9,7 +9,7 @@ import {
   type ClassifyQuestion,
 } from "../quiz/classification";
 import { recordCheckin } from "../storage/checkins";
-import { recordExtraXp } from "../storage/deviceStats";
+import { recordExtraXp, recordModeContribution } from "../storage/deviceStats";
 import {
   applyClassifySession,
   applyClassifyToProgress,
@@ -91,6 +91,7 @@ export default function ClassifyTraining({
     saveProgress(applyClassifyToProgress(progress, summary));
     // XP 只累加到设备贡献值，使分类训练的 50% XP 也能随同步计入排行榜
     recordExtraXp(xpForClassifySession(summary));
+    recordModeContribution("classify", summary);
     recordCheckin(toLocalDate(endedAt));
     playSound("complete", progress.soundVolume);
   }, [round]);

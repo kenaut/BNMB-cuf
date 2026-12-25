@@ -35,6 +35,8 @@ export async function handleSyncGet(request: Request, env: Env): Promise<Respons
       xpDaily: baseline.xpDaily,
       forms: baseline.forms,
       verbs: baseline.verbs,
+      classify: baseline.classify,
+      grammar: baseline.grammar,
     },
   });
 }

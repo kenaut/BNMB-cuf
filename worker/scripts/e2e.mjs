@@ -627,7 +627,172 @@ async function main() {
   const reuploadAfterReplace = await putSnapshot(cookieA, deviceA, replaceSnapshot);
   ok("覆盖后再次普通同步不重复计数", reuploadAfterReplace.data.snapshot.stats.totalQuestions === 5);
 
-  // 17. 清理测试账号（用户 A）
+  // 17. 形辩 / 语法活用 / 当前教材同步（多设备增量、删除墓碑、设置回传）
+  const currentBook = {
+    id: "stdjp-v2-beginner-upper",
+    title: "新标日初级上册动词语法",
+    level: "N5",
+    description: "test",
+    chapterCount: 6,
+    questionCount: 53,
+  };
+  const grammarQuestion = {
+    id: "n5-1-q01",
+    setId: "n5-1",
+    kind: "conjugation_fill",
+    prompt: "根据目标语法，将指定动词转换为正确形式。",
+    sentence: "毎日日本語を（　）。",
+    verb: "書く",
+    targetForm: "ます形",
+    choices: [],
+    answer: "書きます",
+    alternatives: ["かきます"],
+    explanation: "五段动词ます形。",
+    audioText: "毎日日本語を書きます。",
+    sentenceRuby: "[毎日](まいにち)[日本語](にほんご)を（　）。",
+    choicesRuby: [],
+    answerRuby: "[書](か)きます",
+    verbRuby: "[書](か)く",
+    sortOrder: 1,
+  };
+  const extraSnapshot = makeSnapshot({
+    totalQuestions: 5,
+    correctAnswers: 4,
+    xp: 60,
+    settingsUpdatedAt: 5_000_000,
+    theme: "light",
+  });
+  extraSnapshot.settings.data.grammarCurrentBook = currentBook;
+  extraSnapshot.classifyProgress = {
+    totalQuestions: 6,
+    correctAnswers: 5,
+    totalSessions: 1,
+    totalElapsedMs: 12_000,
+    recentResults: [
+      {
+        id: "cls-1",
+        kind: "classification",
+        date: "2026-12-20 10:00",
+        totalQuestions: 6,
+        correctAnswers: 5,
+        accuracy: 5 / 6,
+        elapsedMs: 12_000,
+      },
+    ],
+  };
+  extraSnapshot.classifyWrongBook = [{ verbId: "taberu", wrongCount: 2, lastWrongAt: 1000 }];
+  extraSnapshot.classifyWrongBookDeleted = { iku: 500 };
+  extraSnapshot.grammarProgress = {
+    totalQuestions: 4,
+    correctAnswers: 3,
+    totalSessions: 1,
+    totalElapsedMs: 9_000,
+    recentResults: [
+      {
+        id: "grm-1",
+        kind: "grammar",
+        setId: "n5-1",
+        setTitle: "ます形",
+        date: "2026-12-20 10:00",
+        totalQuestions: 4,
+        correctAnswers: 3,
+        accuracy: 0.75,
+        elapsedMs: 9_000,
+      },
+    ],
+  };
+  extraSnapshot.grammarWrongBook = [
+    { question: grammarQuestion, setTitle: "ます形", wrongCount: 1, lastWrongAt: 1100 },
+  ];
+  extraSnapshot.grammarWrongBookDeleted = { "n5-1-q02": 600 };
+
+  const extraUpload = await putSnapshot(cookieA, deviceA, extraSnapshot);
+  ok("形辩 / 活用 / 当前教材上传成功", extraUpload.status === 200, extraUpload.data);
+  ok(
+    "当前教材完整往返",
+    JSON.stringify(extraUpload.data.snapshot.settings.data.grammarCurrentBook) === JSON.stringify(currentBook),
+  );
+  ok("形辩统计与记录写入", extraUpload.data.snapshot.classifyProgress?.totalQuestions === 6);
+  ok("语法活用统计与记录写入", extraUpload.data.snapshot.grammarProgress?.totalQuestions === 4);
+  ok("形辩错题与墓碑写入", extraUpload.data.snapshot.classifyWrongBook?.[0]?.verbId === "taberu" && extraUpload.data.snapshot.classifyWrongBookDeleted?.iku === 500);
+  ok("语法错题与墓碑写入（含振假名）", extraUpload.data.snapshot.grammarWrongBook?.[0]?.question?.answerRuby === "[書](か)きます" && extraUpload.data.snapshot.grammarWrongBookDeleted?.["n5-1-q02"] === 600);
+  ok("新增同步字段仍排除 TTS 密钥", !JSON.stringify(extraUpload.data.snapshot).includes("sk-should-never-sync"));
+  ok("下载快照与上传结果一致", JSON.stringify((await call("/api/sync", { cookie: cookieA })).data.snapshot.classifyProgress) === JSON.stringify(extraUpload.data.snapshot.classifyProgress));
+
+  const extraBaseline = await call(`/api/sync?deviceId=${deviceA}`, { cookie: cookieA });
+  ok("设备基线包含形辩 / 活用累计值", extraBaseline.data.deviceBaseline?.classify?.totalQuestions === 6 && extraBaseline.data.deviceBaseline?.grammar?.totalQuestions === 4, extraBaseline.data.deviceBaseline);
+
+  const deviceBExtra = makeSnapshot({
+    totalQuestions: 5,
+    correctAnswers: 4,
+    xp: 60,
+    settingsUpdatedAt: 5_000_000,
+    theme: "light",
+  });
+  deviceBExtra.classifyProgress = {
+    totalQuestions: 3,
+    correctAnswers: 3,
+    totalSessions: 1,
+    totalElapsedMs: 8_000,
+    recentResults: [],
+  };
+  deviceBExtra.grammarProgress = {
+    totalQuestions: 2,
+    correctAnswers: 2,
+    totalSessions: 1,
+    totalElapsedMs: 7_000,
+    recentResults: [],
+  };
+  const deviceBFirst = await putSnapshot(cookieA, deviceA2, deviceBExtra);
+  ok("第二设备首次上报形辩 / 活用累加到云端", deviceBFirst.data.snapshot.classifyProgress?.totalQuestions === 9 && deviceBFirst.data.snapshot.grammarProgress?.totalQuestions === 6, {
+    classify: deviceBFirst.data.snapshot.classifyProgress,
+    grammar: deviceBFirst.data.snapshot.grammarProgress,
+  });
+  deviceBExtra.classifyProgress = {
+    totalQuestions: 9,
+    correctAnswers: 8,
+    totalSessions: 2,
+    totalElapsedMs: 20_000,
+    recentResults: [
+      {
+        id: "cls-2",
+        kind: "classification",
+        date: "2026-12-21 10:00",
+        totalQuestions: 3,
+        correctAnswers: 3,
+        accuracy: 1,
+        elapsedMs: 8_000,
+      },
+    ],
+  };
+  deviceBExtra.grammarProgress = {
+    totalQuestions: 7,
+    correctAnswers: 6,
+    totalSessions: 2,
+    totalElapsedMs: 16_000,
+    recentResults: [],
+  };
+  const deviceBExtraUpload = await putSnapshot(cookieA, deviceA2, deviceBExtra);
+  ok(
+    "第二设备形辩 / 活用增量累加，不重复计数",
+    deviceBExtraUpload.data.snapshot.classifyProgress?.totalQuestions === 15 &&
+      deviceBExtraUpload.data.snapshot.grammarProgress?.totalQuestions === 11,
+    {
+      classify: deviceBExtraUpload.data.snapshot.classifyProgress,
+      grammar: deviceBExtraUpload.data.snapshot.grammarProgress,
+    },
+  );
+
+  const extraDeleteSnapshot = JSON.parse(JSON.stringify(extraSnapshot));
+  extraDeleteSnapshot.classifyWrongBook = [{ verbId: "iku", wrongCount: 1, lastWrongAt: 2000 }];
+  extraDeleteSnapshot.classifyWrongBookDeleted = { taberu: 1500 };
+  extraDeleteSnapshot.grammarWrongBook = [];
+  extraDeleteSnapshot.grammarWrongBookDeleted = { "n5-1-q01": 1500, "n5-1-q02": 600 };
+  const extraDeletedWrong = await putSnapshot(cookieA, deviceA, extraDeleteSnapshot);
+  ok("形辩错题删除墓碑生效且再次答错可恢复", extraDeletedWrong.data.snapshot.classifyWrongBook?.length === 1 && extraDeletedWrong.data.snapshot.classifyWrongBook[0].verbId === "iku", extraDeletedWrong.data.snapshot.classifyWrongBook);
+  ok("语法错题删除墓碑生效", extraDeletedWrong.data.snapshot.grammarWrongBook?.length === 0 && extraDeletedWrong.data.snapshot.grammarWrongBookDeleted?.["n5-1-q01"] === 1500);
+
+  // 18. 清理测试账号（用户 A）
   const deletedA = await call("/api/auth/account", {
     method: "DELETE",
     body: { password: NEW_PASSWORD_A },

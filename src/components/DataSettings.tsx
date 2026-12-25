@@ -14,15 +14,16 @@ import {
 } from "../storage/classifyProgress";
 import {
   clearClassifyWrongBook,
-  loadClassifyWrongEntries,
+  loadClassifyWrongBook,
 } from "../storage/classifyWrongbook";
+import { clearCurrentBook, loadCurrentBook } from "../storage/grammarCurrentBook";
 import {
   clearGrammarProgress,
   loadGrammarProgress,
 } from "../storage/grammarProgress";
 import {
   clearGrammarWrongBook,
-  loadGrammarWrongEntries,
+  loadGrammarWrongBook,
 } from "../storage/grammarWrongbook";
 import { clearGrammarCache } from "../grammar/cache";
 
@@ -41,9 +42,12 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
             loadProgress(),
             loadWrongBook(),
             loadClassifyProgress(),
-            loadClassifyWrongEntries(),
+            loadClassifyWrongBook().entries,
             loadGrammarProgress(),
-            loadGrammarWrongEntries(),
+            loadGrammarWrongBook().entries,
+            loadClassifyWrongBook().deleted,
+            loadGrammarWrongBook().deleted,
+            loadCurrentBook(),
           ),
         ],
         {
@@ -94,6 +98,7 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
     clearClassifyWrongBook();
     clearGrammarProgress();
     clearGrammarWrongBook();
+    clearCurrentBook();
     // 语法题库属于可重新下载的缓存，一并清理
     clearGrammarCache();
     setStatus({ type: "ok", text: "已清除全部学习数据。" });

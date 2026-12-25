@@ -4,7 +4,6 @@ import {
   GRAMMAR_KIND_LABELS,
   checkGrammarAnswer,
   isChoiceQuestion,
-  normalizeGrammarAnswer,
   type GrammarQuestion,
 } from "../grammar/types";
 import { loadProgress } from "../storage/persistence";
@@ -47,8 +46,7 @@ function buildHints(question: GrammarQuestion): string[] {
   if (isChoiceQuestion(question.kind)) {
     hints.push("先看句子的主语与助词，判断动作方向，再用排除法。");
   } else {
-    // 输入类题目给出首字与长度，帮助回忆但保留思考空间
-    hints.push(`答案以「${question.answer.slice(0, 1)}」开头，共 ${question.answer.length} 个字符。`);
+    hints.push("可写汉字或对应假名，句末标点可省略。");
   }
   switch (question.kind) {
     case "context_choice":
@@ -136,10 +134,7 @@ export default function GrammarQuestionCard({
   const choose = (option: string) => {
     if (judged) return;
     setSelected(option);
-    judge(
-      normalizeGrammarAnswer(option) === normalizeGrammarAnswer(question.answer),
-      option,
-    );
+    judge(checkGrammarAnswer(option, question), option);
   };
 
   /** 看答案：直接判定为答错（计入正确率与错题本），并高亮正确答案 */
@@ -249,7 +244,7 @@ export default function GrammarQuestionCard({
       {choice ? (
         <div className="choice-grid">
           {question.choices.map((option, index) => {
-            const isAnswer = normalizeGrammarAnswer(option) === normalizeGrammarAnswer(question.answer);
+            const isAnswer = checkGrammarAnswer(option, question);
             const isPicked = selected === option;
             let bg = "var(--surface)";
             let border = "var(--border)";
