@@ -19,6 +19,8 @@ export interface PublicUser {
   totalSessions: number;
   /** 累计 XP，用于公开显示与排行榜 */
   xp: number;
+  /** 云端权威にま币余额（仅从 user_wallets 读取） */
+  balance: number;
   /** 正确率（0~100 的整数） */
   accuracy: number;
   /** 连续学习天数 */
@@ -57,6 +59,7 @@ interface UserRow {
   correct_answers: number | null;
   total_sessions: number | null;
   xp: number | null;
+  balance: number | null;
   streak_current: number | null;
   streak_longest: number | null;
   joined_at: number;
@@ -97,6 +100,7 @@ const USER_COLUMNS = `
          st.correct_answers AS correct_answers,
          st.total_sessions AS total_sessions,
          st.xp AS xp,
+         COALESCE(w.balance, 0) AS balance,
          st.streak_current AS streak_current,
          st.streak_longest AS streak_longest,
          u.created_at AS joined_at`;
@@ -104,7 +108,8 @@ const USER_COLUMNS = `
 const USER_FROM = `
   FROM users u
   LEFT JOIN user_settings s ON s.user_id = u.id
-  LEFT JOIN user_stats st ON st.user_id = u.id`;
+  LEFT JOIN user_stats st ON st.user_id = u.id
+  LEFT JOIN user_wallets w ON w.user_id = u.id`;
 
 const USER_SELECT = `SELECT ${USER_COLUMNS} ${USER_FROM}`;
 
@@ -130,6 +135,7 @@ function toPublicUser(
     correctAnswers,
     totalSessions: row.total_sessions ?? 0,
     xp: row.xp ?? 0,
+    balance: row.balance ?? 0,
     accuracy: totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0,
     streak: { current: row.streak_current ?? 0, longest: row.streak_longest ?? 0 },
     joinedAt: row.joined_at,

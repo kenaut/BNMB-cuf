@@ -1,5 +1,6 @@
 import type { Env } from "../types";
 import { parseSensitiveWords } from "../lib/sensitive";
+import { streakFromCheckins } from "../routes/economy";
 import { mergeRecent, mergeStreak, mergeWrongBook } from "./merge";
 import {
   defaultSettings,
@@ -680,13 +681,22 @@ export async function mergeAndSave(
     ...delta,
     correctAnswers: Math.min(delta.correctAnswers, delta.totalQuestions),
   };
+  // 有补签记录时，连胜以服务端 checkins 派生值为准，防止旧客户端快照回滚补签结果
+  const hasRepairs = await env.DB.prepare(
+    "SELECT 1 FROM checkin_repairs WHERE user_id = ? LIMIT 1",
+  )
+    .bind(userId)
+    .first();
+  const streak = hasRepairs
+    ? streakFromCheckins(current.checkins)
+    : mergeStreak(current.stats.streak, incoming.stats.streak);
   const stats = {
     totalQuestions: current.stats.totalQuestions + countedDelta.totalQuestions,
     correctAnswers: current.stats.correctAnswers + countedDelta.correctAnswers,
     totalSessions: current.stats.totalSessions + countedDelta.totalSessions,
     totalElapsedMs: current.stats.totalElapsedMs + countedDelta.totalElapsedMs,
     xp: current.stats.xp + countedDelta.xp,
-    streak: mergeStreak(current.stats.streak, incoming.stats.streak),
+    streak,
     updatedAt: current.stats.updatedAt,
   };
   const statsChanged =
@@ -958,6 +968,22 @@ export async function replaceAndSave(
   const now = Date.now();
   const currentExtra = await loadExtraState(env, userId);
   const extra = replaceExtraState(currentExtra, deviceId, incoming);
+  // 有补签记录时，保留服务端签到与派生连胜，避免「保留本地」覆盖已付费补签
+  const [repairRow, checkinRows] = await Promise.all([
+    env.DB.prepare("SELECT 1 FROM checkin_repairs WHERE user_id = ? LIMIT 1")
+      .bind(userId)
+      .first(),
+    env.DB.prepare("SELECT study_date FROM checkins WHERE user_id = ? ORDER BY study_date")
+      .bind(userId)
+      .all<{ study_date: string }>(),
+  ]);
+  const serverCheckins = (checkinRows.results ?? []).map((r) => r.study_date);
+  const effectiveCheckins = repairRow
+    ? [...new Set([...incoming.checkins, ...serverCheckins])].sort()
+    : [...new Set(incoming.checkins)].sort();
+  const effectiveStreak = repairRow
+    ? streakFromCheckins(effectiveCheckins)
+    : incoming.stats.streak;
   const statements: D1PreparedStatement[] = [];
 
   // 设置：直接覆盖
@@ -992,9 +1018,9 @@ export async function replaceAndSave(
       incoming.stats.totalSessions,
       incoming.stats.totalElapsedMs,
       incoming.stats.xp,
-      incoming.stats.streak.current,
-      incoming.stats.streak.longest,
-      incoming.stats.streak.lastStudyDate,
+      effectiveStreak.current,
+      effectiveStreak.longest,
+      effectiveStreak.lastStudyDate,
       now,
     ),
   );
@@ -1020,7 +1046,7 @@ export async function replaceAndSave(
   }
 
   // 签到 / 最近成绩：先清空该用户，再按上传值重建（签到去重排序）
-  const checkins = [...new Set(incoming.checkins)].sort();
+  const checkins = effectiveCheckins;
   statements.push(env.DB.prepare("DELETE FROM checkins WHERE user_id = ?").bind(userId));
   for (const date of checkins) {
     statements.push(
@@ -1140,7 +1166,7 @@ export async function replaceAndSave(
   return {
     version: 1,
     settings: incoming.settings,
-    stats: { ...incoming.stats, updatedAt: now },
+    stats: { ...incoming.stats, streak: effectiveStreak, updatedAt: now },
     forms: incoming.forms,
     verbs: incoming.verbs,
     checkins,

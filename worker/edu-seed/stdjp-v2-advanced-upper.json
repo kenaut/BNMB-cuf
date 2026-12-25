@@ -8,7 +8,7 @@
       "summary": "对应第二版高级上册动词语法：高级书面表达：抑制不住的情感、仿佛……的样子与被迫的结果。",
       "sortOrder": 1,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -30,7 +30,8 @@
             "ざるを[得](え)なかった",
             "かねなかった",
             "つつあった"
-          ]
+          ],
+          "translation": "看了那部电影，忍不住（　）。"
         },
         {
           "kind": "context_choice",
@@ -52,11 +53,12 @@
             "まじき",
             "ずにはいられない",
             "を[余儀](よぎ)なくされる"
-          ]
+          ],
+          "translation": "他一副马上就要哭出来（　）的表情。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "その話を聞いて、（　）ずにはいられなかった。",
           "verb": "笑う",
           "targetForm": "ずにはいられない",
@@ -69,11 +71,12 @@
           "sentenceRuby": "その[話](はなし)を[聞](き)いて、（　）ずにはいられなかった。",
           "verbRuby": "[笑](わら)う",
           "answerRuby": "[笑](わら)わ",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "听了那句话，忍不住（　）。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "それは社会人として（　）まじき行為だ。",
           "verb": "許す",
           "targetForm": "まじき",
@@ -86,11 +89,12 @@
           "sentenceRuby": "それは[社会](しゃかい)[人](じん)として（　）まじき[行為](こうい)だ。",
           "verbRuby": "[許](ゆる)す",
           "answerRuby": "[許](ゆる)す",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "那作为社会人是不该（　）的行为。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "彼の話を聞いて笑う。",
           "targetForm": "～ずにはいられなかった",
           "answer": "彼の話を聞いて笑わずにはいられなかった。",
@@ -102,11 +106,12 @@
           "sentenceRuby": "[彼](かれ)の[話](はなし)を[聞](き)いて[笑](わら)う。",
           "verbRuby": "",
           "answerRuby": "[彼](かれ)の[話](はなし)を[聞](き)いて[笑](わら)わずにはいられなかった。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "听了他的话笑了。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "台風で工事を中止する。",
           "targetForm": "～を余儀なくされる",
           "answer": "台風で工事の中止を余儀なくされた。",
@@ -118,7 +123,8 @@
           "sentenceRuby": "[台風](たいふう)で[工事](こうじ)を[中止](ちゅうし)する。",
           "verbRuby": "",
           "answerRuby": "[台風](たいふう)で[工事](こうじ)の[中止](ちゅうし)を[余儀](よぎ)なくされた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "因台风停工。"
         },
         {
           "kind": "error_find",
@@ -140,7 +146,8 @@
             "ありまじき",
             "[行動](こうどう)だ",
             "。"
-          ]
+          ],
+          "translation": "这是学生不该有的行为。"
         },
         {
           "kind": "error_find",
@@ -162,11 +169,12 @@
             "しないずには",
             "いられなかった",
             "。"
-          ]
+          ],
+          "translation": "不得不感动。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "彼が転びます。＋ 笑います。",
           "targetForm": "～ずにはいられない",
           "answer": "彼が転ぶのを見て、笑わずにはいられなかった。",
@@ -178,11 +186,12 @@
           "sentenceRuby": "[彼](かれ)が[転](ころ)びます。＋ [笑](わら)います。",
           "verbRuby": "",
           "answerRuby": "[彼](かれ)が[転](ころ)ぶのを[見](み)て、[笑](わら)わずにはいられなかった。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "他摔倒了。＋ 笑了。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "台風が来ます。＋ 工事を中止します。",
           "targetForm": "～を余儀なくされる",
           "answer": "台風のため工事の中止を余儀なくされた。",
@@ -194,7 +203,8 @@
           "sentenceRuby": "[台風](たいふう)が[来](き)ます。＋ [工事](こうじ)を[中止](ちゅうし)します。",
           "verbRuby": "",
           "answerRuby": "[台風](たいふう)のため[工事](こうじ)の[中止](ちゅうし)を[余儀](よぎ)なくされた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "台风要来。＋ 停工。"
         }
       ]
     },
@@ -206,7 +216,7 @@
       "summary": "对应第二版高级上册动词语法：表示最终结果、争论焦点与时间空间跨度的书面语表达。",
       "sortOrder": 2,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -228,7 +238,8 @@
             "をめぐった",
             "にわたった",
             "に[応](おう)じた"
-          ]
+          ],
+          "translation": "经过长时间商谈，终于（　）共识。"
         },
         {
           "kind": "context_choice",
@@ -250,11 +261,12 @@
             "にわたって",
             "に[至](いた)って",
             "に[伴](ともな)って"
-          ]
+          ],
+          "translation": "关于新法律，出现了各种意见。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "工事は10年に（　）行われた。",
           "verb": "わたる",
           "targetForm": "にわたって",
@@ -267,11 +279,12 @@
           "sentenceRuby": "[工事](こうじ)は10[年](ねん)に（　）[行](おこな)われた。",
           "verbRuby": "わたる",
           "answerRuby": "わたって",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "工程跨越10年（　）进行。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "調査は3年に（　）及んだ。",
           "verb": "及ぶ",
           "targetForm": "に及ぶ",
@@ -284,11 +297,12 @@
           "sentenceRuby": "[調査](ちょうさ)は3[年](ねん)に（　）[及](およ)んだ。",
           "verbRuby": "[及](およ)ぶ",
           "answerRuby": "[及](およ)んだ",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "调查（　）持续了三年。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "長い討論の末、合意しました。",
           "targetForm": "～に至る",
           "answer": "長い討論の末、合意に至った。",
@@ -299,7 +313,8 @@
           "sentenceRuby": "[長](なが)い[討論](とうろん)の[末](すえ)、[合意](ごうい)しました。",
           "verbRuby": "",
           "answerRuby": "[長](なが)い[討論](とうろん)の[末](すえ)、[合意](ごうい)に[至](いた)った。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "经过长时间讨论，达成了共识。"
         },
         {
           "kind": "error_find",
@@ -321,11 +336,12 @@
             "にわたって",
             "[意見](いけん)を[求](もと)めた",
             "。"
-          ]
+          ],
+          "translation": "就新制度广泛征求了意见。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "新しい計画があります。＋ 住民の意見が分かれました。",
           "targetForm": "～をめぐって",
           "answer": "新しい計画をめぐって、住民の意見が分かれた。",
@@ -337,7 +353,8 @@
           "sentenceRuby": "[新](あたら)しい[計画](けいかく)があります。＋ [住民](じゅうみん)の[意見](いけん)が[分](わ)かれました。",
           "verbRuby": "",
           "answerRuby": "[新](あたら)しい[計画](けいかく)をめぐって、[住民](じゅうみん)の[意見](いけん)が[分](わ)かれた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "有了新计划。＋ 居民意见分歧。"
         }
       ]
     },
@@ -349,7 +366,7 @@
       "summary": "〜んばかり、〜を余儀なくされる、〜に至る、〜べく、〜んがため、〜ずにはおかない等高级表达。",
       "sortOrder": 3,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -373,7 +390,8 @@
             "ばかりです",
             "ばかりに",
             "ばかりで"
-          ]
+          ],
+          "translation": "他几乎要（　）。"
         },
         {
           "kind": "context_choice",
@@ -397,7 +415,8 @@
             "されました",
             "を余儀なくしました",
             "を余儀なくされます"
-          ]
+          ],
+          "translation": "因事故不得不（　）计划。"
         },
         {
           "kind": "context_choice",
@@ -421,7 +440,8 @@
             "[至](いた)ります",
             "[至](いた)った",
             "[至](いた)る"
-          ]
+          ],
+          "translation": "调查结果查明新事实，发展（　）。"
         }
       ]
     }

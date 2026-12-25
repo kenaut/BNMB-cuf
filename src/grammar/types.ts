@@ -79,6 +79,8 @@ export interface GrammarQuestion {
   answer: string;
   /** 其他可接受的等价答案（假名写法等） */
   alternatives: string[];
+  /** 句子中文意思（不泄露填空答案） */
+  translation?: string;
   /** 解析 */
   explanation: string;
   /** TTS 朗读文本 */

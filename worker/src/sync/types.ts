@@ -40,6 +40,7 @@ export interface SettingsData {
     showFormLabel: boolean;
     showVerbType: boolean;
     showSpecialTag: boolean;
+    showGrammarTranslation: boolean;
   };
   practiceMode?: "adventure" | "free";
   theme: "system" | "light" | "dark";
@@ -174,8 +175,9 @@ export interface GrammarQuestionData {
   choices: string[];
   answer: string;
   alternatives: string[];
-  explanation: string;
-  audioText: string;
+    translation?: string;
+    explanation: string;
+    audioText: string;
   sentenceRuby?: string;
   choicesRuby?: string[];
   answerRuby?: string;
@@ -239,6 +241,7 @@ export function defaultSettings(): SettingsData {
       showFormLabel: true,
       showVerbType: true,
       showSpecialTag: true,
+      showGrammarTranslation: true,
     },
     theme: "system",
     soundVolume: 0.6,
@@ -350,6 +353,10 @@ export function parseSettings(
         typeof prefs.showVerbType === "boolean" ? prefs.showVerbType : base.preferences.showVerbType,
       showSpecialTag:
         typeof prefs.showSpecialTag === "boolean" ? prefs.showSpecialTag : base.preferences.showSpecialTag,
+      showGrammarTranslation:
+        typeof prefs.showGrammarTranslation === "boolean"
+          ? prefs.showGrammarTranslation
+          : base.preferences.showGrammarTranslation,
     },
     ...(raw.practiceMode === "adventure" || raw.practiceMode === "free"
       ? { practiceMode: raw.practiceMode }
@@ -655,6 +662,9 @@ function parseGrammarQuestion(raw: unknown): GrammarQuestionData | null {
     choices: parseStringList(raw.choices, 12, 500),
     answer,
     alternatives: parseStringList(raw.alternatives, 20, 500),
+    ...(typeof raw.translation === "string"
+      ? { translation: raw.translation.slice(0, 1000) }
+      : {}),
     explanation: boundedText(raw.explanation, 3000),
     audioText: boundedText(raw.audioText, 4000),
     ...(typeof raw.sentenceRuby === "string" ? { sentenceRuby: raw.sentenceRuby.slice(0, 4000) } : {}),

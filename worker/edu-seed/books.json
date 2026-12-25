@@ -7,7 +7,7 @@
       "description": "从ます形到意向形，打牢动词活用与最基础的句型接续。",
       "sortOrder": 1,
       "free": 1,
-      "version": 2
+      "version": 4
     },
     {
       "id": "bnmb-n4",
@@ -16,7 +16,7 @@
       "description": "受身、使役、条件形、可能形与「てある／ておく／てしまう」等补助动词表达。",
       "sortOrder": 2,
       "free": 1,
-      "version": 2
+      "version": 4
     },
     {
       "id": "bnmb-n3",
@@ -25,7 +25,7 @@
       "description": "「ようにする／ことになる」、授受表现、使役受身与「ばかり／ところ」等中级动词句型。",
       "sortOrder": 3,
       "free": 1,
-      "version": 2
+      "version": 4
     },
     {
       "id": "bnmb-n2",
@@ -34,7 +34,7 @@
       "description": "「ざるを得ない／かねる／つつある」、推断断定与逆接等书面语动词语法。",
       "sortOrder": 4,
       "free": 1,
-      "version": 2
+      "version": 4
     },
     {
       "id": "bnmb-n1",
@@ -43,7 +43,7 @@
       "description": "「ずにはいられない／を余儀なくされる／べく／がたい」等高级动词表达。",
       "sortOrder": 5,
       "free": 1,
-      "version": 2
+      "version": 4
     },
     {
       "id": "stdjp-v2-beginner-upper",
@@ -51,7 +51,7 @@
       "level": "N5",
       "description": "第二版初级上册动词语法：ます形、て形、ない形、た形、辞书形及基础动词句型。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 6
     },
     {
@@ -60,7 +60,7 @@
       "level": "N4",
       "description": "第二版初级下册动词语法：可能形、受身形、使役形、条件形与授受、补助动词表达。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 7
     },
     {
@@ -69,7 +69,7 @@
       "level": "N3",
       "description": "第二版中级上册动词语法：使役受身、条件、授受、补助动词与中级动词句型。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 8
     },
     {
@@ -78,7 +78,7 @@
       "level": "N2",
       "description": "第二版中级下册动词语法：推断、逆接、书面语动词表达与高级接续。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 9
     },
     {
@@ -87,7 +87,7 @@
       "level": "N1",
       "description": "第二版高级上册动词语法：样态、被迫、变化结果、目的等高级动词表达。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 10
     },
     {
@@ -96,7 +96,7 @@
       "level": "N1",
       "description": "第二版高级下册动词语法：逆接、限定、强调、否定义等高级动词表达。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 11
     },
     {
@@ -105,7 +105,7 @@
       "level": "N5",
       "description": "第三版初级上册动词语法：ます形、て形、ない形、た形、辞书形及基础动词句型。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 12
     },
     {
@@ -114,7 +114,7 @@
       "level": "N4",
       "description": "第三版初级下册动词语法：可能形、受身形、使役形、条件形与授受、补助动词表达。",
       "free": 1,
-      "version": 1,
+      "version": 3,
       "sortOrder": 13
     },
     {
@@ -124,7 +124,7 @@
       "description": "初级1动词语法题集：ます形、て形、ない形、た形、辞书形和基础动词句型。",
       "sortOrder": 14,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "minna-v2-beginner-2",
@@ -133,7 +133,7 @@
       "description": "初级2动词语法题集：可能形、受身形、使役形、条件形、授受和补助动词。",
       "sortOrder": 15,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "minna-v2-intermediate-1",
@@ -142,7 +142,7 @@
       "description": "中级1动词语法题集：使役受身、条件、授受、补助动词、推量与中级动词句型。",
       "sortOrder": 16,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "minna-v2-intermediate-2",
@@ -151,7 +151,7 @@
       "description": "中级2动词语法题集：推断、逆接、书面语表达与高级动词接续。",
       "sortOrder": 17,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "wudi-n5",
@@ -160,7 +160,7 @@
       "description": "N5动词语法题集：ます形、て形、ない形、た形、辞书形与基础动词句型。",
       "sortOrder": 18,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "wudi-n4",
@@ -169,7 +169,7 @@
       "description": "N4动词语法题集：可能形、受身形、使役形、条件形、授受和补助动词。",
       "sortOrder": 19,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "wudi-n3",
@@ -178,7 +178,7 @@
       "description": "N3动词语法题集：使役受身、条件、授受、补助动词、推量与中级动词句型。",
       "sortOrder": 20,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "wudi-n2",
@@ -187,7 +187,7 @@
       "description": "N2动词语法题集：推断、逆接、书面语表达与高级动词接续。",
       "sortOrder": 21,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "wudi-n1",
@@ -196,7 +196,7 @@
       "description": "N1动词语法题集：样态、被迫、目的、限定、强调与否定义等高级动词表达。",
       "sortOrder": 22,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "wudi-gaokao",
@@ -205,7 +205,7 @@
       "description": "高考日语动词语法题集：覆盖N5–N2常考动词活用、句型、敬语与书面语表达。",
       "sortOrder": 23,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "lanbao-n5-n4",
@@ -214,7 +214,7 @@
       "description": "N5、N4合订本动词语法题集：基础活用、可能、受身、使役、条件、授受与补助动词。",
       "sortOrder": 24,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "lanbao-n3",
@@ -223,7 +223,7 @@
       "description": "N3动词语法题集：使役受身、条件、授受、补助动词、推量与中级动词句型。",
       "sortOrder": 25,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "lanbao-n2",
@@ -232,7 +232,7 @@
       "description": "N2动词语法题集：推断、逆接、书面语表达与高级动词接续。",
       "sortOrder": 26,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "lanbao-n1",
@@ -241,7 +241,7 @@
       "description": "N1动词语法题集：样态、被迫、目的、限定、强调与否定义等高级动词表达。",
       "sortOrder": 27,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g7",
@@ -250,7 +250,7 @@
       "description": "七年级全一册动词语法题集：ます形、て形、ない形等最基础动词表达。",
       "sortOrder": 29,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g8",
@@ -259,7 +259,7 @@
       "description": "八年级全一册动词语法题集：基础活用巩固、た形、辞书形与可能表达。",
       "sortOrder": 30,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g9",
@@ -268,7 +268,7 @@
       "description": "九年级全一册动词语法题集：受身、使役、条件、授受与补助动词。",
       "sortOrder": 31,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g10-bixiu-1",
@@ -277,7 +277,7 @@
       "description": "高中必修第一册动词语法题集：初中语法复习与中级动词句型衔接。",
       "sortOrder": 32,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g10-bixiu-2",
@@ -286,7 +286,7 @@
       "description": "高中必修第二册动词语法题集：使役受身、条件、授受与补助动词表达。",
       "sortOrder": 33,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g11-bixiu-3",
@@ -295,7 +295,7 @@
       "description": "高中必修第三册动词语法题集：中级动词句型向推断、逆接表达过渡。",
       "sortOrder": 34,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g11-xuanzhe-1",
@@ -304,7 +304,7 @@
       "description": "选择性必修第一册动词语法题集：推断、逆接与书面语动词表达。",
       "sortOrder": 35,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "renjiao-g12-xuanzhe-2",
@@ -313,7 +313,7 @@
       "description": "选择性必修第二册动词语法题集：高级动词表达与高考复习衔接。",
       "sortOrder": 36,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "theme-daily",
@@ -322,7 +322,7 @@
       "description": "起床、饮食、家务、购物、提醒等日常场景中的动词活用与句型。",
       "sortOrder": 37,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "theme-campus",
@@ -331,7 +331,7 @@
       "description": "上课、图书馆、考试、社团和毕业典礼等校园场景中的动词语法。",
       "sortOrder": 38,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "theme-workplace",
@@ -340,7 +340,7 @@
       "description": "会议、报告、接待、邮件和敬语等职场场景中的动词语法。",
       "sortOrder": 39,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "theme-comic",
@@ -349,7 +349,7 @@
       "description": "漫展、同人、Cosplay、排队、拍摄和购买周边场景中的动词语法。",
       "sortOrder": 40,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "theme-concert",
@@ -358,7 +358,7 @@
       "description": "购票、入场、观演、应援、周边和散场场景中的动词语法。",
       "sortOrder": 41,
       "free": 1,
-      "version": 1
+      "version": 3
     },
     {
       "id": "theme-travel",
@@ -367,7 +367,7 @@
       "description": "交通、住宿、问路、拍照、购物和突发情况中的实用动词语法。",
       "sortOrder": 42,
       "free": 1,
-      "version": 1
+      "version": 3
     }
   ]
 }

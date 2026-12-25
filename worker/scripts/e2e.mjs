@@ -7,6 +7,10 @@
  * 只访问本地 Worker 与本地 D1，不触达线上资源。
  */
 import assert from "node:assert/strict";
+import { conjugate } from "../../src/domain/conjugate.ts";
+import verbsData from "../../src/data/verbs.json" with { type: "json" };
+
+const VERB_MAP = new Map(verbsData.verbs.map((v) => [v.id, v]));
 
 const BASE = (process.env.BNMB_API_BASE ?? "http://127.0.0.1:8787").replace(/\/+$/, "");
 const suffix = Math.random().toString(36).slice(2, 8);
@@ -83,6 +87,7 @@ function makeSnapshot({ totalQuestions = 0, correctAnswers = 0, xp = 0, settings
           showFormLabel: false,
           showVerbType: true,
           showSpecialTag: false,
+          showGrammarTranslation: false,
         },
         practiceMode: "free",
         theme,
@@ -181,7 +186,7 @@ async function main() {
     method: "POST",
     body: { username: userA.username.toUpperCase(), password: "AnotherPass1!" },
   });
-  ok("用户名唯一（大小写不敏感）", duplicate.status === 409 && duplicate.data.error === "username_taken");
+  ok("用户名唯一（大小写不敏感）", duplicate.status === 409 && duplicate.data.error === "username_taken", duplicate.data);
 
   // 3b. 注册用户名敏感词过滤（服务端权威防线；词库通过环境变量配置）
   if (sensitiveWord) {
@@ -212,6 +217,7 @@ async function main() {
   ok("签到去重并排序", JSON.stringify(uploaded.data.snapshot.checkins) === JSON.stringify(["2026-11-19", "2026-11-20"]));
   ok("分形态统计写入", uploaded.data.snapshot.forms["te-form"].attempts === 30);
   ok("设置 JSON 写入", uploaded.data.snapshot.settings.data.practiceMode === "free");
+  ok("语法句意偏好写入并回传", uploaded.data.snapshot.settings.data.preferences.showGrammarTranslation === false);
   const uploadedProfile = uploaded.data.snapshot.settings.data.profile;
   ok(
     "个人资料字段完整往返",
@@ -647,6 +653,7 @@ async function main() {
     choices: [],
     answer: "書きます",
     alternatives: ["かきます"],
+    translation: "每天（　）日语。",
     explanation: "五段动词ます形。",
     audioText: "毎日日本語を書きます。",
     sentenceRuby: "[毎日](まいにち)[日本語](にほんご)を（　）。",
@@ -715,7 +722,7 @@ async function main() {
   ok("形辩统计与记录写入", extraUpload.data.snapshot.classifyProgress?.totalQuestions === 6);
   ok("语法活用统计与记录写入", extraUpload.data.snapshot.grammarProgress?.totalQuestions === 4);
   ok("形辩错题与墓碑写入", extraUpload.data.snapshot.classifyWrongBook?.[0]?.verbId === "taberu" && extraUpload.data.snapshot.classifyWrongBookDeleted?.iku === 500);
-  ok("语法错题与墓碑写入（含振假名）", extraUpload.data.snapshot.grammarWrongBook?.[0]?.question?.answerRuby === "[書](か)きます" && extraUpload.data.snapshot.grammarWrongBookDeleted?.["n5-1-q02"] === 600);
+  ok("语法错题与墓碑写入（含振假名、句意）", extraUpload.data.snapshot.grammarWrongBook?.[0]?.question?.answerRuby === "[書](か)きます" && extraUpload.data.snapshot.grammarWrongBook?.[0]?.question?.translation === "每天（　）日语。" && extraUpload.data.snapshot.grammarWrongBookDeleted?.["n5-1-q02"] === 600);
   ok("新增同步字段仍排除 TTS 密钥", !JSON.stringify(extraUpload.data.snapshot).includes("sk-should-never-sync"));
   ok("下载快照与上传结果一致", JSON.stringify((await call("/api/sync", { cookie: cookieA })).data.snapshot.classifyProgress) === JSON.stringify(extraUpload.data.snapshot.classifyProgress));
 
@@ -792,7 +799,70 @@ async function main() {
   ok("形辩错题删除墓碑生效且再次答错可恢复", extraDeletedWrong.data.snapshot.classifyWrongBook?.length === 1 && extraDeletedWrong.data.snapshot.classifyWrongBook[0].verbId === "iku", extraDeletedWrong.data.snapshot.classifyWrongBook);
   ok("语法错题删除墓碑生效", extraDeletedWrong.data.snapshot.grammarWrongBook?.length === 0 && extraDeletedWrong.data.snapshot.grammarWrongBookDeleted?.["n5-1-q01"] === 1500);
 
-  // 18. 清理测试账号（用户 A）
+  // 18. にま币经济系统（云端权威、幂等、兑换、补签挑战）
+  const econ = (path, body) =>
+    call(path, { method: body === undefined ? "GET" : "POST", body, cookie: cookieA });
+  const initialWallet = await econ("/api/economy/wallet");
+  ok("初始钱包余额与库存为 0", initialWallet.status === 200 && initialWallet.data.balance === 0 && (initialWallet.data.inventory.makeup_card ?? 0) === 0, initialWallet.data);
+
+  const evt1 = `evt_${suffix}_1`;
+  const reward1 = await econ("/api/economy/reward", { eventId: evt1, mode: "conjugation", total: 10, correct: 10 });
+  ok("练习奖励按公式发放（10/10 → 35）", reward1.status === 200 && reward1.data.coins === 35 && reward1.data.balance === 35, reward1.data);
+  const reward1Dup = await econ("/api/economy/reward", { eventId: evt1, mode: "conjugation", total: 10, correct: 10 });
+  ok("重复 eventId 不重复发币", reward1Dup.status === 200 && reward1Dup.data.duplicate === true && reward1Dup.data.balance === 35, reward1Dup.data);
+  const concurrentDup = await Promise.all([
+    econ("/api/economy/reward", { eventId: evt1, mode: "conjugation", total: 10, correct: 10 }),
+    econ("/api/economy/reward", { eventId: evt1, mode: "conjugation", total: 10, correct: 10 }),
+  ]);
+  ok("并发重复发币请求幂等", concurrentDup.every((r) => r.status === 200) && (await econ("/api/economy/wallet")).data.balance === 35);
+
+  const poorBuy = await econ("/api/economy/shop/purchase", { itemId: "makeup_card", idempotencyKey: `poor_${suffix}` });
+  ok("余额不足时拒绝兑换", poorBuy.status === 400 && poorBuy.data.error === "insufficient_balance", poorBuy.data);
+
+  const bigReward = await econ("/api/economy/reward", { eventId: `evt_${suffix}_big`, mode: "conjugation", total: 1000, correct: 1000 });
+  ok("大额奖励按服务端公式计算", bigReward.status === 200 && bigReward.data.coins === 2510, bigReward.data);
+  const buyKey = `buy_${suffix}`;
+  const bought = await econ("/api/economy/shop/purchase", { itemId: "makeup_card", idempotencyKey: buyKey });
+  ok("兑换扣 1000 并增加 1 张补签卡", bought.status === 200 && bought.data.balance === bigReward.data.balance - 1000 && bought.data.inventory.makeup_card === 1, bought.data);
+  const boughtDup = await econ("/api/economy/shop/purchase", { itemId: "makeup_card", idempotencyKey: buyKey });
+  ok("重复兑换请求幂等（不重复扣款）", boughtDup.status === 200 && boughtDup.data.balance === bought.data.balance && boughtDup.data.inventory.makeup_card === 1, boughtDup.data);
+
+  const walletAfterBuy = (await econ("/api/economy/wallet")).data;
+  ok("流水记录收入与支出", walletAfterBuy.ledger.some((l) => l.reason === "practice_reward" && l.delta === 2510) && walletAfterBuy.ledger.some((l) => l.reason === "shop_purchase" && l.delta === -1000));
+
+  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  const chFailStart = await econ("/api/economy/repair/challenge", { targetDate: yesterday });
+  ok("发起补签挑战返回 20 题且不含答案", chFailStart.status === 200 && chFailStart.data.items.length === 20 && !("answer" in chFailStart.data.items[0]), chFailStart.data);
+  const chFail = await econ("/api/economy/repair/complete", { challengeId: chFailStart.data.challengeId, answers: new Array(20).fill("wrong-answer") });
+  ok("挑战失败不扣补签卡", chFail.status === 200 && chFail.data.ok === false && chFail.data.reason === "challenge_failed" && (await econ("/api/economy/wallet")).data.inventory.makeup_card === 1, chFail.data);
+
+  const chAbandonStart = await econ("/api/economy/repair/challenge", { targetDate: yesterday });
+  const abandoned = await econ("/api/economy/repair/abandon", { challengeId: chAbandonStart.data.challengeId });
+  ok("中途退出挑战不扣补签卡", abandoned.status === 200 && (await econ("/api/economy/wallet")).data.inventory.makeup_card === 1);
+
+  const chOkStart = await econ("/api/economy/repair/challenge", { targetDate: yesterday });
+  const correctAnswers = chOkStart.data.items.map((item) => {
+    const verb = VERB_MAP.get(item.verbId);
+    return item.direction === "reverse" ? verb.kana : conjugate(verb, item.form).kana;
+  });
+  const chOk = await econ("/api/economy/repair/complete", { challengeId: chOkStart.data.challengeId, answers: correctAnswers });
+  ok("挑战全对后扣 1 张卡并写入补签", chOk.status === 200 && chOk.data.ok === true && chOk.data.inventory.makeup_card === 0 && chOk.data.checkins.includes(yesterday), chOk.data);
+  const walletAfterRepair = (await econ("/api/economy/wallet")).data;
+  ok("补签后余额不变且日历 streak 权威更新", walletAfterRepair.balance === walletAfterBuy.balance && walletAfterRepair.streak.lastStudyDate === yesterday && walletAfterRepair.repairs.some((r) => r.targetDate === yesterday), walletAfterRepair);
+
+  const staleSync = makeSnapshot({ totalQuestions: 5, correctAnswers: 4, xp: 60, settingsUpdatedAt: 5_000_000, theme: "light" });
+  staleSync.stats.streak = { current: 0, longest: 0, lastStudyDate: null };
+  staleSync.checkins = ["2026-11-19"];
+  const afterStaleSync = await putSnapshot(cookieA, deviceA, staleSync);
+  ok("旧客户端同步不会回滚补签 streak", afterStaleSync.data.snapshot.stats.streak.lastStudyDate === yesterday && afterStaleSync.data.snapshot.checkins.includes(yesterday), afterStaleSync.data.snapshot.stats.streak);
+
+  const boardWithBalance = await call("/api/leaderboard?type=xp", { cookie: cookieA });
+  const boardA = boardWithBalance.data.users.find((u) => u.id === userIdA);
+  ok("排行榜展示与钱包一致的云端余额", boardA && boardA.balance === walletAfterRepair.balance, boardA);
+  const profileA = await call(`/api/users/${userIdA}`, { cookie: cookieA });
+  ok("个人主页展示与钱包一致的云端余额", profileA.data.user.balance === walletAfterRepair.balance, profileA.data.user);
+
+  // 19. 清理测试账号（用户 A）
   const deletedA = await call("/api/auth/account", {
     method: "DELETE",
     body: { password: NEW_PASSWORD_A },

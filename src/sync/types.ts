@@ -18,6 +18,7 @@ export interface SettingsData {
     showFormLabel: boolean;
     showVerbType: boolean;
     showSpecialTag: boolean;
+    showGrammarTranslation: boolean;
   };
   practiceMode?: "adventure" | "free";
   theme: "system" | "light" | "dark";

@@ -10,15 +10,26 @@ import FriendsPage from "./components/FriendsPage";
 import LearnHub from "./components/LearnHub";
 import LeaderboardPage from "./components/LeaderboardPage";
 import SettingsScreen, { ModeSelectModal } from "./components/SettingsScreen";
+import ShopPage from "./components/ShopPage";
 import SyncConflictModal from "./components/SyncConflictModal";
 import Training, { type PracticeActivity } from "./training/Training";
 import VerbTable from "./components/VerbTable";
+import { EconomyProvider } from "./economy/EconomyProvider";
 import { loadProgress, saveProgress } from "./storage/persistence";
 import type { PracticeMode } from "./storage/progress";
 import { SyncProvider, useSync } from "./sync/SyncProvider";
 import { useTheme } from "./theme/useTheme";
 
-type Tab = "home" | "learn" | "classify" | "grammar" | "table" | "leaderboard" | "friends" | "settings";
+type Tab =
+  | "home"
+  | "learn"
+  | "classify"
+  | "grammar"
+  | "table"
+  | "leaderboard"
+  | "friends"
+  | "shop"
+  | "settings";
 
 /** 标签页切换时淡出 / 淡入的时长（毫秒） */
 const TAB_FADE_MS = 140;
@@ -33,6 +44,7 @@ const MemoGrammarTraining = memo(GrammarTraining);
 const MemoVerbTable = memo(VerbTable);
 const MemoLeaderboardPage = memo(LeaderboardPage);
 const MemoFriendsPage = memo(FriendsPage);
+const MemoShopPage = memo(ShopPage);
 const MemoSettingsScreen = memo(SettingsScreen);
 
 /** 应用根：登录状态 → 账户模式 → 云同步（本地模式不触发同步） */
@@ -41,7 +53,9 @@ export default function App() {
     <AuthProvider>
       <AccountProvider>
         <SyncProvider>
-          <AppGate />
+          <EconomyProvider>
+            <AppGate />
+          </EconomyProvider>
         </SyncProvider>
       </AccountProvider>
     </AuthProvider>
@@ -197,6 +211,9 @@ function AppShell() {
             <TabButton active={tab === "friends"} onClick={() => switchTab("friends")}>
               好友
             </TabButton>
+            <TabButton active={tab === "shop"} onClick={() => switchTab("shop")}>
+              商城
+            </TabButton>
             <TabButton active={tab === "settings"} onClick={() => switchTab("settings")}>
               设置
             </TabButton>
@@ -255,6 +272,11 @@ function AppShell() {
         {visited.has("friends") && (
           <TabPanel active={tab === "friends"}>
             <MemoFriendsPage />
+          </TabPanel>
+        )}
+        {visited.has("shop") && (
+          <TabPanel active={tab === "shop"}>
+            <MemoShopPage />
           </TabPanel>
         )}
         {visited.has("settings") && (

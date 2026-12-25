@@ -8,6 +8,14 @@ import {
   handleRegister,
 } from "./routes/auth";
 import {
+  handleRepairAbandon,
+  handleRepairComplete,
+  handleRepairStart,
+  handleReward,
+  handleShopPurchase,
+  handleWalletGet,
+} from "./routes/economy";
+import {
   handleGrammarBookList,
   handleGrammarSetDetail,
   handleGrammarSetList,
@@ -142,6 +150,32 @@ async function route(request: Request, env: Env): Promise<Response> {
     if (method === "POST") return handleFollow(request, env, targetId);
     if (method === "DELETE") return handleUnfollow(request, env, targetId);
     return errorJson("method_not_allowed", 405);
+  }
+
+  // にま币经济系统（云端权威）
+  if (path === "/api/economy/wallet") {
+    if (method !== "GET") return errorJson("method_not_allowed", 405);
+    return handleWalletGet(request, env);
+  }
+  if (path === "/api/economy/reward") {
+    if (method !== "POST") return errorJson("method_not_allowed", 405);
+    return handleReward(request, env);
+  }
+  if (path === "/api/economy/shop/purchase") {
+    if (method !== "POST") return errorJson("method_not_allowed", 405);
+    return handleShopPurchase(request, env);
+  }
+  if (path === "/api/economy/repair/challenge") {
+    if (method !== "POST") return errorJson("method_not_allowed", 405);
+    return handleRepairStart(request, env);
+  }
+  if (path === "/api/economy/repair/complete") {
+    if (method !== "POST") return errorJson("method_not_allowed", 405);
+    return handleRepairComplete(request, env);
+  }
+  if (path === "/api/economy/repair/abandon") {
+    if (method !== "POST") return errorJson("method_not_allowed", 405);
+    return handleRepairAbandon(request, env);
   }
 
   return errorJson("not_found", 404);

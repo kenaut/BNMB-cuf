@@ -8,7 +8,7 @@
       "summary": "对应第二版初级下册动词语法：被动态与使役态的构成，以及「～に～られる」「～に～させる」的使用场景。",
       "sortOrder": 1,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -30,7 +30,8 @@
             "ほめた",
             "ほめさせた",
             "ほめている"
-          ]
+          ],
+          "translation": "我的作文被老师（　）。"
         },
         {
           "kind": "context_choice",
@@ -52,11 +53,12 @@
             "[飲](の)んだ",
             "[飲](の)まれた",
             "[飲](の)ませられた"
-          ]
+          ],
+          "translation": "妈妈让弟弟（　）药。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "この本は多くの人に（　）ています。",
           "verb": "読む",
           "targetForm": "受身形",
@@ -69,11 +71,12 @@
           "sentenceRuby": "この[本](ほん)は[多](おお)くの[人](ひと)に（　）ています。",
           "verbRuby": "[読](よ)む",
           "answerRuby": "[読](よ)まれ",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "这本书被很多人（　）。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "先生は学生を事務所に（　）。",
           "verb": "行く",
           "targetForm": "使役形",
@@ -86,11 +89,12 @@
           "sentenceRuby": "[先生](せんせい)は[学生](がくせい)を[事務所](じむしょ)に（　）。",
           "verbRuby": "[行](い)く",
           "answerRuby": "[行](い)かせた",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "老师让学生（　）办公室。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "先生が私を褒める。",
           "targetForm": "受身形",
           "answer": "私は先生に褒められた。",
@@ -101,11 +105,12 @@
           "sentenceRuby": "[先生](せんせい)が[私](わたし)を[褒](ほ)める。",
           "verbRuby": "",
           "answerRuby": "[私](わたし)は[先生](せんせい)に[褒](ほ)められた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "老师表扬我。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "子供が野菜を食べる。",
           "targetForm": "使役形（母は～に～させる）",
           "answer": "母は子供に野菜を食べさせた。",
@@ -117,7 +122,8 @@
           "sentenceRuby": "[子供](こども)が[野菜](やさい)を[食](た)べる。",
           "verbRuby": "",
           "answerRuby": "[母](はは)は[子供](こども)に[野菜](やさい)を[食](た)べさせた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "孩子吃蔬菜。"
         },
         {
           "kind": "error_find",
@@ -139,11 +145,12 @@
             "[友達](ともだち)に",
             "[笑](わら)わられた",
             "。"
-          ]
+          ],
+          "translation": "我被朋友笑了。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "娘がピアノを弾きます。＋ 父が聞きます。",
           "targetForm": "使役形（～に～させる）",
           "answer": "父は娘にピアノを弾かせた。",
@@ -155,7 +162,8 @@
           "sentenceRuby": "[娘](むすめ)がピアノを[弾](はじ)きます。＋ [父](ちち)が[聞](き)きます。",
           "verbRuby": "",
           "answerRuby": "[父](ちち)は[娘](むすめ)にピアノを[弾](ひ)かせた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "女儿弹钢琴。＋ 父亲听。"
         }
       ]
     },
@@ -167,7 +175,7 @@
       "summary": "对应第二版初级下册动词语法：补助动词「～てある」「～ておく」「～てしまう」的意义与接续。",
       "sortOrder": 2,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -189,7 +197,8 @@
             "[開](あ)いて",
             "[開](あ)ける",
             "[開](あ)けた"
-          ]
+          ],
+          "translation": "窗户（　）着。"
         },
         {
           "kind": "context_choice",
@@ -211,11 +220,12 @@
             "コピーする",
             "コピーした",
             "コピーしない"
-          ]
+          ],
+          "translation": "会议前先（　）资料。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "会議の資料はもう（　）あります。",
           "verb": "準備する",
           "targetForm": "てある形",
@@ -228,11 +238,12 @@
           "sentenceRuby": "[会議](かいぎ)の[資料](しりょう)はもう（　）あります。",
           "verbRuby": "[準備](じゅんび)する",
           "answerRuby": "[準備](じゅんび)して",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "会议资料已经（　）好了。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "ケーキを全部（　）。",
           "verb": "食べる",
           "targetForm": "てしまう形（过去式）",
@@ -245,11 +256,12 @@
           "sentenceRuby": "ケーキを[全部](ぜんぶ)（　）。",
           "verbRuby": "[食](た)べる",
           "answerRuby": "[食](た)べてしまった",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "把蛋糕全部（　）了。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "部屋を掃除する。",
           "targetForm": "～ておきます",
           "answer": "部屋を掃除しておきます。",
@@ -261,11 +273,12 @@
           "sentenceRuby": "[部屋](へや)を[掃除](そうじ)する。",
           "verbRuby": "",
           "answerRuby": "[部屋](へや)を[掃除](そうじ)しておきます。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "打扫房间。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "財布をなくす。",
           "targetForm": "～てしまいました",
           "answer": "財布をなくしてしまいました。",
@@ -277,7 +290,8 @@
           "sentenceRuby": "[財布](さいふ)をなくす。",
           "verbRuby": "",
           "answerRuby": "[財布](さいふ)をなくしてしまいました。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "弄丢钱包。"
         },
         {
           "kind": "error_find",
@@ -299,11 +313,12 @@
             "[開](あ)いて",
             "あります",
             "。"
-          ]
+          ],
+          "translation": "窗户开着。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "財布を落とします。＋ 困りました。",
           "targetForm": "～てしまう",
           "answer": "財布を落としてしまって困った。",
@@ -315,7 +330,8 @@
           "sentenceRuby": "[財布](さいふ)を[落](お)とします。＋ [困](こま)りました。",
           "verbRuby": "",
           "answerRuby": "[財布](さいふ)を[落](お)としてしまって[困](こま)った。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "掉了钱包。＋ 很困扰。"
         }
       ]
     },
@@ -327,7 +343,7 @@
       "summary": "对应第二版初级下册动词语法：四种条件表达的接续与语感差异，以及动词的ば形、たら形变化。",
       "sortOrder": 3,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -349,11 +365,12 @@
             "[行](い)くと",
             "[行](い)けば",
             "[行](い)ったら"
-          ]
+          ],
+          "translation": "去日本（　），秋天最好。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "時間が（　）ば、行きます。",
           "verb": "ある",
           "targetForm": "ば形",
@@ -366,11 +383,12 @@
           "sentenceRuby": "[時間](じかん)が（　）ば、[行](い)きます。",
           "verbRuby": "ある",
           "answerRuby": "あれ",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "如果有（　），就去。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "雨が（　）、中止します。",
           "verb": "降る",
           "targetForm": "たら形",
@@ -383,11 +401,12 @@
           "sentenceRuby": "[雨](あめ)が（　）、[中止](ちゅうし)します。",
           "verbRuby": "[降](ふ)る",
           "answerRuby": "[降](ふ)ったら",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "如果（　）雨，就取消。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "春になる。＋ 桜が咲く。",
           "targetForm": "と条件形",
           "answer": "春になると、桜が咲く。",
@@ -398,7 +417,8 @@
           "sentenceRuby": "[春](はる)になる。＋ [桜](さくら)が[咲](さ)く。",
           "verbRuby": "",
           "answerRuby": "[春](はる)になると、[桜](さくら)が[咲](さ)く。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "春天到来。＋ 樱花开放。"
         },
         {
           "kind": "error_find",
@@ -420,11 +440,12 @@
             "[雨](あめ)が",
             "[降](ふ)ったらば",
             "[中止](ちゅうし)します"
-          ]
+          ],
+          "translation": "如果下雨就取消。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "家に着きます。＋ 電話してください。",
           "targetForm": "～たら",
           "answer": "家に着いたら、電話してください。",
@@ -436,7 +457,8 @@
           "sentenceRuby": "[家](いえ)に[着](つ)きます。＋ [電話](でんわ)してください。",
           "verbRuby": "",
           "answerRuby": "[家](いえ)に[着](つ)いたら、[電話](でんわ)してください。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "到家。＋ 请打电话。"
         }
       ]
     },
@@ -448,7 +470,7 @@
       "summary": "对应第二版初级下册动词语法：动词可能形的变化方式，以及「見える／聞こえる」与可能形的区别。",
       "sortOrder": 4,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -470,7 +492,8 @@
             "[話](はな)す",
             "[話](はな)される",
             "[話](はな)させる"
-          ]
+          ],
+          "translation": "我日语稍微（　）。"
         },
         {
           "kind": "context_choice",
@@ -492,11 +515,12 @@
             "[見](み)られます",
             "[見](み)ます",
             "[見](み)せます"
-          ]
+          ],
+          "translation": "一打开窗户，就（　）大海。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "このペンで（　）ますか。",
           "verb": "書く",
           "targetForm": "可能形",
@@ -509,11 +533,12 @@
           "sentenceRuby": "このペンで（　）ますか。",
           "verbRuby": "[書](か)く",
           "answerRuby": "[書](か)け",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "可以用这支笔（　）吗？"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "明日、（　）ますか。",
           "verb": "来る",
           "targetForm": "可能形",
@@ -526,11 +551,12 @@
           "sentenceRuby": "[明日](あした)、（　）ますか。",
           "verbRuby": "[来](く)る",
           "answerRuby": "[来](きた)られ",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "明天（　）吗？"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "私は英語を話す。",
           "targetForm": "可能形",
           "answer": "私は英語が話せる。",
@@ -541,7 +567,8 @@
           "sentenceRuby": "[私](わたし)は[英語](えいご)を[話](はな)す。",
           "verbRuby": "",
           "answerRuby": "[私](わたし)は[英語](えいご)が[話](はな)せる。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "我说英语。"
         },
         {
           "kind": "error_find",
@@ -563,7 +590,8 @@
             "[日本語](にほんご)を",
             "[勉強](べんきょう)せられます",
             "。"
-          ]
+          ],
+          "translation": "每天被迫学日语。"
         }
       ]
     },
@@ -575,7 +603,7 @@
       "summary": "对应第二版初级下册动词语法：意志、打算与计划的表达，掌握意向形与「つもり／予定」的接续。",
       "sortOrder": 5,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -597,7 +625,8 @@
             "[行](い)く",
             "[行](い)った",
             "[行](い)け"
-          ]
+          ],
+          "translation": "我想明年（　）日本。"
         },
         {
           "kind": "context_choice",
@@ -619,11 +648,12 @@
             "[休](やす)もう",
             "[休](やす)んだ",
             "[休](やす)める"
-          ]
+          ],
+          "translation": "周末打算在家（　）。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "夏休みに何を（　）か。",
           "verb": "する",
           "targetForm": "意向形",
@@ -636,11 +666,12 @@
           "sentenceRuby": "[夏休](なつやす)みに[何](なに)を（　）か。",
           "verbRuby": "する",
           "answerRuby": "しよう",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "暑假打算（　）什么？"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "会議は三時から（　）予定です。",
           "verb": "始まる",
           "targetForm": "辞书形＋予定",
@@ -653,11 +684,12 @@
           "sentenceRuby": "[会議](かいぎ)は[三](さん)[時](じ)から（　）[予定](よてい)です。",
           "verbRuby": "[始](はじ)まる",
           "answerRuby": "[始](はじ)まる",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "会议预定从三点开始（　）。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "来年、留学する。＋ つもり",
           "targetForm": "～つもりです",
           "answer": "来年、留学するつもりです。",
@@ -669,7 +701,8 @@
           "sentenceRuby": "[来年](らいねん)、[留学](りゅうがく)する。＋ つもり",
           "verbRuby": "",
           "answerRuby": "[来年](らいねん)、[留学](りゅうがく)するつもりです。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "明年留学。＋ 打算"
         },
         {
           "kind": "error_find",
@@ -689,11 +722,12 @@
             "[日本](にほん)へ",
             "[行](い)こうつもりです",
             "。"
-          ]
+          ],
+          "translation": "打算去日本。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "週末、映画を見ます。＋ 予定",
           "targetForm": "～予定です",
           "answer": "週末、映画を見る予定です。",
@@ -705,7 +739,8 @@
           "sentenceRuby": "[週末](しゅうまつ)、[映画](えいが)を[見](み)ます。＋ [予定](よてい)",
           "verbRuby": "",
           "answerRuby": "[週末](しゅうまつ)、[映画](えいが)を[見](み)る[予定](よてい)です。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "周末看电影。＋ 预定"
         }
       ]
     },
@@ -717,7 +752,7 @@
       "summary": "〜てから、〜ながら、〜たり〜たり、样态推量、〜てほしい等初级动词表达。",
       "sortOrder": 6,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -741,7 +776,8 @@
             "そうだです",
             "そうでした",
             "そうにです"
-          ]
+          ],
+          "translation": "这个蛋糕看起来很好吃（　）。"
         },
         {
           "kind": "context_choice",
@@ -765,7 +801,8 @@
             "ようだです",
             "ようにです",
             "ようでした"
-          ]
+          ],
+          "translation": "他好像（　）感冒了。"
         },
         {
           "kind": "context_choice",
@@ -789,7 +826,8 @@
             "ほしがります",
             "ください",
             "ほしいだ"
-          ]
+          ],
+          "translation": "请再早点（　）。"
         }
       ]
     }

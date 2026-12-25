@@ -45,8 +45,10 @@ function buildHints(question: GrammarQuestion): string[] {
   if (question.targetForm) hints.push(`目标语法是「${question.targetForm}」，注意它的前接形式。`);
   if (isChoiceQuestion(question.kind)) {
     hints.push("先看句子的主语与助词，判断动作方向，再用排除法。");
+  } else if (question.kind === "conjugation_fill") {
+    hints.push("只填括号里的动词变形／接续部分，不用写整句；汉字或假名均可。");
   } else {
-    hints.push("可写汉字或对应假名，句末标点可省略。");
+    hints.push("输入转换／组合后的完整句子；汉字或假名均可，句末标点可省略。");
   }
   switch (question.kind) {
     case "context_choice":
@@ -103,6 +105,7 @@ export default function GrammarQuestionCard({
   const continueRef = useRef<HTMLButtonElement>(null);
   const judged = result !== null;
   const choice = isChoiceQuestion(question.kind);
+  const fillInBlank = question.kind === "conjugation_fill";
   /** 当前题目的提示条目 */
   const hints = useMemo(() => buildHints(question), [question]);
   /** 朗读文本：优先题库给的朗读文本，其次用原句 */
@@ -222,6 +225,12 @@ export default function GrammarQuestionCard({
         />
       </h2>
 
+      {prefs.showGrammarTranslation && question.translation && (
+        <p style={{ margin: "0 0 12px", fontSize: 14, color: "var(--text-tertiary)" }}>
+          句意：{question.translation}
+        </p>
+      )}
+
       {question.verb && (
         <p style={{ margin: "0 0 12px", fontSize: 15, color: "var(--text-secondary)" }}>
           目标动词：
@@ -294,37 +303,44 @@ export default function GrammarQuestionCard({
           })}
         </div>
       ) : (
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={ime.onKeyDown}
-            disabled={judged}
-            placeholder="输入完整答案"
-            aria-label="输入答案"
-            style={{
-              flex: "1 1 260px",
-              minHeight: 44,
-              padding: "8px 12px",
-              fontSize: 17,
-              borderRadius: 6,
-              border: `2px solid ${
-                judged ? (result ? "var(--success-border)" : "var(--danger)") : "var(--border)"
-              }`,
-              backgroundColor: judged
-                ? result
-                  ? "var(--success-bg)"
-                  : "var(--danger-bg)"
-                : "var(--surface)",
-              color: "var(--text)",
-            }}
-          />
-          {!judged && (
-            <button onClick={submit} className="btn-primary" style={{ minWidth: 100 }}>
-              提交
-            </button>
-          )}
-        </div>
+        <>
+          <p style={{ margin: "0 0 6px", fontSize: 12, color: "var(--text-tertiary)" }}>
+            {fillInBlank
+              ? "作答范围：只填括号里的变形／接续，不要写整句"
+              : "作答范围：写出完整句子（句号可省略）"}
+          </p>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={ime.onKeyDown}
+              disabled={judged}
+              placeholder={fillInBlank ? "只填括号里的动词形式" : "输入完整句子"}
+              aria-label="输入答案"
+              style={{
+                flex: "1 1 260px",
+                minHeight: 44,
+                padding: "8px 12px",
+                fontSize: 17,
+                borderRadius: 6,
+                border: `2px solid ${
+                  judged ? (result ? "var(--success-border)" : "var(--danger)") : "var(--border)"
+                }`,
+                backgroundColor: judged
+                  ? result
+                    ? "var(--success-bg)"
+                    : "var(--danger-bg)"
+                  : "var(--surface)",
+                color: "var(--text)",
+              }}
+            />
+            {!judged && (
+              <button onClick={submit} className="btn-primary" style={{ minWidth: 100 }}>
+                提交
+              </button>
+            )}
+          </div>
+        </>
       )}
 
       <div

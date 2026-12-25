@@ -73,6 +73,7 @@ function sanitizeEntry(raw: unknown): GrammarWrongEntry | null {
       choices,
       answer: q.answer,
       alternatives,
+      ...(typeof q.translation === "string" ? { translation: q.translation } : {}),
       explanation: typeof q.explanation === "string" ? q.explanation : "",
       audioText: typeof q.audioText === "string" ? q.audioText : "",
       sentenceRuby: typeof q.sentenceRuby === "string" ? q.sentenceRuby : "",

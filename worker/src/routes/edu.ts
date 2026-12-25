@@ -36,6 +36,7 @@ interface GrammarQuestionRow {
   choices_ruby: string;
   answer_ruby: string;
   verb_ruby: string;
+  translation: string;
   sort_order: number;
 }
 
@@ -187,7 +188,7 @@ export async function handleGrammarSetDetail(env: Env, setId: string): Promise<R
     const { results } = await env.EDU_DB.prepare(
       `SELECT id, set_id, kind, prompt, sentence, verb, target_form, choices,
               answer, alternatives, explanation, audio_text,
-              sentence_ruby, choices_ruby, answer_ruby, verb_ruby, sort_order
+              sentence_ruby, choices_ruby, answer_ruby, verb_ruby, translation, sort_order
          FROM grammar_questions WHERE set_id = ? ORDER BY sort_order ASC`,
     )
       .bind(setId)
@@ -221,6 +222,7 @@ export async function handleGrammarSetDetail(env: Env, setId: string): Promise<R
         choicesRuby: parseList(row.choices_ruby),
         answerRuby: row.answer_ruby,
         verbRuby: row.verb_ruby,
+        translation: row.translation,
         sortOrder: row.sort_order,
       })),
     });

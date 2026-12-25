@@ -8,7 +8,7 @@
       "summary": "对应第二版中级下册动词语法：书面语中表示「不得不」「难以」「正在变化」的高频动词语法。",
       "sortOrder": 1,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -30,7 +30,8 @@
             "かねない",
             "つつある",
             "ようがない"
-          ]
+          ],
+          "translation": "因为是上司的命令，不得不（　）。"
         },
         {
           "kind": "context_choice",
@@ -52,11 +53,12 @@
             "ざるを[得](え)ません",
             "かねません",
             "えません"
-          ]
+          ],
+          "translation": "抱歉，那个问题我（　）回答。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "この条件では、契約を（　）ざるを得ない。",
           "verb": "する",
           "targetForm": "ざるを得ない",
@@ -69,11 +71,12 @@
           "sentenceRuby": "この[条件](じょうけん)では、[契約](けいやく)を（　）ざるを[得](え)ない。",
           "verbRuby": "する",
           "answerRuby": "せ",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "在这样的条件下，不得不（　）合同。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "町の人口は少しずつ（　）つつある。",
           "verb": "増える",
           "targetForm": "つつある（ます形词干＋つつある）",
@@ -86,11 +89,12 @@
           "sentenceRuby": "[町](まち)の[人口](じんこう)は[少](すこ)しずつ（　）つつある。",
           "verbRuby": "[増](ふ)える",
           "answerRuby": "[増](ふ)え",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "镇上的人口正在一点点（　）。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "事実を認める。",
           "targetForm": "～ざるを得ない",
           "answer": "事実を認めざるを得ない。",
@@ -102,11 +106,12 @@
           "sentenceRuby": "[事実](じじつ)を[認](みと)める。",
           "verbRuby": "",
           "answerRuby": "[事実](じじつ)を[認](みと)めざるを[得](え)ない。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "承认事实。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "人口が増える。",
           "targetForm": "～つつある",
           "answer": "人口は増えつつある。",
@@ -118,7 +123,8 @@
           "sentenceRuby": "[人口](じんこう)が[増](ふ)える。",
           "verbRuby": "",
           "answerRuby": "[人口](じんこう)は[増](ふ)えつつある。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "人口增加。"
         },
         {
           "kind": "error_find",
@@ -140,7 +146,8 @@
             "ざるを",
             "[得](え)ない",
             "。"
-          ]
+          ],
+          "translation": "不得不去。"
         },
         {
           "kind": "error_find",
@@ -162,11 +169,12 @@
             "ざるを",
             "[得](え)ません",
             "。"
-          ]
+          ],
+          "translation": "不得不婉拒。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "雨が降っています。＋ 試合を中止します。",
           "targetForm": "～ざるを得ない",
           "answer": "雨で試合を中止せざるを得ない。",
@@ -178,11 +186,12 @@
           "sentenceRuby": "[雨](あめ)が[降](ふ)っています。＋ [試合](しあい)を[中止](ちゅうし)します。",
           "verbRuby": "",
           "answerRuby": "[雨](あめ)で[試合](しあい)を[中止](ちゅうし)せざるを[得](え)ない。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "正在下雨。＋ 中止比赛。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "機械が古くなります。＋ 故障が増えます。",
           "targetForm": "～つつある",
           "answer": "機械が古くなり、故障が増えつつある。",
@@ -194,7 +203,8 @@
           "sentenceRuby": "[機械](きかい)が[古](ふる)くなります。＋ [故障](こしょう)が[増](ふ)えます。",
           "verbRuby": "",
           "answerRuby": "[機械](きかい)が[古](ふる)くなり、[故障](こしょう)が[増](ふ)えつつある。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "机器变旧。＋ 故障增多。"
         }
       ]
     },
@@ -206,7 +216,7 @@
       "summary": "对应第二版中级下册动词语法：基于事实的推断与断定：从「怪不得」到「肯定」「理应」。",
       "sortOrder": 2,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -228,7 +238,8 @@
             "[来](く)るわけがない",
             "[来](く)るはずがない",
             "[来](く)るわけだ"
-          ]
+          ],
+          "translation": "灯还亮着，所以他应该（　）。"
         },
         {
           "kind": "context_choice",
@@ -250,11 +261,12 @@
             "はずがない",
             "に[違](ちが)いない",
             "わけではない"
-          ]
+          ],
+          "translation": "在日本住了十年，日语应该很（　）吧。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "彼はまだ会社に（　）はずです。",
           "verb": "いる",
           "targetForm": "辞书形＋はず",
@@ -267,11 +279,12 @@
           "sentenceRuby": "[彼](かれ)はまだ[会社](かいしゃ)に（　）はずです。",
           "verbRuby": "いる",
           "answerRuby": "いる",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "他应该还在公司（　）。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "彼はもう家に（　）に違いない。",
           "verb": "帰る",
           "targetForm": "た形＋に違いない",
@@ -284,11 +297,12 @@
           "sentenceRuby": "[彼](かれ)はもう[家](いえ)に（　）に[違](ちが)いない。",
           "verbRuby": "[帰](かえ)る",
           "answerRuby": "[帰](かえ)った",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "他一定已经（　）家了。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "彼は知っています。＋ に違いない",
           "targetForm": "～に違いない",
           "answer": "彼は知っているに違いない。",
@@ -300,7 +314,8 @@
           "sentenceRuby": "[彼](かれ)は[知](し)っています。＋ に[違](ちが)いない",
           "verbRuby": "",
           "answerRuby": "[彼](かれ)は[知](し)っているに[違](ちが)いない。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "他知道。＋ 一定"
         },
         {
           "kind": "error_find",
@@ -320,11 +335,12 @@
             "[彼](かれ)は",
             "[来](く)るに[違](ちが)いません",
             "。"
-          ]
+          ],
+          "translation": "他一定会来。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "電気が消えています。＋ 誰もいない。",
           "targetForm": "～はずだ",
           "answer": "電気が消えているから、誰もいないはずだ。",
@@ -336,7 +352,8 @@
           "sentenceRuby": "[電気](でんき)が[消](き)えています。＋ [誰](だれ)もいない。",
           "verbRuby": "",
           "answerRuby": "[電気](でんき)が[消](き)えているから、[誰](だれ)もいないはずだ。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "灯灭着。＋ 没人在。"
         }
       ]
     },
@@ -348,7 +365,7 @@
       "summary": "对应第二版中级下册动词语法：表示伴随变化、按需对应与依据的书面语复合表达。",
       "sortOrder": 3,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -370,7 +387,8 @@
             "に[応](おう)じて",
             "に[基](もと)づいて",
             "に[沿](そ)って"
-          ]
+          ],
+          "translation": "随着经济发展，人们的生活也变富裕了。"
         },
         {
           "kind": "context_choice",
@@ -392,11 +410,12 @@
             "に[伴](ともな)って",
             "に[基](もと)づいて",
             "にわたって"
-          ]
+          ],
+          "translation": "（　）收入决定税额。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "高齢者が（　）に伴って、福祉の需要が高まった。",
           "verb": "増える",
           "targetForm": "辞书形＋に伴って",
@@ -409,11 +428,12 @@
           "sentenceRuby": "[高齢](こうれい)[者](しゃ)が（　）に[伴](ともな)って、[福祉](ふくし)の[需要](じゅよう)が[高](たか)まった。",
           "verbRuby": "[増](ふ)える",
           "answerRuby": "[増](ふ)える",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "随着老年人（　），福利需求增加了。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "この小説は事実に（　）書かれている。",
           "verb": "基づく",
           "targetForm": "に基づいて",
@@ -426,11 +446,12 @@
           "sentenceRuby": "この[小説](しょうせつ)は[事実](じじつ)に（　）[書](か)かれている。",
           "verbRuby": "[基](もと)づく",
           "answerRuby": "[基](もと)づいて",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "这部小说是根据事实（　）写成的。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "年を取ります。＋ 体力が落ちます。",
           "targetForm": "～に伴って",
           "answer": "年を取るに伴って、体力が落ちてきた。",
@@ -442,7 +463,8 @@
           "sentenceRuby": "[年](とし)を[取](と)ります。＋ [体力](たいりょく)が[落](お)ちます。",
           "verbRuby": "",
           "answerRuby": "[年](とし)を[取](と)るに[伴](ともな)って、[体力](たいりょく)が[落](お)ちてきた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "年纪增长。＋ 体力下降。"
         },
         {
           "kind": "error_find",
@@ -464,11 +486,12 @@
             "に[応](おう)じて",
             "[海面](かいめん)も[上](あ)がっている",
             "。"
-          ]
+          ],
+          "translation": "随着气温上升，海平面也在上升。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "お客様の希望があります。＋ 料理を作ります。",
           "targetForm": "～に応じて",
           "answer": "お客様の希望に応じて、料理を作ります。",
@@ -480,7 +503,8 @@
           "sentenceRuby": "お[客様](きゃくさま)の[希望](きぼう)があります。＋ [料理](りょうり)を[作](つく)ります。",
           "verbRuby": "",
           "answerRuby": "お[客様](きゃくさま)の[希望](きぼう)に[応](おう)じて、[料理](りょうり)を[作](つく)ります。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "顾客有要求。＋ 做菜。"
         }
       ]
     },
@@ -492,7 +516,7 @@
       "summary": "对应第二版中级下册动词语法：强烈的否定递进与逆接表达，常见于书面与正式场合。",
       "sortOrder": 4,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -514,7 +538,8 @@
             "ものの",
             "にもかかわらず",
             "に[応](おう)じて"
-          ]
+          ],
+          "translation": "（　）不会读汉字，连平假名也不会写。"
         },
         {
           "kind": "context_choice",
@@ -536,11 +561,12 @@
             "どころか",
             "に[伴](ともな)って",
             "に[基](もと)づいて"
-          ]
+          ],
+          "translation": "（　）吃了药，头还疼。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "大雨が（　）にもかかわらず、試合は行われた。",
           "verb": "降る",
           "targetForm": "た形＋にもかかわらず",
@@ -553,11 +579,12 @@
           "sentenceRuby": "[大雨](おおあめ)が（　）にもかかわらず、[試合](しあい)は[行](おこな)われた。",
           "verbRuby": "[降](ふ)る",
           "answerRuby": "[降](ふ)った",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "尽管下着（　），比赛还是举行了。"
         },
         {
           "kind": "conjugation_fill",
-          "prompt": "根据目标语法，将指定动词转换为正确形式。",
+          "prompt": "只填括号内的动词变形或接续（不要输入整句）。",
           "sentence": "彼は英語（　）どころか、日本語も話せる。",
           "verb": "話す",
           "targetForm": "可能形＋どころか",
@@ -570,11 +597,12 @@
           "sentenceRuby": "[彼](かれ)は[英語](えいご)（　）どころか、[日本語](にほんご)も[話](はな)せる。",
           "verbRuby": "[話](はな)す",
           "answerRuby": "[話](はな)せる",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "他（　）英语，连日语也会说。"
         },
         {
           "kind": "sentence_rewrite",
-          "prompt": "根据指定语法，将原句转换为正确表达。",
+          "prompt": "输入转换后的完整句子（句号可省略）。",
           "sentence": "安いと思った。＋ 実際は高かった。",
           "targetForm": "～どころか",
           "answer": "安いどころか、とても高かった。",
@@ -585,7 +613,8 @@
           "sentenceRuby": "[安](やす)いと[思](おも)った。＋ [実際](じっさい)は[高](たか)かった。",
           "verbRuby": "",
           "answerRuby": "[安](やす)いどころか、とても[高](たか)かった。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "以为很便宜。＋ 实际很贵。"
         },
         {
           "kind": "error_find",
@@ -607,11 +636,12 @@
             "ものの",
             "[合格](ごうかく)できた",
             "。"
-          ]
+          ],
+          "translation": "虽然努力了，却合格了。"
         },
         {
           "kind": "sentence_combine",
-          "prompt": "使用指定语法组合多个动作。",
+          "prompt": "输入组合后的完整句子（句号可省略）。",
           "sentence": "一生懸命勉強しました。＋ 試験に落ちました。",
           "targetForm": "～ものの",
           "answer": "一生懸命勉強したものの、試験に落ちた。",
@@ -623,7 +653,8 @@
           "sentenceRuby": "[一生懸命](いっしょうけんめい)[勉強](べんきょう)しました。＋ [試験](しけん)に[落](お)ちました。",
           "verbRuby": "",
           "answerRuby": "[一生懸命](いっしょうけんめい)[勉強](べんきょう)したものの、[試験](しけん)に[落](お)ちた。",
-          "choicesRuby": []
+          "choicesRuby": [],
+          "translation": "拼命学习了。＋ 考试没通过。"
         }
       ]
     },
@@ -635,7 +666,7 @@
       "summary": "〜ておく、〜てある、〜てしまう、〜たばかり、〜ところだ、〜ものの等中级动词表达。",
       "sortOrder": 5,
       "free": 1,
-      "version": 1,
+      "version": 3,
       "questions": [
         {
           "kind": "context_choice",
@@ -659,7 +690,8 @@
             "ばかりでした",
             "ばかりに",
             "ばかりで"
-          ]
+          ],
+          "translation": "刚（　）日本。"
         },
         {
           "kind": "context_choice",
@@ -683,7 +715,8 @@
             "ところでした",
             "ところに",
             "ところで"
-          ]
+          ],
+          "translation": "现在正要（　）。"
         },
         {
           "kind": "context_choice",
@@ -707,7 +740,8 @@
             "ものだから",
             "もので",
             "ものなら"
-          ]
+          ],
+          "translation": "虽然很贵，还是（　）了。"
         }
       ]
     }

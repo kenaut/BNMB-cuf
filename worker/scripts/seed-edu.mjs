@@ -82,7 +82,7 @@ for (const file of files) {
     (set.questions ?? []).forEach((q, index) => {
       const id = `${set.id}-q${String(index + 1).padStart(2, "0")}`;
       statements.push(
-        `INSERT INTO grammar_questions (id, set_id, kind, prompt, sentence, verb, target_form, choices, answer, alternatives, explanation, audio_text, sentence_ruby, choices_ruby, answer_ruby, verb_ruby, sort_order) VALUES (` +
+        `INSERT INTO grammar_questions (id, set_id, kind, prompt, sentence, verb, target_form, choices, answer, alternatives, explanation, audio_text, sentence_ruby, choices_ruby, answer_ruby, verb_ruby, translation, sort_order) VALUES (` +
           [
             quote(id),
             quote(set.id),
@@ -100,6 +100,7 @@ for (const file of files) {
             quote(JSON.stringify(q.choicesRuby ?? [])),
             quote(q.answerRuby ?? ""),
             quote(q.verbRuby ?? ""),
+            quote(q.translation ?? ""),
             String(index + 1),
           ].join(", ") +
           ");",
